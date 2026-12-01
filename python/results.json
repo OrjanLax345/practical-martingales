@@ -1,0 +1,1166 @@
+{
+  "metadata": {
+    "python_version": "3.12.10",
+    "numpy_version": "2.5.5",
+    "scipy_version": "1.18.1",
+    "sympy_version": "1.14.0",
+    "positive_runtime_sec": 2.341,
+    "separation_runtime_sec": 5.414,
+    "total_runtime_sec": 7.756,
+    "all_verified": true
+  },
+  "positive_theory": {
+    "lemma_2_2_partition_sum": {
+      "2": {
+        "M": 2,
+        "lp_max_over_eps0": 2.0,
+        "witness_ratio_exact": "2",
+        "tight": true
+      },
+      "3": {
+        "M": 3,
+        "lp_max_over_eps0": 3.0,
+        "witness_ratio_exact": "3",
+        "tight": true
+      },
+      "4": {
+        "M": 4,
+        "lp_max_over_eps0": 4.0,
+        "witness_ratio_exact": "4",
+        "tight": true
+      },
+      "5": {
+        "M": 5,
+        "lp_max_over_eps0": 5.0,
+        "witness_ratio_exact": "5",
+        "tight": true
+      },
+      "6": {
+        "M": 6,
+        "lp_max_over_eps0": 6.0,
+        "witness_ratio_exact": "6",
+        "tight": true
+      }
+    },
+    "theorem_2_3_partition_checklist": {
+      "even_tightness": [
+        {
+          "n": 1,
+          "M": 2,
+          "eps0": "1/2",
+          "checklist_size_with_const0": 4,
+          "nontrivial_checklist_size": 3,
+          "checklist_gap": "1/2",
+          "osc": "1",
+          "osc_bound": "1",
+          "gamma": "1/2",
+          "gamma_bound": "3/4",
+          "osc_exact_equality": true
+        },
+        {
+          "n": 1,
+          "M": 4,
+          "eps0": "1/4",
+          "checklist_size_with_const0": 6,
+          "nontrivial_checklist_size": 5,
+          "checklist_gap": "1/4",
+          "osc": "1",
+          "osc_bound": "1",
+          "gamma": "1/2",
+          "gamma_bound": "5/8",
+          "osc_exact_equality": true
+        },
+        {
+          "n": 1,
+          "M": 6,
+          "eps0": "1/6",
+          "checklist_size_with_const0": 8,
+          "nontrivial_checklist_size": 7,
+          "checklist_gap": "1/6",
+          "osc": "1",
+          "osc_bound": "1",
+          "gamma": "1/2",
+          "gamma_bound": "7/12",
+          "osc_exact_equality": true
+        },
+        {
+          "n": 2,
+          "M": 2,
+          "eps0": "1/4",
+          "checklist_size_with_const0": 7,
+          "nontrivial_checklist_size": 6,
+          "checklist_gap": "1/4",
+          "osc": "1",
+          "osc_bound": "1",
+          "gamma": "1/2",
+          "gamma_bound": "5/8",
+          "osc_exact_equality": true
+        },
+        {
+          "n": 2,
+          "M": 4,
+          "eps0": "1/8",
+          "checklist_size_with_const0": 11,
+          "nontrivial_checklist_size": 10,
+          "checklist_gap": "1/8",
+          "osc": "1",
+          "osc_bound": "1",
+          "gamma": "1/2",
+          "gamma_bound": "9/16",
+          "osc_exact_equality": true
+        },
+        {
+          "n": 2,
+          "M": 6,
+          "eps0": "1/12",
+          "checklist_size_with_const0": 15,
+          "nontrivial_checklist_size": 14,
+          "checklist_gap": "1/12",
+          "osc": "1",
+          "osc_bound": "1",
+          "gamma": "1/2",
+          "gamma_bound": "13/24",
+          "osc_exact_equality": true
+        },
+        {
+          "n": 3,
+          "M": 2,
+          "eps0": "1/6",
+          "checklist_size_with_const0": 10,
+          "nontrivial_checklist_size": 9,
+          "checklist_gap": "1/6",
+          "osc": "1",
+          "osc_bound": "1",
+          "gamma": "1/2",
+          "gamma_bound": "7/12",
+          "osc_exact_equality": true
+        },
+        {
+          "n": 3,
+          "M": 4,
+          "eps0": "1/12",
+          "checklist_size_with_const0": 16,
+          "nontrivial_checklist_size": 15,
+          "checklist_gap": "1/12",
+          "osc": "1",
+          "osc_bound": "1",
+          "gamma": "1/2",
+          "gamma_bound": "13/24",
+          "osc_exact_equality": true
+        },
+        {
+          "n": 3,
+          "M": 6,
+          "eps0": "1/18",
+          "checklist_size_with_const0": 22,
+          "nontrivial_checklist_size": 21,
+          "checklist_gap": "1/18",
+          "osc": "1",
+          "osc_bound": "1",
+          "gamma": "1/2",
+          "gamma_bound": "19/36",
+          "osc_exact_equality": true
+        },
+        {
+          "n": 4,
+          "M": 2,
+          "eps0": "1/8",
+          "checklist_size_with_const0": 13,
+          "nontrivial_checklist_size": 12,
+          "checklist_gap": "1/8",
+          "osc": "1",
+          "osc_bound": "1",
+          "gamma": "1/2",
+          "gamma_bound": "9/16",
+          "osc_exact_equality": true
+        },
+        {
+          "n": 4,
+          "M": 4,
+          "eps0": "1/16",
+          "checklist_size_with_const0": 21,
+          "nontrivial_checklist_size": 20,
+          "checklist_gap": "1/16",
+          "osc": "1",
+          "osc_bound": "1",
+          "gamma": "1/2",
+          "gamma_bound": "17/32",
+          "osc_exact_equality": true
+        },
+        {
+          "n": 4,
+          "M": 6,
+          "eps0": "1/24",
+          "checklist_size_with_const0": 29,
+          "nontrivial_checklist_size": 28,
+          "checklist_gap": "1/24",
+          "osc": "1",
+          "osc_bound": "1",
+          "gamma": "1/2",
+          "gamma_bound": "25/48",
+          "osc_exact_equality": true
+        }
+      ],
+      "odd_n1_tightness": [
+        {
+          "n": 1,
+          "M": 3,
+          "eps0": "1/3",
+          "checklist_gap": "1/3",
+          "gamma": "2/3",
+          "gamma_bound": "2/3",
+          "gamma_exact_equality": true
+        },
+        {
+          "n": 1,
+          "M": 5,
+          "eps0": "1/5",
+          "checklist_gap": "1/5",
+          "gamma": "3/5",
+          "gamma_bound": "3/5",
+          "gamma_exact_equality": true
+        },
+        {
+          "n": 1,
+          "M": 7,
+          "eps0": "1/7",
+          "checklist_gap": "1/7",
+          "gamma": "4/7",
+          "gamma_bound": "4/7",
+          "gamma_exact_equality": true
+        }
+      ],
+      "random_refining_checks_passed": 25
+    },
+    "example_2_4_closure_trap": {
+      "one_step_probe_gap": "0",
+      "one_step_subset_gap": "0",
+      "explicit_hit_1_minus1_gap": "1/4",
+      "space_time_markov_max_gap": "1/4",
+      "global_snell_gap": "1/4",
+      "verified": true
+    },
+    "theorem_2_5_lipschitz_bins": {
+      "n": 8,
+      "M_fine": 200,
+      "L_true": 1.0,
+      "exact_D1": 0.180794,
+      "exact_Gamma": 0.134673,
+      "bin_sweep": [
+        {
+          "M_bins": 4,
+          "checklist_size": 40,
+          "eps0": 0.116321,
+          "bin_drift_sum": 0.142896,
+          "discretization_gap": 0.037897,
+          "popoviciu_bound_nL_over_2M": 1.0,
+          "d1_bound": 4.722256,
+          "gamma_bound": 2.919288,
+          "bound_holds": true
+        },
+        {
+          "M_bins": 8,
+          "checklist_size": 72,
+          "eps0": 0.115992,
+          "bin_drift_sum": 0.175744,
+          "discretization_gap": 0.00505,
+          "popoviciu_bound_nL_over_2M": 0.5,
+          "d1_bound": 7.923512,
+          "gamma_bound": 4.269752,
+          "bound_holds": true
+        },
+        {
+          "M_bins": 16,
+          "checklist_size": 136,
+          "eps0": 0.113964,
+          "bin_drift_sum": 0.179193,
+          "discretization_gap": 0.0016,
+          "popoviciu_bound_nL_over_2M": 0.25,
+          "d1_bound": 14.837383,
+          "gamma_bound": 7.600674,
+          "bound_holds": true
+        },
+        {
+          "M_bins": 32,
+          "checklist_size": 264,
+          "eps0": 0.112315,
+          "bin_drift_sum": 0.180306,
+          "discretization_gap": 0.000488,
+          "popoviciu_bound_nL_over_2M": 0.125,
+          "d1_bound": 28.877577,
+          "gamma_bound": 14.557446,
+          "bound_holds": true
+        },
+        {
+          "M_bins": 64,
+          "checklist_size": 520,
+          "eps0": 0.112207,
+          "bin_drift_sum": 0.180701,
+          "discretization_gap": 9.3e-05,
+          "popoviciu_bound_nL_over_2M": 0.0625,
+          "d1_bound": 57.512454,
+          "gamma_bound": 28.843581,
+          "bound_holds": true
+        }
+      ]
+    },
+    "theorem_3_1_snell_scaling_and_samples": {
+      "runtime_scaling": [
+        {
+          "n": 10,
+          "M": 10,
+          "checklist_size": 111,
+          "snell_ms": 0.098,
+          "checklist_ms": 0.094,
+          "gamma": 0.190985
+        },
+        {
+          "n": 10,
+          "M": 20,
+          "checklist_size": 211,
+          "snell_ms": 0.097,
+          "checklist_ms": 0.094,
+          "gamma": 0.170617
+        },
+        {
+          "n": 10,
+          "M": 40,
+          "checklist_size": 411,
+          "snell_ms": 0.098,
+          "checklist_ms": 0.099,
+          "gamma": 0.161048
+        },
+        {
+          "n": 10,
+          "M": 80,
+          "checklist_size": 811,
+          "snell_ms": 0.106,
+          "checklist_ms": 0.101,
+          "gamma": 0.156216
+        },
+        {
+          "n": 20,
+          "M": 10,
+          "checklist_size": 221,
+          "snell_ms": 0.168,
+          "checklist_ms": 0.156,
+          "gamma": 0.275609
+        },
+        {
+          "n": 20,
+          "M": 20,
+          "checklist_size": 421,
+          "snell_ms": 0.18,
+          "checklist_ms": 0.166,
+          "gamma": 0.251828
+        },
+        {
+          "n": 20,
+          "M": 40,
+          "checklist_size": 821,
+          "snell_ms": 0.174,
+          "checklist_ms": 0.16,
+          "gamma": 0.240644
+        },
+        {
+          "n": 20,
+          "M": 80,
+          "checklist_size": 1621,
+          "snell_ms": 0.191,
+          "checklist_ms": 0.172,
+          "gamma": 0.235214
+        },
+        {
+          "n": 40,
+          "M": 10,
+          "checklist_size": 441,
+          "snell_ms": 0.331,
+          "checklist_ms": 0.288,
+          "gamma": 0.392019
+        },
+        {
+          "n": 40,
+          "M": 20,
+          "checklist_size": 841,
+          "snell_ms": 0.33,
+          "checklist_ms": 0.303,
+          "gamma": 0.357441
+        },
+        {
+          "n": 40,
+          "M": 40,
+          "checklist_size": 1641,
+          "snell_ms": 0.349,
+          "checklist_ms": 0.306,
+          "gamma": 0.341719
+        },
+        {
+          "n": 40,
+          "M": 80,
+          "checklist_size": 3241,
+          "snell_ms": 0.395,
+          "checklist_ms": 0.341,
+          "gamma": 0.334257
+        },
+        {
+          "n": 80,
+          "M": 10,
+          "checklist_size": 881,
+          "snell_ms": 0.667,
+          "checklist_ms": 0.589,
+          "gamma": 0.5036
+        },
+        {
+          "n": 80,
+          "M": 20,
+          "checklist_size": 1681,
+          "snell_ms": 0.668,
+          "checklist_ms": 0.595,
+          "gamma": 0.460491
+        },
+        {
+          "n": 80,
+          "M": 40,
+          "checklist_size": 3281,
+          "snell_ms": 0.653,
+          "checklist_ms": 0.58,
+          "gamma": 0.439578
+        },
+        {
+          "n": 80,
+          "M": 80,
+          "checklist_size": 6481,
+          "snell_ms": 0.767,
+          "checklist_ms": 0.65,
+          "gamma": 0.429444
+        }
+      ],
+      "sample_complexity": {
+        "n": 6,
+        "M": 12,
+        "true_gamma": 0.178054,
+        "n_trials": 10,
+        "sweep": [
+          {
+            "m_per_step": 50,
+            "m_val": 200,
+            "total_N": 800,
+            "mean_suboptimality": 0.032016,
+            "max_suboptimality": 0.060129,
+            "mean_val_abs_error": 0.041261
+          },
+          {
+            "m_per_step": 100,
+            "m_val": 200,
+            "total_N": 1400,
+            "mean_suboptimality": 0.016291,
+            "max_suboptimality": 0.029746,
+            "mean_val_abs_error": 0.017293
+          },
+          {
+            "m_per_step": 250,
+            "m_val": 250,
+            "total_N": 3250,
+            "mean_suboptimality": 0.006557,
+            "max_suboptimality": 0.015885,
+            "mean_val_abs_error": 0.013778
+          },
+          {
+            "m_per_step": 500,
+            "m_val": 500,
+            "total_N": 6500,
+            "mean_suboptimality": 0.003778,
+            "max_suboptimality": 0.008568,
+            "mean_val_abs_error": 0.010891
+          },
+          {
+            "m_per_step": 1000,
+            "m_val": 1000,
+            "total_N": 13000,
+            "mean_suboptimality": 0.001103,
+            "max_suboptimality": 0.002734,
+            "mean_val_abs_error": 0.008465
+          },
+          {
+            "m_per_step": 2500,
+            "m_val": 2500,
+            "total_N": 32500,
+            "mean_suboptimality": 0.00063,
+            "max_suboptimality": 0.001135,
+            "mean_val_abs_error": 0.003804
+          },
+          {
+            "m_per_step": 5000,
+            "m_val": 5000,
+            "total_N": 65000,
+            "mean_suboptimality": 0.000374,
+            "max_suboptimality": 0.001135,
+            "mean_val_abs_error": 0.004456
+          }
+        ]
+      }
+    },
+    "theorem_3_2_oracle_equivalence": {
+      "erm_and_isolated_step_exact_checks": 22,
+      "verified": true
+    },
+    "theorem_3_3_sharp_drift_ratios": {
+      "part1_2n": [
+        {
+          "n": 1,
+          "D1": "2",
+          "Osc": "2",
+          "Gamma": "1",
+          "D1_over_Osc": "1",
+          "D1_over_Gamma": "2"
+        },
+        {
+          "n": 2,
+          "D1": "4",
+          "Osc": "2",
+          "Gamma": "1",
+          "D1_over_Osc": "2",
+          "D1_over_Gamma": "4"
+        },
+        {
+          "n": 3,
+          "D1": "6",
+          "Osc": "2",
+          "Gamma": "1",
+          "D1_over_Osc": "3",
+          "D1_over_Gamma": "6"
+        },
+        {
+          "n": 5,
+          "D1": "10",
+          "Osc": "2",
+          "Gamma": "1",
+          "D1_over_Osc": "5",
+          "D1_over_Gamma": "10"
+        },
+        {
+          "n": 8,
+          "D1": "16",
+          "Osc": "2",
+          "Gamma": "1",
+          "D1_over_Osc": "8",
+          "D1_over_Gamma": "16"
+        }
+      ],
+      "part2_2n_minus_1": [
+        {
+          "n": 1,
+          "D1": "1",
+          "Gamma": "1",
+          "D1_over_Gamma": "1"
+        },
+        {
+          "n": 2,
+          "D1": "3",
+          "Gamma": "1",
+          "D1_over_Gamma": "3"
+        },
+        {
+          "n": 3,
+          "D1": "5",
+          "Gamma": "1",
+          "D1_over_Gamma": "5"
+        },
+        {
+          "n": 5,
+          "D1": "9",
+          "Gamma": "1",
+          "D1_over_Gamma": "9"
+        },
+        {
+          "n": 8,
+          "D1": "15",
+          "Gamma": "1",
+          "D1_over_Gamma": "15"
+        }
+      ],
+      "part3_1step_n": [
+        {
+          "n": 1,
+          "Gamma_1step": "1/2",
+          "Gamma": "1/2",
+          "ratio": "1"
+        },
+        {
+          "n": 2,
+          "Gamma_1step": "1/2",
+          "Gamma": "1",
+          "ratio": "2"
+        },
+        {
+          "n": 3,
+          "Gamma_1step": "1/2",
+          "Gamma": "3/2",
+          "ratio": "3"
+        },
+        {
+          "n": 5,
+          "Gamma_1step": "1/2",
+          "Gamma": "5/2",
+          "ratio": "5"
+        },
+        {
+          "n": 8,
+          "Gamma_1step": "1/2",
+          "Gamma": "4",
+          "ratio": "8"
+        }
+      ]
+    },
+    "theorem_3_4_snell_midpoint": {
+      "cases": [
+        {
+          "label": "n1_0_2",
+          "Gamma": "2",
+          "Osc": "2",
+          "half_Osc_exact": "1",
+          "d_opt_Mstar_exact": "1",
+          "d_opt_Mdagger_exact": "2",
+          "d_inf_free_LP": 1.0,
+          "d_inf_fixed_LP": 2.0,
+          "D1_exact": "2",
+          "identity_exact": true
+        },
+        {
+          "label": "asym_tree_n3",
+          "Gamma": "169/420",
+          "Osc": "173/336",
+          "half_Osc_exact": "173/672",
+          "d_opt_Mstar_exact": "173/672",
+          "d_opt_Mdagger_exact": "169/420",
+          "d_inf_free_LP": 0.27718254,
+          "d_inf_fixed_LP": 0.40238095,
+          "D1_exact": "1733/1680",
+          "identity_exact": true
+        },
+        {
+          "label": "nontrivial_F0",
+          "Gamma": "3/4",
+          "Osc": "5/4",
+          "half_Osc_exact": "5/8",
+          "d_opt_Mstar_exact": "5/8",
+          "d_opt_Mdagger_exact": "1",
+          "d_inf_free_LP": 0.625,
+          "d_inf_fixed_LP": 1.0,
+          "D1_exact": "3/2",
+          "identity_exact": true
+        }
+      ]
+    },
+    "theorem_4_1_clipped_patching": {
+      "n": 6,
+      "M": 24,
+      "R": 2.0,
+      "modes": {
+        "exact_step_beta0": {
+          "eps": 0.05,
+          "gamma": 0.008333,
+          "beta_bound": 0.0,
+          "num_predicates_per_step": 47,
+          "total_iters": 62,
+          "theoretical_bound_from_psi0": 2294.09,
+          "theoretical_worst_case_bound": 345600.0,
+          "initial_psi_sum": 0.159312,
+          "final_psi_sum": 0.008378,
+          "initial_H_drift_sum": 0.666394,
+          "final_H_drift_sum": 0.039518,
+          "min_descent_margin": 0.0,
+          "max_abs_mu_hat": 0.233108,
+          "per_step": [
+            {
+              "t": 0,
+              "iters": 1,
+              "psi_init": 0.001155,
+              "psi_final": 0.0,
+              "max_final_H_drift": 0.0
+            },
+            {
+              "t": 1,
+              "iters": 8,
+              "psi_init": 0.030885,
+              "psi_final": 0.00116,
+              "max_final_H_drift": 0.007819
+            },
+            {
+              "t": 2,
+              "iters": 19,
+              "psi_init": 0.029264,
+              "psi_final": 0.002736,
+              "max_final_H_drift": 0.008123
+            },
+            {
+              "t": 3,
+              "iters": 12,
+              "psi_init": 0.030394,
+              "psi_final": 0.00184,
+              "max_final_H_drift": 0.007754
+            },
+            {
+              "t": 4,
+              "iters": 11,
+              "psi_init": 0.03334,
+              "psi_final": 0.001033,
+              "max_final_H_drift": 0.007592
+            },
+            {
+              "t": 5,
+              "iters": 11,
+              "psi_init": 0.034274,
+              "psi_final": 0.00161,
+              "max_final_H_drift": 0.008231
+            }
+          ]
+        },
+        "noisy_step_beta0.4": {
+          "eps": 0.05,
+          "gamma": 0.008333,
+          "beta_bound": 0.4,
+          "num_predicates_per_step": 47,
+          "total_iters": 67,
+          "theoretical_bound_from_psi0": 2731.07,
+          "theoretical_worst_case_bound": 411428.57,
+          "initial_psi_sum": 0.159312,
+          "final_psi_sum": 0.00797,
+          "initial_H_drift_sum": 0.666394,
+          "final_H_drift_sum": 0.040749,
+          "min_descent_margin": 1.51588e-05,
+          "max_abs_mu_hat": 0.241108,
+          "per_step": [
+            {
+              "t": 0,
+              "iters": 1,
+              "psi_init": 0.001155,
+              "psi_final": 9e-06,
+              "max_final_H_drift": 0.003021
+            },
+            {
+              "t": 1,
+              "iters": 8,
+              "psi_init": 0.030885,
+              "psi_final": 0.001238,
+              "max_final_H_drift": 0.008006
+            },
+            {
+              "t": 2,
+              "iters": 21,
+              "psi_init": 0.029264,
+              "psi_final": 0.002589,
+              "max_final_H_drift": 0.007734
+            },
+            {
+              "t": 3,
+              "iters": 14,
+              "psi_init": 0.030394,
+              "psi_final": 0.001675,
+              "max_final_H_drift": 0.007566
+            },
+            {
+              "t": 4,
+              "iters": 11,
+              "psi_init": 0.03334,
+              "psi_final": 0.000904,
+              "max_final_H_drift": 0.006823
+            },
+            {
+              "t": 5,
+              "iters": 12,
+              "psi_init": 0.034274,
+              "psi_final": 0.001554,
+              "max_final_H_drift": 0.007599
+            }
+          ]
+        }
+      }
+    }
+  },
+  "separation_theory": {
+    "prop_S1a": {
+      "S_hom_max_gap": "0",
+      "S_int_max_gap": "0",
+      "S_thresh_max_gap": "0",
+      "T_const1_gap": "-1/2",
+      "global_snell_gap": "1/2",
+      "verified": true
+    },
+    "thm_S1c": {
+      "cases": [
+        {
+          "delta": "1/2",
+          "S_det_max_gap": "0",
+          "S_int_max_gap": "0",
+          "S_int_distinct_taus": 5,
+          "tau_minus_delta_gap": "1/4",
+          "S_hom_max_gap": "1/4",
+          "expected_gap": "1/4"
+        },
+        {
+          "delta": "1/4",
+          "S_det_max_gap": "0",
+          "S_int_max_gap": "0",
+          "S_int_distinct_taus": 5,
+          "tau_minus_delta_gap": "3/8",
+          "S_hom_max_gap": "3/8",
+          "expected_gap": "3/8"
+        },
+        {
+          "delta": "1/10",
+          "S_det_max_gap": "0",
+          "S_int_max_gap": "0",
+          "S_int_distinct_taus": 5,
+          "tau_minus_delta_gap": "9/20",
+          "S_hom_max_gap": "9/20",
+          "expected_gap": "9/20"
+        }
+      ],
+      "verified": true
+    },
+    "thm_S2a": {
+      "S_1probe_max_gap": "0",
+      "is_peacock": true,
+      "tau_minus_half_gap": "1/4",
+      "S_thresh_lower_max_gap": "1/4",
+      "verified": true
+    },
+    "thm_S2b": {
+      "num_paths": 14,
+      "S_1probe_max_gap": "0",
+      "S_hom_max_gap": "0",
+      "is_peacock": true,
+      "explicit_S_Mark_gap": "1/36",
+      "exhaustive_S_Mark_max_gap": "1/36",
+      "explicit_S_2mem_gap": "1/12",
+      "global_snell_gap": "1/12",
+      "verified": true
+    },
+    "thm_S2d": {
+      "cases": [
+        {
+          "M": 2,
+          "num_paths": 6,
+          "S_1probe_max_gap": "0",
+          "is_peacock": true,
+          "sup_S_Mark_exact": "1/16",
+          "lindsey_upper_bound": 0.0625,
+          "sup_S_2mem_exact": "1/8",
+          "exact_ratio": "2",
+          "sqrt_2M_lower_bound": 2.0
+        },
+        {
+          "M": 4,
+          "num_paths": 22,
+          "S_1probe_max_gap": "0",
+          "is_peacock": true,
+          "sup_S_Mark_exact": "1/32",
+          "lindsey_upper_bound": 0.04419417,
+          "sup_S_2mem_exact": "1/8",
+          "exact_ratio": "4",
+          "sqrt_2M_lower_bound": 2.828427
+        },
+        {
+          "M": 8,
+          "num_paths": 78,
+          "S_1probe_max_gap": "0",
+          "is_peacock": true,
+          "sup_S_Mark_exact": "1/32",
+          "lindsey_upper_bound": 0.03125,
+          "sup_S_2mem_exact": "1/8",
+          "exact_ratio": "4",
+          "sqrt_2M_lower_bound": 4.0
+        }
+      ],
+      "verified": true
+    },
+    "thm_S3a": {
+      "cases": [
+        {
+          "k": 1,
+          "horizon": 3,
+          "eta": "1/4",
+          "num_paths": 6,
+          "S_k_probe_max_gap": "0",
+          "all_proper_subsets_zero_drift": true,
+          "is_peacock": true,
+          "S_kp1_probe_gap_exact": "9/32",
+          "expected_formula": "9/32",
+          "ge_9_32": true
+        },
+        {
+          "k": 2,
+          "horizon": 4,
+          "eta": "1/6",
+          "num_paths": 14,
+          "S_k_probe_max_gap": "0",
+          "all_proper_subsets_zero_drift": true,
+          "is_peacock": true,
+          "S_kp1_probe_gap_exact": "125/432",
+          "expected_formula": "125/432",
+          "ge_9_32": true
+        },
+        {
+          "k": 3,
+          "horizon": 5,
+          "eta": "1/8",
+          "num_paths": 30,
+          "S_k_probe_max_gap": "0",
+          "all_proper_subsets_zero_drift": true,
+          "is_peacock": true,
+          "S_kp1_probe_gap_exact": "2401/8192",
+          "expected_formula": "2401/8192",
+          "ge_9_32": true
+        }
+      ],
+      "verified": true
+    },
+    "thm_S3b": {
+      "cases": [
+        {
+          "k": 2,
+          "M": 2,
+          "horizon": 4,
+          "num_paths": 14,
+          "S_2probe_gap": "0",
+          "sup_S_2mem_exact": "125/864",
+          "sup_S_3mem_exact": "125/432",
+          "exact_ratio": "2",
+          "sqrt_2M_lower_bound": 2.0
+        },
+        {
+          "k": 2,
+          "M": 4,
+          "horizon": 4,
+          "num_paths": 94,
+          "S_2probe_gap": "0",
+          "sup_S_2mem_exact": "125/1728",
+          "sup_S_3mem_exact": "125/432",
+          "exact_ratio": "4",
+          "sqrt_2M_lower_bound": 2.828427
+        }
+      ],
+      "verified": true
+    },
+    "thm_2A_2B": {
+      "theorem_2A": {
+        "n": 4,
+        "N": 8,
+        "m": 5,
+        "tight_box_coords": 8,
+        "checklist_all_zero": true,
+        "D1_exact": "1/2",
+        "D1_lower_bound": "3/16",
+        "sup_gap_exact": "1/4",
+        "sup_gap_lower_bound": "3/32",
+        "d_inf_1_LP": 0.25
+      },
+      "theorem_2B": {
+        "n": 6,
+        "N": 32,
+        "m": 8,
+        "best_S_star": [
+          0,
+          1,
+          3
+        ],
+        "max_checklist_gap_exact": "0",
+        "averaging_bound": 0.127,
+        "parity_T_star_gap_exact": "1/4"
+      },
+      "verified": true
+    },
+    "thm_3A_sqrt_n": {
+      "cases": [
+        {
+          "m": 1,
+          "k": 1,
+          "n": 3,
+          "L": 1,
+          "num_paths": 4,
+          "S_k_probe_gap": "0",
+          "is_peacock": true,
+          "D1_exact": "1/2",
+          "D1_lower_bound": "1/2",
+          "sqrt_n_ceiling": 1.732051,
+          "T_star_gap_exact": "1/4",
+          "T_star_lower_bound": "1/4",
+          "global_snell_gap": "1/4",
+          "d_inf_1_LP": 0.333333
+        },
+        {
+          "m": 2,
+          "k": 1,
+          "n": 5,
+          "L": 2,
+          "num_paths": 10,
+          "S_k_probe_gap": "0",
+          "is_peacock": true,
+          "D1_exact": "1/2",
+          "D1_lower_bound": "3/8",
+          "sqrt_n_ceiling": 2.236068,
+          "T_star_gap_exact": "1/8",
+          "T_star_lower_bound": "3/32",
+          "global_snell_gap": "3/16",
+          "d_inf_1_LP": 0.258333
+        },
+        {
+          "m": 3,
+          "k": 1,
+          "n": 7,
+          "L": 2,
+          "num_paths": 22,
+          "S_k_probe_gap": "0",
+          "is_peacock": true,
+          "D1_exact": "5/8",
+          "D1_lower_bound": "1/2",
+          "sqrt_n_ceiling": 2.645751,
+          "T_star_gap_exact": "3/16",
+          "T_star_lower_bound": "1/8",
+          "global_snell_gap": "7/32",
+          "d_inf_1_LP": 0.283333
+        },
+        {
+          "m": 4,
+          "k": 2,
+          "n": 10,
+          "L": 2,
+          "num_paths": 46,
+          "S_k_probe_gap": "0",
+          "is_peacock": true,
+          "D1_exact": "3/4",
+          "D1_lower_bound": "5/8",
+          "sqrt_n_ceiling": 3.162278,
+          "T_star_gap_exact": "3/16",
+          "T_star_lower_bound": "5/32",
+          "global_snell_gap": "1/4",
+          "d_inf_1_LP": 0.321217
+        }
+      ],
+      "verified": true
+    },
+    "thm_3B_toy_prg": {
+      "lambda": 3,
+      "horizon": 13,
+      "num_paths": 192,
+      "avg_cond_entropy_bits": 0.25,
+      "D1_exact": "29/64",
+      "D1_ge_3_8": true,
+      "global_snell_sup_gap": "257/1152",
+      "global_snell_max_gap": "257/1152",
+      "verified": true
+    },
+    "thm_4_drift_ratios": {
+      "ratios": [
+        {
+          "n": 1,
+          "C4a_ratio": "1",
+          "C4b_ratio_Gtwo": "2",
+          "C4b_ratio_Osc": "1"
+        },
+        {
+          "n": 2,
+          "C4a_ratio": "3",
+          "C4b_ratio_Gtwo": "4",
+          "C4b_ratio_Osc": "2"
+        },
+        {
+          "n": 4,
+          "C4a_ratio": "7",
+          "C4b_ratio_Gtwo": "8",
+          "C4b_ratio_Osc": "4"
+        },
+        {
+          "n": 7,
+          "C4a_ratio": "13",
+          "C4b_ratio_Gtwo": "14",
+          "C4b_ratio_Osc": "7"
+        }
+      ],
+      "one_sided_0_minus1_0": {
+        "G_one": "0",
+        "D1_plus": "1",
+        "D1": "2"
+      },
+      "verified": true
+    },
+    "thm_5_complexity": {
+      "thm_5A": [
+        {
+          "graph": "K3_triangle",
+          "N": 3,
+          "alpha_G": 1,
+          "num_paths": 16,
+          "sup_S_hom": "1/72",
+          "sup_S_Mark": "1/72",
+          "expected_alpha_over_8N2": "1/72"
+        },
+        {
+          "graph": "P4_path",
+          "N": 4,
+          "alpha_G": 2,
+          "num_paths": 19,
+          "sup_S_hom": "1/64",
+          "sup_S_Mark": "1/64",
+          "expected_alpha_over_8N2": "1/64"
+        },
+        {
+          "graph": "C5_cycle",
+          "N": 5,
+          "alpha_G": 2,
+          "num_paths": 26,
+          "sup_S_hom": "1/100",
+          "sup_S_Mark": "1/100",
+          "expected_alpha_over_8N2": "1/100"
+        },
+        {
+          "graph": "K13_star",
+          "N": 4,
+          "alpha_G": 3,
+          "num_paths": 19,
+          "sup_S_hom": "3/128",
+          "sup_S_Mark": "3/128",
+          "expected_alpha_over_8N2": "3/128"
+        }
+      ],
+      "thm_5B": [
+        {
+          "formula": "sat_3vars",
+          "k": 3,
+          "num_sat": 4,
+          "sup_S_all": "1/8",
+          "expected": "1/8"
+        },
+        {
+          "formula": "unsat_3vars",
+          "k": 3,
+          "num_sat": 0,
+          "sup_S_all": "0",
+          "expected": "0"
+        }
+      ],
+      "thm_5C": [
+        {
+          "case": "TV_0",
+          "TV": "0",
+          "sup_S_all": "0",
+          "expected_TV_over_4": "0"
+        },
+        {
+          "case": "TV_1_3",
+          "TV": "1/3",
+          "sup_S_all": "1/12",
+          "expected_TV_over_4": "1/12"
+        },
+        {
+          "case": "TV_3_4",
+          "TV": "3/4",
+          "sup_S_all": "3/16",
+          "expected_TV_over_4": "3/16"
+        }
+      ],
+      "verified": true
+    }
+  }
+}
