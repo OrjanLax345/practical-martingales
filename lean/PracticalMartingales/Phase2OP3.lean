@@ -72,11 +72,11 @@ lemma pathSupDist_le {X M : Fin (n + 1) → Ω → ℝ} {ω : Ω} {b : ℝ}
   pathSup_le h
 
 /-- The Snell-spread martingale `N_t = M^U_t - M^L_t`. -/
-private noncomputable def snellSpreadMartingale (P : FiniteProbSpace Ω) (F : FiniteFiltration Ω n)
+noncomputable def snellSpreadMartingale (P : FiniteProbSpace Ω) (F : FiniteFiltration Ω n)
     (X : Fin (n + 1) → Ω → ℝ) (t : Fin (n + 1)) (ω : Ω) : ℝ :=
   doobMartingale P F (snell P F X) t ω - doobMartingale P F (lowerSnell P F X) t ω
 
-private lemma snellSpreadMartingale_isMartingale (P : FiniteProbSpace Ω) (F : FiniteFiltration Ω n)
+lemma snellSpreadMartingale_isMartingale (P : FiniteProbSpace Ω) (F : FiniteFiltration Ω n)
     {X : Fin (n + 1) → Ω → ℝ} (hadapt : F.IsAdapted X) :
     IsMartingale P F (snellSpreadMartingale P F X) := by
   have hMU := doobMartingale_isMartingale P F (snell_adapted P F hadapt)
@@ -97,7 +97,7 @@ private lemma snellSpreadMartingale_isMartingale (P : FiniteProbSpace Ω) (F : F
       ring
     rw [hsplit, hMU.2 t A hA, hML.2 t A hA, sub_self]
 
-private lemma snellSpreadMartingale_nonneg (P : FiniteProbSpace Ω) (F : FiniteFiltration Ω n)
+lemma snellSpreadMartingale_nonneg (P : FiniteProbSpace Ω) (F : FiniteFiltration Ω n)
     {X : Fin (n + 1) → Ω → ℝ} (hadapt : F.IsAdapted X) (t : Fin (n + 1)) {ω : Ω}
     (hp : P.prob ω ≠ 0) :
     0 ≤ snellSpreadMartingale P F X t ω := by
@@ -105,7 +105,7 @@ private lemma snellSpreadMartingale_nonneg (P : FiniteProbSpace Ω) (F : FiniteF
   linarith [doobMartingale_snell_ge P F hadapt t ω hp,
     doobMartingale_lowerSnell_le P F hadapt t ω hp]
 
-private lemma snellSpreadMartingale_expect (P : FiniteProbSpace Ω) (F : FiniteFiltration Ω n)
+lemma snellSpreadMartingale_expect (P : FiniteProbSpace Ω) (F : FiniteFiltration Ω n)
     {X : Fin (n + 1) → Ω → ℝ} (hadapt : F.IsAdapted X) (t : Fin (n + 1)) :
     P.expect (snellSpreadMartingale P F X t) =
       P.expect (snell P F X 0) - P.expect (lowerSnell P F X 0) := by
@@ -122,7 +122,7 @@ private lemma snellSpreadMartingale_expect (P : FiniteProbSpace Ω) (F : FiniteF
 /-- **Predictability Collapse at Terminal Step**:
 Since `S_n = L_n = X_n`, the terminal spread `N_n = A^L_n - A^U_n` is `F_{n-1}`-measurable!
 Hence `N_n = N_{n-1}` a.s. on every positive-probability outcome. -/
-private lemma snellSpreadMartingale_last_eq_prev (P : FiniteProbSpace Ω) (F : FiniteFiltration Ω n)
+lemma snellSpreadMartingale_last_eq_prev (P : FiniteProbSpace Ω) (F : FiniteFiltration Ω n)
     {X : Fin (n + 1) → Ω → ℝ} (hadapt : F.IsAdapted X) (hn : 1 ≤ n)
     {ω : Ω} (hp : P.prob ω ≠ 0) :
     let lastStep : Fin n := ⟨n - 1, by omega⟩

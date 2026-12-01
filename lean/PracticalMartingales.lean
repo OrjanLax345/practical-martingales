@@ -8,3 +8,6 @@ import PracticalMartingales.Separations
 import PracticalMartingales.Impossibility
 import PracticalMartingales.Phase2Positive
 import PracticalMartingales.Phase2OP3
+import PracticalMartingales.Phase3Duality
+import PracticalMartingales.Phase3OP1Prime
+import PracticalMartingales.Phase4Frontiers

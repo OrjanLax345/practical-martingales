@@ -334,6 +334,37 @@ def main() -> int:
         if not data2["metadata"]["all_verified"]:
             errors.append("results_phase2.json has all_verified != true")
 
+    res3_path = paper_dir.parent / "python" / "results_phase3.json"
+    if res3_path.exists():
+        data3 = json.loads(res3_path.read_text(encoding="utf-8"))
+        must_appear_p3 = [
+            "0.0425",     # Alg P3.1 dense M=80 subopt
+            "0.1995",     # Thm P3.2 PASS final_F_err
+            "0.2612",     # Thm P3.2 REFUTE mu_profit
+            "0.2264",     # Thm P3.3 REFUTE witness gap
+            r"\frac{711}{256}",  # Phi_Osc(8)
+        ]
+        for s in must_appear_p3:
+            if s not in tex_raw:
+                errors.append(f"Expected Phase 3 value '{s}' from results_phase3.json not found in main.tex")
+        if not data3["metadata"]["all_verified"]:
+            errors.append("results_phase3.json has all_verified != true")
+
+    res4_path = paper_dir.parent / "python" / "results_phase4.json"
+    if res4_path.exists():
+        data4 = json.loads(res4_path.read_text(encoding="utf-8"))
+        must_appear_p4 = [
+            "0.7851",     # S^1 spherical net ratio
+            "0.631",      # L log L max observed/bound
+            r"\frac{17}{120}",  # Fixed friction 1/4 exact midpoint
+            "4.05565",    # p=1.1 asymp LB
+        ]
+        for s in must_appear_p4:
+            if s not in tex_raw:
+                errors.append(f"Expected Phase 4 value '{s}' from results_phase4.json not found in main.tex")
+        if not data4["metadata"]["all_verified"]:
+            errors.append("results_phase4.json has all_verified != true")
+
     print(f"Checked: {tex_path.name} ({len(tex_raw.splitlines())} lines), {bib_path.name} ({len(bib_entries)} entries)")
     print(f"Labels: {len(labels)} defined, {len(refs)} referenced")
     print(f"Citations: {len(cited)} / {len(bib_entries)} BibTeX keys cited (100% coverage: {len(cited) == len(bib_entries)})")

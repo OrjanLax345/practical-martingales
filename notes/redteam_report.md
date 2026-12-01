@@ -1,7 +1,7 @@
 # Red-Team Audit Report: "Martingale, for Practical Purposes" (MPP)
 
 **Auditor**: `red-teamer`  
-**Last Updated**: **ALL Phase 1 (6/6) + Phase 2 (5/5) components PASSED** with **0 open issues** across the entire project (**28 total issues opened and verified resolved**: 2 High, 13 Medium, 13 Low).
+**Last Updated**: **ALL Phase 1 (6/6), Phase 2 (5/5), and Option 2 Real-World Market Auditor (`markets/`) components PASSED** with **0 open issues** across the entire project (**28 total issues opened and verified resolved**: 2 High, 13 Medium, 13 Low).
 
 ---
 
@@ -111,7 +111,7 @@
 | P2-3. Python Lab (Phase 2) | `@python-lab` | `python/` | **PASSED** (14/14 tests OK, 6+3 Phase 2 modules verified) | 0 |
 | P2-4. Lean 4 Formalization (Phase 2) | `@lean-formalizer` | `lean/` | **PASSED** (7,292 lines, 68 axiom-verified theorems, 0 sorry) | 0 |
 | P2-5. Release Package & Expanded Paper | `@paper-writer` | `README.md`, `.github/`, `release/`, `paper/` | **PASSED** (1,812-line paper, 554,490 B PDF, arXiv removed per #67, clean CI, README, Aldous email) | 0 |
-| P3-1. Real-World Market Auditor | `@python-lab` | `markets/` | Pending | — |
+| P3-1. Real-World Market Auditor | `@python-lab` | `markets/` | **PASSED** (12 real datasets, 4/4 markets + 14/14 python tests OK, 0 leakage) | 0 |
 
 ### Phase 2 Issue Tracker
 
@@ -127,3 +127,77 @@
 | `P2PAP-1` | P2 Release / CI | **Medium** | **Resolved (#61)** | `.github/workflows/ci.yml` replaced raw `grep` on `.lean` files with Python parser on `VerifyAxioms.lean` output and added `python python/run_phase2_experiments.py` to the Python CI job. |
 | `P2PAP-2` | P2 Expanded Paper | **Medium** | **Resolved (#63)** | Fixed `paper/main.tex:1771` (`tab:lean`) to `\texttt{supermartingale\_total\_condVar\_le\_sq}` (0 whole-word missing Lean identifiers across all of Sec. 10), re-ran `python release/build_arxiv_bundle.py` (`paper/main.pdf` 554,490 B, `release/arxiv_submission.tar.gz` 68,605 B), and confirmed `paper/check_latex.py` passes with 0 errors (1,812 lines, 46/46 BibTeX keys cited). |
 | `P2PAP-3` | P2 Release / CI | **Medium** | **Resolved (#63)** | Updated `.github/workflows/ci.yml:59–79` to parse `#print axioms` with multiline `re.finditer(..., re.DOTALL)`, live-verified against all 68 theorems (including all 10 multiline-wrapped entries) strictly on `{propext, Classical.choice, Quot.sound}` with zero `sorryAx`. |
+
+### Option 2 Real-World Market Auditor (`markets/`) Verification Notes
+- **Zero lookahead & leakage**: Verified line-by-line across `markets/data_fetch.py` and `markets/market_auditor.py` (strictly causal carry-forward Polymarket resampling; strict chronological 60% `TRAIN` / $n$-bar embargo / 40% strictly non-overlapping `TEST` splits; all quantile bin edges, barrier grids, Snell DP values, trade directions $s^* \in \{\pm 1\}$, and drift slopes $\hat{\mu}_{\mathrm{train}}$ fit strictly on `TRAIN`). Independently verified `test_zero_lookahead_canary` (+100× test mutation leaves every learned policy bit-for-bit identical).
+- **Statistical & transaction-cost rigor**: Non-overlapping test windows (disjoint return intervals), circular block bootstrap (calendar-day clustered block bootstrap for pooled Polymarket), exact step-down Holm–Bonferroni correction, paired `excess_over_S_det` tests, and zero friction charged when $\tau = 0$ (`traded = tau_test > 0`).
+- **Real data authenticity**: Verified all 12 SHA-256 checksums in `markets/data/manifest.json` and spot-checked genuine public API records (Polymarket contracts up to $82M volume, 20-year daily Yahoo Finance ETFs 2006–2026, Coinbase hourly/daily crypto 2021–2026).
+- **Independent execution**: `python -m unittest discover -s markets -v` (**4/4 OK**, including both exact multiplicative & $[0,1]$ martingale null controls and AR(1) positive signal detection) and `python -m unittest discover -s python -v` (**14/14 OK**, untouched).
+- **Key quantitative audit note**: Even the lone positive Holm-significant drift-neutralized cell (`BTC-USD_1h_24h` `S_bar`, $+79.9^*$ bps) is a bear-regime directional coincidence (`direction = -1` short barrier during the Q4 2026 crypto drawdown, scoring *below* pure short `const_24`'s $+88.9$ bps) rather than path-dependent timing edge—reinforcing the empirical EMH/MPP conclusion even more strongly.
+- **Verdict**: **PASSED** (0 open issues).
+
+---
+
+## Phase 3 Audit Status (Frontier Open Problems $\mathrm{OP1}'$–$\mathrm{OP4}'$)
+
+| Phase 3 Component | Owner | File / Directory | Status | Open High/Med Issues |
+|---|---|---|---|---|
+| P3-1. Positive Theory ($\mathrm{OP2}'$, $\mathrm{OP3}'$, $\mathrm{OP4}'$) | `@theory-pos` | `notes/phase3_positive.md` | **PASSED** | 0 |
+| P3-2. Exact $\mathrm{OP1}'$ Constant & $\mathrm{OP2}'$ Burn-In LB | `@theory-sep` | `notes/phase3_op1prime.md` | **PASSED** | 0 |
+| P3-3. Python Lab (Phase 3) | `@python-lab` | `python/` | **PASSED** (16/16 tests OK, 10/10 P3 modules verified) | 0 |
+| P3-4. Lean 4 Formalization (Phase 3) | `@lean-formalizer` | `lean/` | **PASSED** (10,361 lines, 93 axiom-verified theorems, 0 sorry) | 0 |
+
+### Phase 3 Issue Tracker
+
+| ID | Component | Severity | Status | Summary |
+|---|---|---|---|---|
+| `P3POS-1` | P3 Positive Theory | **Medium** | **Resolved (#91)** | Thm P3.1 Step 4 (`phase3_positive.md:95–102`): defined $A := R\sqrt{\frac{32nML}{3N_1}} + \frac{74 n^2 MRL}{N_1}$ directly, giving $\mathcal{E}_0 \le \mathcal{E}^* \le 2A$, $\mathbb{E}[e_0(S_0)] \le \frac{1}{2}\mathcal{E}^* + A \le 2A$, and $\mathcal{E}_0 + \mathbb{E}[e_0(S_0)] \le 4A$ (exact same constants $2731$ and $1184$, verified). |
+| `P3POS-2` | P3 Positive Theory | Low | **Resolved (#91)** | Thm P3.2(3) (`phase3_positive.md:147,161–163`) now explicitly assumes $\varepsilon_1, \gamma_1 \ge 0$ and sharpens the converse to $\max(\varepsilon_1, \Lambda\gamma_1) \le \frac{\varepsilon}{2}$; Thm P3.3 (`phase3_positive.md:172,181–182`) indexes MWU over signed pairs $\mathcal{A} = \mathcal{F} \times \{-1, +1\}$ ($|\mathcal{A}| = 2|\mathcal{F}| \ge 2$ always). |
+| `P3SEP-1` | P3 Exact $\mathrm{OP1}'$ & $\mathrm{OP2}'$ LB | Low | **Resolved (#93)** | Thm P3-5 (`phase3_op1prime.md:238,244–246`) now explicitly states "deterministic transitions on all test/payoff steps and zero one-step payoff variance ($\mathrm{Var}(X_{t+1} \mid S_t) \equiv 0$ everywhere)", $X_t = 0$ on `wait`/test states, and `wait` staying in `wait` at step $n-1 \to n$. |
+
+### Phase 3 Theory Verification Notes
+- **`notes/phase3_positive.md` (`@theory-pos`) — PASSED (0 open issues)**:
+  - **$\mathrm{OP2}'$ (Alg P3.1 & Thm P3.1)**: Verified Two-Way Quota-Subsampled Empirical-Model Snell DP (`N = O(n M R^2 \ln(nM/\delta)/\varepsilon^2 + n^2 M R \ln(nM/\delta)/\varepsilon)`), completely eliminating the Phase 2 $M^2$ burn-in factor via exact Markov generative-table coupling on deterministic quotas $k_t(s) = \max(0, \lfloor \frac{1}{2} N_t^{\mathrm{est}}(s) - 4L \rfloor)$. All conditional independence, Bernstein, Cauchy–Schwarz, AM–GM, and sample-complexity constants ($2731$, $1184$, $m_{\mathrm{val}}$) independently verified after `P3POS-1` fix (#91).
+  - **$\mathrm{OP3}'$ (Lem P3.2a, Thm P3.2, Thm P3.3)**: Verified Hahn–Banach-free MWU regret bound ($e^{-x} \le 1 - x + x^2$ on $[-1/2, 1/2]$), complexity-preserving $(\mathcal{F}, \mathcal{H})$ superhedging/pseudo-martingale dichotomy (universal limited-liability floor $> -2$, profit $> \varepsilon/2$, exact soundness converse $\max(\varepsilon_1, \Lambda\gamma_1) \le \varepsilon/2$), and finite-$\mathcal{F}$ $K$-sparse exact martingale dichotomy after `P3POS-2` fix (#91).
+  - **$\mathrm{OP4}'$ (Thm P3.4, Thm P3.5, Cor P3.6)**: Verified continuous-time non-Markov two-sided barrier checklist of size $O(B_0^3/\varepsilon^3 + 1)$ (diffusion-free, all 8 quantile cases + open-barrier DCT verified) and $d$-dim path-dependent feature checklist + explicit Doob-$L^2$ regularity $C_Z = \max(1, B_0) + 2\Sigma$ for $(X_t, m_t, M_t, \int_0^t X_r\,dr)$.
+- **`notes/phase3_op1prime.md` (`@theory-sep`) — PASSED (0 open High/Med issues, 1 Low wording polish `P3SEP-1`)**:
+  - **$\mathrm{OP1}'$ Exact Closed-Form Solution (Thm P3-1, Lem P3-2, Lem P3-3, Lem P3-4)**: Independently verified every algebraic step, recurrence, measurability/martingale projection, backward induction (including $n=1, 2$ boundary cases and $N_n = N_{n-1}$ a.s.), and exact `Fraction` caterpillar dual witnesses for $n = 1, \dots, 8$ ($\epsilon = 1/7$): exact $\ell_1 \le 1$ on every leaf, exact orthogonality to every basis martingale, and exact inner product $(1-\epsilon)\Phi(n)\epsilon^n$ matching all five upper bounds ($\Phi_{\mathrm{Osc}}(n) = \alpha_n$, $\Phi_{\mathrm{gen}}(n) = 2\alpha_n$, $\Phi_{\mathrm{triv}}(n) = 2\alpha_{n-1}+\beta_{n-1}$, $\Phi_{\mathrm{pin,triv}}(n) = 2(\alpha_{n-1}+\beta_{n-1})$, $\Phi_{\mathrm{pin,gen}}(n) = 2(\alpha_{n-1}+\beta_{n-1})+1$, yielding $c_{\mathrm{Osc}} = 1/3$ and $c_{\mathrm{gen}} = c_{\mathrm{triv}} = c_{\mathrm{pin,triv}} = c_{\mathrm{pin,gen}} = 2/3$).
+  - **$\mathrm{OP2}'$ Zero-Variance Burn-In Lower Bound (Thm P3-5)**: Independently verified the exact occupancy schedule $\mathbb{P}(S_t = s) = \frac{p}{K}$, exact suboptimality identity $V_0^*(\theta) - \mathbb{E}_\theta[X_{\widehat{T}_D} \mid D] = \frac{pR}{K}\sum_{j=1}^K |\widehat{p}_j(D) - \mathbf{1}_{\{\theta_j=+1\}}|$ for arbitrary (even randomized/non-Markov) stopping times, missing-mass conditioning on $U_j$, and Bernoulli lower bound $N \ge \frac{(n-1)(M-3)R}{8\varepsilon} = \Omega(nMR/\varepsilon)$.
+- **Phase 3 Python Lab (`python/verify_phase3.py`, `run_phase3_experiments.py`, `results_phase3.json`, `test_mpp_lab.py`) — PASSED (0 open issues)**:
+  - Audited all 10 verification modules line-by-line for faithfulness & non-circularity; independently executed `python -m unittest discover -s python -v` (**16/16 OK**, 27.43s) and `python python/run_phase3_experiments.py` (**10/10 verified**, `all_verified: true`, 21.53s).
+- **Phase 3 Lean 4 Formalization (`lean/PracticalMartingales/Phase3Duality.lean`, `Phase3OP1Prime.lean`, `VerifyAxioms.lean`) — PASSED (0 open issues)**:
+  - Independently ran `lake build` (**exited 0**, 4,152 jobs) and `lake env lean VerifyAxioms.lean` (**exited 0**); parsed all **93/93** headline theorems (`45` Phase 1 + `23` Phase 2 + `25` new Phase 3) via multiline regex confirming strict dependence on `[propext, Classical.choice, Quot.sound]` with zero `sorryAx`.
+  - Exact line counts & forbidden-token audit across all 14 `.lean` files: `10,253` library lines (`Phase3Duality.lean` 1,206 + `Phase3OP1Prime.lean` 1,832) + `108` `VerifyAxioms.lean` = **`10,361` total lines**, **0 forbidden tokens** (`sorry`/`admit`/`axiom`/`native_decide`/`unsafe`/`implemented_by`/`extern`/`partial`) in code.
+  - Line-by-line audit of all 25 new Phase 3 theorem statements confirms 100% faithfulness and non-vacuity (`mwu_regret_bound`, `computational_superhedging_dichotomy`, `computational_superhedging_soundness`, `sparse_martingale_dichotomy`, `dual_bellman_terminal`/`step`, `op1prime_dual_backward_induction`, `op1prime_dual_osc/triv/pinned_upper`, `op1prime_primal_n2_upper`, and all 3 exact matching `op1prime_caterpillar_*_exact_lower` theorems for every $n$ and $\epsilon \in (0, 1)$).
+
+---
+
+## Phase 4 Audit Status ("Push Until It Breaks" — Frontiers A, B, C1, C2)
+
+| Phase 4 Component | Owner | File / Directory | Status | Open High/Med Issues |
+|---|---|---|---|---|
+| P4-1. Frontiers B & C1 (Online MPP & Friction/TV) | `@theory-pos` | `notes/phase4_online_friction.md` | **PASSED** | 0 |
+| P4-2. Frontiers A & C2 ($L^p$/$L\log L$ & Multi-Asset) | `@theory-sep` | `notes/phase4_lp_multidim.md` | **PASSED** | 0 |
+| P4-3. Python Lab (Phase 4) | `@python-lab` | `python/` | **PASSED** (18/18 tests OK, 10/10 P4 modules verified) | 0 |
+| P4-4. Lean 4 Formalization (Phase 4) | `@lean-formalizer` | `lean/` | **PASSED** (11,450 lines, 105 axiom-verified theorems, 0 sorry) | 0 |
+| P4-5. Mega v3 Manuscript & Release | `@paper-writer` | `paper/`, `README.md`, `.github/` | **PASSED** (2,321-line paper, 699,572 B PDF, 48/48 refs, 105 Lean CI, privacy CLEAN) | 0 |
+
+### Phase 4 Issue Tracker
+
+| ID | Component | Severity | Status | Summary |
+|---|---|---|---|---|
+| `P4POS-1` | P4 Frontiers B & C1 | **Medium** | **Resolved (#102)** | Thm P4.2(2) proof (`phase4_online_friction.md:70`) replaced false $\frac{1}{2}\min$ step with exact AM–GM + Cauchy–Schwarz $\frac{ab}{a+b} \le \frac{a+b}{4} \le \frac{\sqrt{a^2+b^2}}{2\sqrt{2}} \le \frac{\|w\|_2}{2}$ (and made the same step explicit in Thm P4.3(1), line 95). |
+| `P4POS-2` | P4 Frontiers B & C1 | Low | **Resolved (#102)** | All 3 precision fixes verified (`phase4_online_friction.md:28,66,121`: nonempty $\mathcal{S}$, $\ge T_-/(2T)$, $n \ge 2$ with strict exceedance for $n \ge 3$). |
+| `P4SEP-1` | P4 Frontiers A & C2 | **Medium** | **Resolved (#104)** | Thm P4-3(1) (`phase4_lp_multidim.md:160–169`) closed the Brownian-vs-caterpillar filtration immersion step explicitly via independent Brownian increments $\implies \mathbb{E}[C_s \mid \mathcal{F}_{t_s}] = \mathbb{E}[C_s \mid \mathcal{G}_s] \in \mathcal{G}_{s-1} \subseteq \mathcal{F}_{t_{s-1}}$, proving orthogonality of the Lem P3-4 dual witness $W$ to all $(\mathcal{F}_{t_k})$-martingales. |
+| `P4SEP-2` | P4 Frontiers A & C2 | Low | **Resolved (#104)** | Thm P4-2(2) (`phase4_lp_multidim.md:98`) explicitly justified $U_t, L_t$ being exact martingales on $t \le n-1$ for $X_{\mathrm{start}}^{(n,q)}$, so $A_{n-1}^U = A_{n-1}^L = 0$ and $N_{n-1} = U_{n-1} - L_{n-1} = 2q\mathbf{1}_{E_{n-1}}$. |
+
+### Phase 4 Verification Notes
+- **Phase 4 Python Lab (`python/verify_phase4.py`, `run_phase4_experiments.py`, `results_phase4.json`, `test_mpp_lab.py`) — PASSED (0 open issues)**:
+  - Audited all 10 verification modules (5 Frontiers B & C1 + 5 Frontiers A & C2) line-by-line; independently executed `python -m unittest discover -s python -v` (**18/18 OK**, 30.41s) and `python python/run_phase4_experiments.py` (**10/10 verified**, `all_verified: true`, 2.46s).
+- **Phase 4 Lean 4 Formalization (`lean/PracticalMartingales/Phase4Frontiers.lean` 1,074 lines, `PracticalMartingales.lean` 13 lines, `VerifyAxioms.lean` 122 lines) — PASSED (0 open issues)**:
+  - Independently ran `lake build` (**exited 0**, 4,154 jobs) and `lake env lean VerifyAxioms.lean` (**exited 0**); multiline regex parsed all **105/105** headline theorems (`45` Phase 1 + `23` Phase 2 + `25` Phase 3 + `12` Phase 4) confirming strict dependence on `[propext, Classical.choice, Quot.sound]` with zero `sorryAx`.
+  - Exact line counts across all 15 `.lean` files: `11,328` library lines + `122` `VerifyAxioms.lean` = **`11,450` total lines**, **0 forbidden tokens** in code.
+  - Line-by-line audit of all 12 new `Phase4Frontiers.lean` theorems confirms 100% faithfulness and non-vacuity (`frictionMidpoint_isMartingale`, `friction_snell_midpoint_upper`/`lower` for arbitrary adapted $\phi$ & arbitrary stopping times $\tau$, `pathwise_tv_trading_upper`/`lower`, `three_norm_trinity_n2_unbounded`, `online_endogenous_det_breakdown`, `online_value_stopping_ece_identity`, `multidim_l1_tetrahedron_three_quarters`, `multidim_l2_triangle_jung`, `multidim_linf_coord_upper`, and `multidim_linf_exact_d_over_2`).
+- **Mega v3 Manuscript & Release (`paper/main.tex`, `paper/main.pdf`, `paper/references.bib`, `paper/check_latex.py`, `README.md`, `.github/workflows/ci.yml`) — PASSED (0 open issues)**:
+  - Independently ran `python paper/check_latex.py` (**0 errors**, 2,321 lines, 103 labels, 48/48 BibTeX keys cited = 100% coverage; `paper/main.pdf` = 699,572 B); web-verified both new BibTeX entries (`jung1901kleinste` Crelle 123:241–257, `qiao2021stronger` STOC 2021:456–466).
+  - Verified all 14 highlight rows in `README.md` match the exact compiled theorem numbers in `paper/main.tex` (`Thm. 3.3` through `Thm. 9.10`), all Lean identifiers in `sec:lean` match `lean/` declarations, all Python numbers/tables/TikZ plots match `results*.json`, `.github/workflows/ci.yml` runs all 4 Python runners + 18 tests + 105-theorem multiline Lean axiom check + Tectonic PDF, candid Author's Note intact, and privacy/PII scan CLEAN (0 hits).

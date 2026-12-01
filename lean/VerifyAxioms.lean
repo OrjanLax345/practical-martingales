@@ -77,3 +77,46 @@ open PracticalMartingales
 #print axioms op3_snell_midpoint_dinf_pinned_upper
 #print axioms op3_caterpillar_osc_lower
 #print axioms op3_caterpillar_triv_lower
+
+-- Phase 3 Distributional Superhedging & OP3' Constructive MWU Dichotomies (13)
+#print axioms constPathLaw_isMartingaleLaw
+#print axioms martingaleLaw_expect_wealth_zero
+#print axioms weak_superhedging_duality
+#print axioms martingaleLaw_expect_le_superhedgePrice
+#print axioms superhedgePrice_add_le
+#print axioms superhedgePrice_smul_le
+#print axioms distributional_weak_duality
+#print axioms limited_liability_trading_extraction
+#print axioms mwu_regret_bound
+#print axioms computational_superhedging_dichotomy
+#print axioms computational_superhedging_soundness
+#print axioms avgLaw_isMartingaleLaw
+#print axioms sparse_martingale_dichotomy
+
+-- Phase 3 OP1' Exact Closed-Form Constants for Every Horizon n >= 1 (12)
+#print axioms dual_bellman_terminal
+#print axioms dual_bellman_step
+#print axioms dualProj_eq_condExp_succ
+#print axioms op1prime_dual_backward_induction
+#print axioms op1prime_dual_osc_upper
+#print axioms op1prime_dual_triv_upper
+#print axioms op1prime_dual_pinned_upper
+#print axioms snellMidpointHalf_isMartingale
+#print axioms op1prime_primal_n2_upper
+#print axioms op1prime_caterpillar_osc_exact_lower
+#print axioms op1prime_caterpillar_triv_exact_lower
+#print axioms op1prime_caterpillar_pin_triv_exact_lower
+
+-- Phase 4 Frontiers & Exact Breaking-Point Theorems (12)
+#print axioms frictionMidpoint_isMartingale
+#print axioms friction_snell_midpoint_upper
+#print axioms friction_snell_midpoint_lower
+#print axioms pathwise_tv_trading_upper
+#print axioms pathwise_tv_trading_lower
+#print axioms three_norm_trinity_n2_unbounded
+#print axioms online_endogenous_det_breakdown
+#print axioms online_value_stopping_ece_identity
+#print axioms multidim_l1_tetrahedron_three_quarters
+#print axioms multidim_l2_triangle_jung
+#print axioms multidim_linf_coord_upper
+#print axioms multidim_linf_exact_d_over_2

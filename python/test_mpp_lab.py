@@ -377,5 +377,108 @@ class TestPhase2Verifications(unittest.TestCase):
             self.assertTrue(val["verified"], f"Phase 2 separation verification failed for {key}")
 
 
+class TestPhase3Verifications(unittest.TestCase):
+    def test_phase3_positive_op2_op3_op4(self):
+        from verify_phase3 import (
+            verify_lemma_p3_2a_mwu_regret,
+            verify_op2_prime_quota_subsampled_snell,
+            verify_theorem_p3_2_constructive_fh_dichotomy,
+            verify_theorem_p3_3_sparse_martingale_dichotomy,
+            verify_theorem_p3_4_nonmarkov_barrier_checklist,
+            verify_theorem_p3_5_and_cor_p3_6_path_features,
+        )
+
+        op2p = verify_op2_prime_quota_subsampled_snell()
+        self.assertTrue(op2p["verified"])
+        self.assertTrue(
+            all(r["quota_event_Q_rate"] == 1.0 for r in op2p["dense_chain_linear_M_scaling"])
+        )
+
+        self.assertTrue(verify_lemma_p3_2a_mwu_regret()["verified"])
+
+        t32 = verify_theorem_p3_2_constructive_fh_dichotomy()
+        self.assertTrue(t32["verified"])
+        self.assertGreater(t32["pass_branch"]["rounds_used"], 0)
+        self.assertGreater(t32["refute_branch"]["min_superhedge_margin"], 0.0)
+        self.assertGreater(t32["refute_branch"]["min_wealth_floor"], -2.0)
+        self.assertTrue(t32["soundness_converse_lp"]["converse_holds"])
+
+        t33 = verify_theorem_p3_3_sparse_martingale_dichotomy()
+        self.assertTrue(t33["verified"])
+        self.assertLess(t33["pass_branch"]["exact_martingale_residual"], 1e-10)
+        self.assertTrue(t33["pass_branch"]["mixture_strictly_improves_over_nu0"])
+        self.assertLess(
+            t33["refute_branch"]["halted_at_round"], t33["refute_branch"]["K_max"]
+        )
+
+        t34 = verify_theorem_p3_4_nonmarkov_barrier_checklist()
+        self.assertTrue(t34["verified"])
+        self.assertTrue(t34["exact_atom_quantile_lemma"]["le_1_exact"])
+
+        t35 = verify_theorem_p3_5_and_cor_p3_6_path_features()
+        self.assertTrue(t35["verified"])
+
+    def test_phase3_op1prime_and_burnin_all(self):
+        from verify_phase3 import run_all_phase3_op1prime
+
+        res = run_all_phase3_op1prime()
+        for key, val in res.items():
+            self.assertTrue(val["verified"], f"Phase 3 OP1' verification failed for {key}")
+        self.assertEqual(
+            len(res["op1_prime_caterpillar_dual_witnesses_and_lp"]["exact_dual_witnesses_n1_to_8"]),
+            8,
+        )
+
+
+class TestPhase4Verifications(unittest.TestCase):
+    def test_phase4_frontiers_b_and_c1_all(self):
+        from verify_phase4 import run_all_phase4_online_friction
+
+        res = run_all_phase4_online_friction()
+        for key, val in res.items():
+            self.assertTrue(val["verified"], f"Phase 4 B/C1 verification failed for {key}")
+        self.assertTrue(
+            all(
+                r["ge_quarter_exact"]
+                for r in res["frontier_b_thm_p4_2_endogenous_bins"]["part1_deterministic_breakdown"]
+            )
+        )
+        self.assertTrue(
+            all(
+                r["exact_equality"]
+                for r in res["frontier_c1_thm_p4_4_friction_midpoint"]["parts_1_2_exact_friction_identity"]
+            )
+        )
+        self.assertEqual(
+            res["frontier_c1_thm_p4_5_tv_trinity"]["part3_n2_unbounded_blowup"][-1]["exact_ratio"],
+            "199/2",
+        )
+
+    def test_phase4_frontiers_a_and_c2_all(self):
+        from verify_phase4 import run_all_phase4_lp_multidim
+
+        res = run_all_phase4_lp_multidim()
+        for key, val in res.items():
+            self.assertTrue(val["verified"], f"Phase 4 A/C2 verification failed for {key}")
+        self.assertEqual(
+            res["frontier_c2_thm_p4_4_deterministic_jung"]["part2_l1_d3_tetrahedron"]["exact_ratio"],
+            "3/4",
+        )
+        self.assertTrue(
+            res["frontier_c2_thm_p4_5_stochastic_1_summing_explosion"]["p4_c2c_d2_spherical_net_64"][
+                "exceeds_jung_ceiling_1_over_sqrt2"
+            ]
+        )
+        self.assertEqual(
+            [
+                r["exact_l1_ratio"]
+                for r in res["frontier_c2_thm_p4_5_stochastic_1_summing_explosion"][
+                    "p4_c2d_l1_rademacher_d2_to_6"
+                ]
+            ],
+            ["1", "1", "4/3", "4/3", "8/5"],
+        )
+
+
 if __name__ == "__main__":
     unittest.main()
