@@ -1383,7 +1383,7 @@ Not all ``natural'' stopping-time classes are created equal. In this section we 
 \begin{figure}[t]
 \centering
 \begin{tikzpicture}[
-    scale=0.79, transform shape,
+    scale=0.73, transform shape,
     box/.style={draw, rounded corners=3pt, align=center, font=\small, inner sep=5pt, minimum width=2.4cm, fill=blue!5},
     qbox/.style={draw, rounded corners=3pt, align=center, font=\small, inner sep=5pt, minimum width=2.5cm, fill=orange!10},
     incl/.style={-{Stealth[length=2.1mm]}, thick, dotted, gray!75!black},
@@ -1393,30 +1393,30 @@ Not all ``natural'' stopping-time classes are created equal. In this section we 
 ]
     \node[box] (thresh) {$\calS_{\mathrm{thresh}}$\\(1-sided thresh.)};
     \node[box, right=1.35cm of thresh] (int) {$\calS_{\mathrm{det}} \cup \calS_{\mathrm{int}}$\\(det.\ \& intervals)};
-    \node[box, right=1.55cm of int] (hom) {$\calS_{\mathrm{hom}}$\\(time-homog.)};
-    \node[qbox, right=1.55cm of hom] (mark) {$\calS_{\mathrm{Mark}}$\\(space-time)};
+    \node[box, right=1.75cm of int] (hom) {$\calS_{\mathrm{hom}}$\\(time-homog.)};
+    \node[qbox, right=1.75cm of hom] (mark) {$\calS_{\mathrm{Mark}}$\\(space-time)};
 
-    \node[box, below=1.35cm of thresh] (probe1) {$\calS_{1\text{-probe}}$\\(1-step calib.)};
-    \node[box, below=1.35cm of hom] (det) {$\calS_{\mathrm{det}}$\\(deterministic)};
-    \node[qbox, below=1.35cm of mark] (mem2) {$\calS_{2\text{-mem}}$\\(2-step mem.)};
+    \node[box, below=1.40cm of thresh] (probe1) {$\calS_{1\text{-probe}}$\\(1-step calib.)};
+    \node[box, below=1.40cm of hom] (det) {$\calS_{\mathrm{det}}$\\(deterministic)};
+    \node[qbox, below=1.40cm of mark] (mem2) {$\calS_{2\text{-mem}}$\\(2-step mem.)};
 
-    \node[box, below=1.25cm of probe1] (probek) {$\calS_{k\text{-probe}} \to \calS_{(k+1)\text{-probe}}$\\($k$-step probes)};
-    \node[box, below=1.25cm of mem2] (memk) {$\calS_{k\text{-mem}} \to \calS_{(k+1)\text{-mem}}$\\($\dots \subsetneq \calT_n$)};
+    \node[box, below=1.30cm of probe1] (probek) {$\calS_{k\text{-probe}} \to \calS_{(k+1)\text{-probe}}$\\($k$-step probes)};
+    \node[box, below=1.30cm of mem2] (memk) {$\calS_{k\text{-mem}} \to \calS_{(k+1)\text{-mem}}$\\($\dots \subsetneq \calT_n$)};
 
     % Pure inclusions (dotted gray)
-    \draw[incl] (thresh) -- node[above,lbl]{$\subseteq$} (int);
-    \draw[incl] (det) -- node[above left,lbl]{$\subseteq$} (int);
+    \draw[incl] (thresh) -- node[above=2pt,lbl]{$\subseteq$} (int);
+    \draw[incl] (det) -- node[pos=0.52,fill=white,inner sep=1.5pt,lbl]{$\subseteq$} (int);
 
     % Proved exact (eps=0) separations (solid blue)
-    \draw[exact] (probe1) -- node[right,lbl]{$n=3$, gap $\frac{1}{4}$\\(Thm.~\ref{thm:markov-anatomy}a)} (thresh);
-    \draw[exact] (int) -- node[above,lbl]{$n=3$, $\frac{1-\delta}{2}$\\(Thm.~\ref{thm:interval-sep})} (hom);
-    \draw[exact] (hom) -- node[right,lbl]{$n=2$, sharp $\frac{1}{2}$\\(Prop.~\ref{prop:n2-sharp})} (det);
-    \draw[exact] (hom) -- node[above,lbl]{$n=3$, $D_3$\\(Thm.~\ref{thm:markov-anatomy}b)} (mark);
-    \draw[exact] (probe1) -- node[right,lbl]{XOR $\ge \frac{9}{32}$\\(Thm.~\ref{thm:k-hierarchy}a)} (probek);
+    \draw[exact] (probe1) -- node[right=3pt,lbl]{$n=3$, gap $\frac{1}{4}$\\(Thm.~\ref{thm:markov-anatomy}a)} (thresh);
+    \draw[exact] (int) -- node[above=3pt,lbl]{$n=3$, $\frac{1-\delta}{2}$\\(Thm.~\ref{thm:interval-sep})} (hom);
+    \draw[exact] (hom) -- node[right=3pt,lbl]{$n=2$, sharp $\frac{1}{2}$\\(Prop.~\ref{prop:n2-sharp})} (det);
+    \draw[exact] (hom) -- node[above=3pt,lbl]{$n=3$, $D_3$\\(Thm.~\ref{thm:markov-anatomy}b)} (mark);
+    \draw[exact] (probe1) -- node[right=3pt,lbl]{XOR $\ge \frac{9}{32}$\\(Thm.~\ref{thm:k-hierarchy}a)} (probek);
 
     % Proved quantitative (eps>0) unbounded separations (dashed red)
-    \draw[quant] (mark) -- node[right,lbl]{$\varepsilon=0$: \textbf{collapse} (Thm.~\ref{thm:markov-anatomy}c)\\$\varepsilon>0$: $\ge \sqrt{2M}$ (Thm.~\ref{thm:markov-anatomy}d)} (mem2);
-    \draw[quant] (mem2) -- node[right,lbl]{Hadamard $\ge \sqrt{2M}$\\(Thm.~\ref{thm:k-hierarchy}b)} (memk);
+    \draw[quant] (mark) -- node[right=3pt,lbl,align=left]{$\varepsilon=0$: \textbf{collapse} (Thm.~\ref{thm:markov-anatomy}c)\\$\varepsilon>0$: $\ge \sqrt{2M}$ (Thm.~\ref{thm:markov-anatomy}d)} (mem2);
+    \draw[quant] (mem2) -- node[right=3pt,lbl]{Hadamard $\ge \sqrt{2M}$\\(Thm.~\ref{thm:k-hierarchy}b)} (memk);
 \end{tikzpicture}
 \caption{Strict hierarchy of natural stopping-time classes. Dotted gray arrows indicate pure set inclusions ($\subseteq$). Solid blue arrows $A \to B$ denote proved \emph{exact} ($\varepsilon=0$) separations ($\exists X \in [-1,1]$ with $\Gamma_A(X)=0$ yet $\Gamma_B(X)>0$). Dashed red arrows denote proved \emph{quantitative} ($\varepsilon>0$) unbounded separations where exact zero-error collapses by $\pi$-$\lambda$, yet the gap ratio grows as $\sqrt{2M} \to \infty$.}
 \label{fig:hierarchy}
@@ -2591,8 +2591,8 @@ Thm.~\ref{thm:sharp-p}--\ref{thm:szk} & 3SAT ($k=3$), $\TV = \frac{1}{3},\frac{3
 
 We benchmarked our three constructive algorithms across horizon, state-space size, and sample budget:
 \begin{enumerate}[label=(\arabic*),leftmargin=1.8em]
-    \item \textbf{Sample-Split Fitted Two-Sided Snell DP (Algorithm~\ref{alg:fitted-snell}):} On a Markov grid process with $n=6, M=12$ (true $\Gamma(X) = 0.178054$), policies learned from $N = 2nm + m_{\mathrm{val}}$ trajectories ($N \in [800, 65000]$) were evaluated against exact ground truth (zero overfitting bias) across $10$ independent trials (Table~\ref{tab:scaling} and Figure~\ref{fig:empirical}, left). Mean suboptimality drops smoothly from $0.0320$ at $N=800$ to $0.000374$ at $N=65000$, tracking the theoretical $O(N^{-1/2})$ decay cleanly. In the explicit model, exact two-sided Snell DP and full $O(nM)$ checklist evaluation scale sub-millisecond up to $n=80, M=80$ (checklist size $6{,}481$, including the trivial baseline $\const_0$, i.e., $n(M+1)+1$, evaluated in $0.650\text{ ms}$; Snell DP in $0.767\text{ ms}$).
-    \item \textbf{Lipschitz Value-Bin Discretization (Theorem~\ref{thm:lipschitz-bins}):} On a smooth $1$-Lipschitz Markov process ($n=8$, fine resolution $M_{\mathrm{fine}}=200$, exact $D_1 = 0.180794$, $\Gamma = 0.134673$), sweeping $M_{\mathrm{bins}} \in \{4,8,16,32,64\}$ reduces the discretization gap $D_1 - \sum_{t,j}|d_{t,j}|$ from $0.037897$ down to $9.3 \times 10^{-5}$, well below the worst-case Popoviciu bound $nL/(2M)$ (Figure~\ref{fig:empirical}, right).
+    \item \textbf{Sample-Split Fitted Two-Sided Snell DP (Algorithm~\ref{alg:fitted-snell}):} On a Markov grid process with $n=6, M=12$ (true $\Gamma(X) = 0.178054$), policies learned from $N = 2nm + m_{\mathrm{val}}$ trajectories ($N \in [800, 65000]$) were evaluated against exact ground truth (zero overfitting bias) across $10$ independent trials (Table~\ref{tab:scaling} and Figure~\ref{fig:empirical}, top). Mean suboptimality drops smoothly from $0.0320$ at $N=800$ to $0.000374$ at $N=65000$, tracking the theoretical $O(N^{-1/2})$ decay cleanly. In the explicit model, exact two-sided Snell DP and full $O(nM)$ checklist evaluation scale sub-millisecond up to $n=80, M=80$ (checklist size $6{,}481$, including the trivial baseline $\const_0$, i.e., $n(M+1)+1$, evaluated in $0.650\text{ ms}$; Snell DP in $0.767\text{ ms}$).
+    \item \textbf{Lipschitz Value-Bin Discretization (Theorem~\ref{thm:lipschitz-bins}):} On a smooth $1$-Lipschitz Markov process ($n=8$, fine resolution $M_{\mathrm{fine}}=200$, exact $D_1 = 0.180794$, $\Gamma = 0.134673$), sweeping $M_{\mathrm{bins}} \in \{4,8,16,32,64\}$ reduces the discretization gap $D_1 - \sum_{t,j}|d_{t,j}|$ from $0.037897$ down to $9.3 \times 10^{-5}$, well below the worst-case Popoviciu bound $nL/(2M)$ (Figure~\ref{fig:empirical}, bottom).
     \item \textbf{Clipped $L^2$ Martingale Patching (Algorithm~\ref{alg:patching}):} On an $n=6, M=24, R=2$ process with $47$ predicates per step and target $\varepsilon = 0.05$ ($\gamma = 0.008333$), exact step sizes ($\beta = 0$) converge in just $62$ total updates ($2.7\%$ of the $\Psi_0$-based theoretical ceiling $2{,}294.09$) reducing $\sum_t \Psi_t$ from $0.159312$ to $0.008378$ and total $\calH$-drift from $0.666394$ to $0.039518 \le 0.05$. With noisy step estimates ($\beta = 0.4$), patching converges in $67$ updates (ceiling $2{,}731.07$), verifying the strict $(1-\beta^2)(\eta_{t,k}^*)^2$ descent inequality at every single update step (Table~\ref{tab:patching}).
 \end{enumerate}
 
@@ -2652,12 +2652,13 @@ Noisy step ($\beta = 0.4$) & 67 & 2,731.07 & 0.159312 & 0.007970 & $0.666394 \to
 \centering
 \begin{tikzpicture}
 \begin{loglogaxis}[
-    width=0.41\textwidth,
-    height=5.0cm,
+    width=0.64\textwidth,
+    height=4.8cm,
     xlabel={Total trajectories $N$},
     ylabel={Suboptimality / Error},
     grid=major,
-    legend pos=south west,
+    legend pos=outer north east,
+    legend cell align=left,
     legend style={font=\scriptsize},
     tick label style={font=\scriptsize},
     label style={font=\footnotesize},
@@ -2682,16 +2683,20 @@ Noisy step ($\beta = 0.4$) & 67 & 2,731.07 & 0.159312 & 0.007970 & $0.666394 \to
 \addplot[color=gray, thin, dashdotted, domain=800:65000] {1.0 / sqrt(x)};
 \addlegendentry{$O(N^{-1/2})$ ref.}
 \end{loglogaxis}
-\end{tikzpicture}%
-\hfill%
+\end{tikzpicture}
+
+\medskip
 \begin{tikzpicture}
 \begin{loglogaxis}[
-    width=0.41\textwidth,
-    height=5.0cm,
+    width=0.64\textwidth,
+    height=4.8cm,
     xlabel={Number of value bins $M_{\mathrm{bins}}$},
     ylabel={Discretization Gap},
+    xtick={4,8,16,32,64},
+    xticklabels={4,8,16,32,64},
     grid=major,
-    legend pos=south west,
+    legend pos=outer north east,
+    legend cell align=left,
     legend style={font=\scriptsize},
     tick label style={font=\scriptsize},
     label style={font=\footnotesize},
@@ -2708,7 +2713,7 @@ Noisy step ($\beta = 0.4$) & 67 & 2,731.07 & 0.159312 & 0.007970 & $0.666394 \to
 \addlegendentry{Popoviciu $\frac{nL}{2M}$}
 \end{loglogaxis}
 \end{tikzpicture}
-\caption{Empirical scaling benchmarks from exact evaluation of Algorithm~\ref{alg:fitted-snell} (left) and Theorem~\ref{thm:lipschitz-bins} value-bin discretization (right), generated directly from the verified experimental results.}
+\caption{Empirical scaling benchmarks from exact evaluation of Algorithm~\ref{alg:fitted-snell} (top) and Theorem~\ref{thm:lipschitz-bins} value-bin discretization (bottom), generated directly from the verified experimental results.}
 \label{fig:empirical}
 \end{figure}
 
@@ -2716,8 +2721,8 @@ Noisy step ($\beta = 0.4$) & 67 & 2,731.07 & 0.159312 & 0.007970 & $0.666394 \to
 
 Our extended verification suite (\texttt{python/results\_phase2.json}) confirms all quantitative predictions of Sections~\ref{sec:algorithms}, \ref{sec:geometry}, and~\ref{sec:duality-cont}:
 \begin{enumerate}[label=(\arabic*),leftmargin=1.8em]
-    \item \textbf{Non-Splitting vs.\ Sample-Splitting Snell DP (Theorem~\ref{thm:minimax-snell}):} Fixing total budget $N = 3{,}000$ trajectories ($M=10$) and increasing horizon $n \in \{5,10,20,40\}$, Algorithm~\ref{alg:fitted-snell}'s suboptimality degrades rapidly from $0.006303$ to $0.233782$ as per-step batches shrink, whereas non-splitting Algorithm~\ref{alg:nonsplit-snell} stays nearly flat at $0.000214$--$0.000424$---a \textbf{$1{,}091.9\times$ reduction in suboptimality at $n=40$} (Table~\ref{tab:phase2-bench} and Figure~\ref{fig:phase2-plots}, left). Lemma~\ref{lem:supermart-var}'s sharpness sequence reaches $\sum_t \E[\Var(U_{t+1}\mid\calF_t)]/R^2 = 0.9900$ at $n = 10{,}000$.
-    \item \textbf{Caterpillar Linear Growth $\Phi(n) = \Theta(n)$ (Theorems~\ref{thm:op3-upper}--\ref{thm:op1prime-exact}):} Exact LPs confirm $N_n = N_{n-1}$ identically across all tested instances, verify the exact closed forms of Theorem~\ref{thm:op1prime-exact} for $n=1,\dots,8$ (e.g., $\Phi_{\mathrm{triv}}(8) = \frac{647}{128} \approx 5.055$ and $\Phi_{\mathrm{Osc}}(8) = \frac{711}{256} \approx 2.777$; Figure~\ref{fig:phase2-plots}, right), and verify Proposition~\ref{prop:op3-dual} across 30 random adapted-variation tests.
+    \item \textbf{Non-Splitting vs.\ Sample-Splitting Snell DP (Theorem~\ref{thm:minimax-snell}):} Fixing total budget $N = 3{,}000$ trajectories ($M=10$) and increasing horizon $n \in \{5,10,20,40\}$, Algorithm~\ref{alg:fitted-snell}'s suboptimality degrades rapidly from $0.006303$ to $0.233782$ as per-step batches shrink, whereas non-splitting Algorithm~\ref{alg:nonsplit-snell} stays nearly flat at $0.000214$--$0.000424$---a \textbf{$1{,}091.9\times$ reduction in suboptimality at $n=40$} (Table~\ref{tab:phase2-bench} and Figure~\ref{fig:phase2-plots}, top). Lemma~\ref{lem:supermart-var}'s sharpness sequence reaches $\sum_t \E[\Var(U_{t+1}\mid\calF_t)]/R^2 = 0.9900$ at $n = 10{,}000$.
+    \item \textbf{Caterpillar Linear Growth $\Phi(n) = \Theta(n)$ (Theorems~\ref{thm:op3-upper}--\ref{thm:op1prime-exact}):} Exact LPs confirm $N_n = N_{n-1}$ identically across all tested instances, verify the exact closed forms of Theorem~\ref{thm:op1prime-exact} for $n=1,\dots,8$ (e.g., $\Phi_{\mathrm{triv}}(8) = \frac{647}{128} \approx 5.055$ and $\Phi_{\mathrm{Osc}}(8) = \frac{711}{256} \approx 2.777$; Figure~\ref{fig:phase2-plots}, bottom), and verify Proposition~\ref{prop:op3-dual} across 30 random adapted-variation tests.
     \item \textbf{Dense-Martingale Duality \& Peacock $B$-Blow-Up (Theorems~\ref{thm:ttv-boosting}--\ref{thm:superhedge}):} TTV boosting converges in just $13$ rounds (of $K_{\max}=2{,}500$) on the $\PASS$ branch ($\varepsilon = 0.14$, error $0.136667$ from initial $0.266667$) and certifies witness gap $0.097278 > 0.055$ on the refuting branch ($\varepsilon = 0.07$). Distributional superhedging achieves $0.0$ duality gap ($0.200$ primal and dual, strategy floor $-1.0 \ge -2$). On the 6-path peacock $Y^{(\eta)}$ (Theorem~\ref{thm:blowup}(c)), LP minimal $B$ matches exact $\|M^*\|_\infty = \frac{2}{\eta}-3 \in \{5, 17, 37\}$ at $\eta \in \{1/4, 1/10, 1/20\}$ ($\varepsilon=0$) and $\{4.2, 15.0, 33.0\}$ at $\varepsilon = 1/40$.
     \item \textbf{Continuous-Time Diffusions \& Cosine Peacock (Section~\ref{sec:duality-cont}):} On an Euler--Maruyama It\^o diffusion ($B_0=0.4, \Sigma=0.25, L_x=2.5133$), right-rounding error $|\E[X_{\tau^{(n)}}-X_\tau]|$ decays as $O(\Delta t)$ from $0.00615$ ($n=8$) to $0.000359$ ($n=128$) due to martingale cancellation, while $\E[|X_{\tau^{(n)}}-X_\tau|]$ decays as $O(\sqrt{\Delta t})$ from $0.016469$ to $0.003018$. For $X_t^{(\omega)} = \cos(\omega t + \theta)$, numerical $D_{1,[0,1]}$ matches $\frac{2}{\pi}\omega$ to 6 significant digits across $\omega \in \{1, 5, 20, 100\}$ ($0.63662$ to $63.661977$).
 \end{enumerate}
@@ -2755,12 +2760,14 @@ Superhedging LP & 27 paths, $|\calD|=7$ & Primal $=$ Dual $= 0.200$ & Floor $-1.
 \centering
 \begin{tikzpicture}
 \begin{semilogyaxis}[
-    width=0.41\textwidth,
-    height=5.0cm,
+    width=0.62\textwidth,
+    height=4.6cm,
     xlabel={Horizon $n$ (fixed $N = 3{,}000, M = 10$)},
     ylabel={Mean Suboptimality},
+    xtick={5,10,20,40},
     grid=major,
-    legend pos=north west,
+    legend pos=outer north east,
+    legend cell align=left,
     legend style={font=\scriptsize},
     tick label style={font=\scriptsize},
     label style={font=\footnotesize},
@@ -2776,16 +2783,19 @@ Superhedging LP & 27 paths, $|\calD|=7$ & Primal $=$ Dual $= 0.200$ & Floor $-1.
 };
 \addlegendentry{Alg.~\ref{alg:nonsplit-snell} (non-split)}
 \end{semilogyaxis}
-\end{tikzpicture}%
-\hfill%
+\end{tikzpicture}
+
+\medskip
 \begin{tikzpicture}
 \begin{axis}[
-    width=0.41\textwidth,
-    height=5.0cm,
+    width=0.62\textwidth,
+    height=4.6cm,
     xlabel={Horizon $n$},
     ylabel={Ratio $\dinf(X,\calM_n)/\Gamma(X)$},
+    xtick={1,2,3,4,5,6,7,8},
     grid=major,
-    legend pos=north west,
+    legend pos=outer north east,
+    legend cell align=left,
     legend style={font=\scriptsize},
     tick label style={font=\scriptsize},
     label style={font=\footnotesize},
@@ -2804,7 +2814,7 @@ Superhedging LP & 27 paths, $|\calD|=7$ & Primal $=$ Dual $= 0.200$ & Floor $-1.
 \addlegendentry{Lower bound $\frac{2n-1}{3}$}
 \end{axis}
 \end{tikzpicture}
-\caption{Extended benchmarks from \texttt{python/results\_phase2.json}: left, non-splitting Algorithm~\ref{alg:nonsplit-snell} achieves up to $1{,}091.9\times$ lower suboptimality than sample-split Algorithm~\ref{alg:fitted-snell} as $n$ grows; right, exact caterpillar $\epsilon \downarrow 0$ limit matching Theorem~\ref{thm:op1prime-exact} inside $[\frac{2n-1}{3}, n]$ (Theorems~\ref{thm:op3-upper}--\ref{thm:op1prime-exact}).}
+\caption{Extended benchmarks from \texttt{python/results\_phase2.json}: top, non-splitting Algorithm~\ref{alg:nonsplit-snell} achieves up to $1{,}091.9\times$ lower suboptimality than sample-split Algorithm~\ref{alg:fitted-snell} as $n$ grows; bottom, exact caterpillar $\epsilon \downarrow 0$ limit matching Theorem~\ref{thm:op1prime-exact} inside $[\frac{2n-1}{3}, n]$ (Theorems~\ref{thm:op3-upper}--\ref{thm:op1prime-exact}).}
 \label{fig:phase2-plots}
 \end{figure}
 
@@ -2824,12 +2834,14 @@ Our frontier verification suites (\texttt{python/results\_phase3.json}, 10/10 mo
 \centering
 \begin{tikzpicture}
 \begin{axis}[
-    width=0.41\textwidth,
-    height=5.0cm,
+    width=0.60\textwidth,
+    height=4.8cm,
     xlabel={Dimension $d$},
     ylabel={Ratio $d_{\mathrm{opt},\|\cdot\|}/\Osc_{\|\cdot\|}^{\mathrm{weak}}$},
+    xtick={1,2,3,4,5,6},
     grid=major,
-    legend pos=north west,
+    legend pos=outer north east,
+    legend cell align=left,
     legend style={font=\scriptsize},
     tick label style={font=\scriptsize},
     label style={font=\footnotesize},
@@ -2854,16 +2866,18 @@ Our frontier verification suites (\texttt{python/results\_phase3.json}, 10/10 mo
 };
 \addlegendentry{Det.\ Jung ($\ell_2^d$)}
 \end{axis}
-\end{tikzpicture}%
-\hfill%
+\end{tikzpicture}
+
+\medskip
 \begin{tikzpicture}
 \begin{axis}[
-    width=0.41\textwidth,
-    height=5.0cm,
+    width=0.60\textwidth,
+    height=4.8cm,
     xlabel={Exponent $p$},
     ylabel={Maximal Ratio $d_{\infty,p}/\|N_{n-1}\|_{L^p}$},
     grid=major,
-    legend pos=north east,
+    legend pos=outer north east,
+    legend cell align=left,
     legend style={font=\scriptsize},
     tick label style={font=\scriptsize},
     label style={font=\footnotesize},
@@ -2883,7 +2897,7 @@ Our frontier verification suites (\texttt{python/results\_phase3.json}, 10/10 mo
 \addlegendentry{1D $d_{\mathrm{opt},p}$ ($\frac{1}{2}$)}
 \end{axis}
 \end{tikzpicture}
-\caption{Frontier breaking points verified in \texttt{results\_phase4.json} and \texttt{results\_phase5.json}: left, multi-asset $\R^d$ shattering from the 1D constant $\frac{1}{2}$ through Jung's deterministic bound $\sqrt{\frac{d}{2(d+1)}}$ to exact $n=2$ Banach $1$-summing laws $\Psi_E(2) = \frac{1}{2}\pi_1(\mathrm{id}_E)$ ($\ell_\infty^d = d/2$, $\ell_2^d = c_d/2$, $\ell_1^d$ Rademacher --- note the exact odd-dimension collisions at $d = 1, 3, 5$!); right, exact $L^p$ horizon-independent collapse inside $[\max(\frac{1}{2},\frac{1}{2(p-1)^{1/p}}), \frac{p}{2(p-1)}]$ as $p > 1$, diverging sharply at $p \downarrow 1$.}
+\caption{Frontier breaking points verified in \texttt{results\_phase4.json} and \texttt{results\_phase5.json}: top, multi-asset $\R^d$ shattering from the 1D constant $\frac{1}{2}$ through Jung's deterministic bound $\sqrt{\frac{d}{2(d+1)}}$ to exact $n=2$ Banach $1$-summing laws $\Psi_E(2) = \frac{1}{2}\pi_1(\mathrm{id}_E)$ ($\ell_\infty^d = d/2$, $\ell_2^d = c_d/2$, $\ell_1^d$ Rademacher --- note the exact odd-dimension collisions at $d = 1, 3, 5$!); bottom, exact $L^p$ horizon-independent collapse inside $[\max(\frac{1}{2},\frac{1}{2(p-1)^{1/p}}), \frac{p}{2(p-1)}]$ as $p > 1$, diverging sharply at $p \downarrow 1$.}
 \label{fig:frontier-plots}
 \end{figure}
 

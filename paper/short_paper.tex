@@ -225,13 +225,7 @@ Clearly $\tau_{t,A} \in \calT_n$ (Definition~\ref{def:short-probe}), and~\eqref{
 \begin{equation}\label{eq:short-probe}
     \E[X_{\tau_{t,A}} - X_0] - \E[X_t - X_0] = \E[\ind_A \Delta_t] = \E[\ind_A \mu_t].
 \end{equation}
-Checking $\tau_{t,A}$ and $\const_t$ therefore measures $\E[\ind_A \mu_t]$ directly.
-
-\begin{warmup}[Why coupling partition cells saves nearly a factor of~$4$]
-Take $n = 1$ and split $\Omega$ into $M = 2$ events $A$ and $A^c$ with cell drifts $d_A = +\varepsilon_0$ and $d_{A^c} = -\varepsilon_0$, while $\E[X_1 - X_0] = 0$. Each one-step probe satisfies $|\E[X_{\tau_{0,A}} - X_0]| \le \varepsilon_0$, yet the naive bound $|d_A| \le |\E[X_{\tau_{0,A}}-X_0]| + |\E[X_0-X_0]| \le 2\varepsilon_0$ per cell predicts $\Osc \le 4\varepsilon_0$ and $\Gamma \le 4\varepsilon_0$. In reality $\Osc = 2\varepsilon_0$, and even allowing $\E[X_1 - X_0] = \varepsilon_0$ caps the maximum one-sided gain at $\Gamma \le \frac{3}{2}\varepsilon_0$.
-\end{warmup}
-
-The following elementary lemma captures this exact cell-coupling cancellation for any partition size $M \ge 1$.
+Checking $\tau_{t,A}$ and $\const_t$ therefore measures $\E[\ind_A \mu_t]$ directly. The following elementary lemma captures the exact cell-coupling cancellation across any partition size $M \ge 1$.
 
 \begin{lemma}[Sharp Partition-Sum Lemma]\label{lem:short-partsum}
 Let $M \ge 1$, $\varepsilon_0 \ge 0$, and $d_1,\dots,d_M \in \R$ satisfy $\sum_{j=1}^M d_j = c' - c$ with $c, c' \in [-\varepsilon_0,\varepsilon_0]$ and $c + d_j \in [-\varepsilon_0,\varepsilon_0]$ for all $j \in [M]$. Set $\widetilde{M} := 2$ if $M=1$ and $\widetilde{M} := M$ if $M \ge 2$. Then
@@ -308,13 +302,7 @@ Summing over $t$ yields both stopping bounds across all of $\calT_n$, while $D_1
 \section{Exact One-Dimensional Martingale Distance Geometry}\label{sec:short-geometry}
 % ==============================================================================
 
-How close is a $(\calT_n, \varepsilon)$-practical martingale (Definition~\ref{def:short-mpp}) to a true martingale $M \in \calM_n$?
-
-\begin{warmup}[A biased one-step coin flip]
-Let $X_0 = 0$ and $X_1 \in \{+1,-1\}$ with $\Prob(X_1 = +1) = \frac{3}{4}$, so $\E[X_1] = +\frac{1}{2}$. The best upper stopping rule waits ($U_0 = \frac{1}{2}$) while the lowest stops immediately ($L_0 = 0$), giving $\Osc(X) = \frac{1}{2}$. Shifting the endpoint down by $\frac{1}{4}$ produces the martingale $M^* = (\frac{1}{4}, X_1 - \frac{1}{4})$, which stays within distance $\frac{1}{4} = \frac{1}{2}\Osc(X)$ of $X$ at both $t=0$ and $t=1$.
-\end{warmup}
-
-To generalize this midpoint construction to arbitrary horizons, we define two natural martingale distances together with the Snell-midpoint martingale.
+How close is a $(\calT_n, \varepsilon)$-practical martingale (Definition~\ref{def:short-mpp}) to a true martingale $M \in \calM_n$? To measure this distance at arbitrary horizons, we define two natural martingale distances together with the Snell-midpoint martingale.
 
 \begin{definition}[Martingale Distances and Snell-Midpoint Martingale]\label{def:short-distances}
 For an adapted integrable process $X = (X_0,\dots,X_n)$, define the \emph{stopping-time $L^1$ distance} and \emph{pathwise-uniform $L^1$ distance} to $\calM_n$ by
@@ -333,45 +321,50 @@ Notice that $\E[N_0] = \E[U_0 - L_0] = \Osc(X)$. Figure~\ref{fig:short-snell} il
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[scale=0.95,>=Stealth]
+\begin{tikzpicture}[scale=0.92,>=Stealth]
   % Axes
   \draw[->,gray!70,thick] (0,0) -- (9.6,0) node[right,black,font=\footnotesize] {time $t$};
   \foreach \x/\lbl in {0.6/0, 3.2/1, 5.8/2, 8.4/3} {
-    \draw[gray!60] (\x,0.08) -- (\x,-0.08) node[below,black,font=\footnotesize] {$\lbl$};
+    \draw[gray!60] (\x,0.08) -- (\x,-0.08) node[below=2pt,black,font=\footnotesize] {$\lbl$};
   }
 
   % Shaded band between M^L and M^U
-  \fill[blue!7] (0.6,4.0) -- (3.2,4.3) -- (5.8,3.9) -- (8.4,4.4)
-             -- (8.4,1.2) -- (5.8,1.5) -- (3.2,1.1) -- (0.6,1.4) -- cycle;
+  \fill[blue!7] (0.6,4.4) -- (3.2,4.7) -- (5.8,4.4) -- (8.4,4.6)
+             -- (8.4,1.1) -- (5.8,1.2) -- (3.2,0.9) -- (0.6,1.2) -- cycle;
 
   % Dominating martingales M^U and M^L
-  \draw[blue!75!black,dashed,thick] (0.6,4.0) -- (3.2,4.3) -- (5.8,3.9) -- (8.4,4.4)
-    node[right,font=\footnotesize] {$M_t^U$ (martingale)};
-  \draw[red!75!black,dashed,thick] (0.6,1.4) -- (3.2,1.1) -- (5.8,1.5) -- (8.4,1.2)
-    node[right,font=\footnotesize] {$M_t^L$ (martingale)};
+  \draw[blue!75!black,dashed,thick] (0.6,4.4) -- (3.2,4.7) -- (5.8,4.4) -- (8.4,4.6)
+    node[right=4pt,font=\footnotesize] {$M_t^U$ (martingale)};
+  \draw[red!75!black,dashed,thick] (0.6,1.2) -- (3.2,0.9) -- (5.8,1.2) -- (8.4,1.1)
+    node[right=4pt,font=\footnotesize] {$M_t^L$ (martingale)};
 
-  % Snell envelopes U_t and L_t
-  \draw[blue!65!black,thick] (0.6,4.0) -- (3.2,3.6) -- (5.8,3.0) -- (8.4,2.85)
-    node[right,yshift=3pt,font=\footnotesize] {$U_t = M_t^U - A_t^U$};
-  \draw[red!65!black,thick] (0.6,1.4) -- (3.2,1.8) -- (5.8,2.2) -- (8.4,2.85)
-    node[right,yshift=-6pt,font=\footnotesize] {$L_t = M_t^L + A_t^L$};
+  % Snell envelopes U_t = M_t^U - A_t^U and L_t = M_t^L + A_t^L
+  \draw[blue!65!black,thick] (0.6,4.4) -- (3.2,3.65) -- (5.8,3.15) -- (8.4,2.85);
+  \node[font=\footnotesize,blue!65!black,fill=blue!7,inner sep=1.5pt] (Ulbl) at (6.85,3.88) {$U_t = M_t^U - A_t^U$};
+  \draw[->,blue!65!black,thin] (Ulbl.south) -- (6.85,3.08);
+
+  \draw[red!65!black,thick] (0.6,1.2) -- (3.2,1.95) -- (5.8,2.30) -- (8.4,2.85);
+  \node[font=\footnotesize,red!65!black,fill=blue!7,inner sep=1.5pt] (Llbl) at (6.85,1.80) {$L_t = M_t^L + A_t^L$};
+  \draw[->,red!65!black,thin] (Llbl.north) -- (6.85,2.47);
 
   % Snell midpoint M^* = (M^U + M^L)/2
-  \draw[teal!80!black,very thick] (0.6,2.7) -- (3.2,2.7) -- (5.8,2.7) -- (8.4,2.8)
-    node[right,yshift=10pt,font=\footnotesize] {$M_t^* = \frac{1}{2}(M_t^U + M_t^L)$};
+  \draw[teal!80!black,very thick] (0.6,2.8) -- (3.2,2.8) -- (5.8,2.8) -- (8.4,2.85)
+    node[right=4pt,font=\footnotesize] {$M_t^* = \frac{1}{2}(M_t^U + M_t^L)$};
 
   % Process X_t
-  \draw[black,very thick] (0.6,2.3) -- (3.2,3.35) -- (5.8,2.35) -- (8.4,2.85);
-  \foreach \p in {(0.6,2.3),(3.2,3.35),(5.8,2.35),(8.4,2.85)} {
+  \draw[black,very thick] (0.6,2.35) -- (3.2,3.35) -- (5.8,2.45) -- (8.4,2.85);
+  \foreach \p in {(0.6,2.35),(3.2,3.35),(5.8,2.45),(8.4,2.85)} {
     \fill[black] \p circle (2.2pt);
   }
-  \node[font=\footnotesize,black,above left] at (3.2,3.35) {$X_t$};
+  \node[font=\footnotesize,black] at (1.95,3.26) {$X_t$};
 
-  % Brace showing half-spread N_t / 2 at t=1
+  % Brace showing half-spread N_t / 2 at t=1 (label placed cleanly above U_t)
   \draw[decorate,decoration={brace,amplitude=4pt},teal!75!black,thick]
-    (3.38,4.3) -- (3.38,2.7) node[midway,right,xshift=4pt,font=\scriptsize] {$\frac{1}{2}N_t$};
+    (3.38,4.7) -- (3.38,2.8)
+    node[pos=0.24,right=5pt,font=\scriptsize,teal!75!black] {$\frac{1}{2}N_t$};
   \draw[decorate,decoration={brace,amplitude=4pt,mirror},black!70,thick]
-    (0.45,4.0) -- (0.45,1.4) node[midway,left,xshift=-4pt,font=\scriptsize,align=right] {$\Osc(X)$\\$= \E[N_0]$};
+    (0.45,4.4) -- (0.45,1.2)
+    node[midway,left=5pt,font=\scriptsize,align=right] {$\Osc(X)$\\$= \E[N_0]$};
 \end{tikzpicture}
 \caption{Geometric sandwich of Theorem~\ref{thm:short-snell}: $M_t^L \le L_t \le X_t \le U_t \le M_t^U$ traps $X_t$ within half the martingale spread $\frac{1}{2}N_t = \frac{1}{2}(M_t^U - M_t^L)$ of the Snell-midpoint martingale $M_t^*$.}
 \label{fig:short-snell}
@@ -417,39 +410,39 @@ While a single stopping time $T$ evaluates $|X_T - M_T|$ at only one time per sa
   leaf/.style={rectangle,rounded corners=2pt,draw=gray!75!black,fill=gray!10,thick,minimum width=26pt,minimum height=15pt,font=\scriptsize}
 ]
   % Spine nodes
-  \node[spine] (E0) at (0,2.4) {$E_0$};
-  \node[spine] (E1) at (3.2,2.4) {$E_1$};
-  \node[spine] (E2) at (6.4,2.4) {$E_2$};
-  \node[spine,draw=red!75!black,fill=red!10] (v3) at (9.6,2.4) {$v_3$};
+  \node[spine] (E0) at (0,2.5) {$E_0$};
+  \node[spine] (E1) at (3.2,2.5) {$E_1$};
+  \node[spine] (E2) at (6.4,2.5) {$E_2$};
+  \node[spine,draw=red!75!black,fill=red!10] (v3) at (9.6,2.5) {$v_3$};
 
   % Values above spine
-  \node[above=3pt of E0,font=\scriptsize,blue!75!black] {$X_0 = +\epsilon^3$};
-  \node[above=3pt of E1,font=\scriptsize,blue!75!black] {$X_1 = -\epsilon^2$};
-  \node[above=3pt of E2,font=\scriptsize,blue!75!black] {$X_2 = +\epsilon$};
-  \node[above=3pt of v3,font=\scriptsize,red!75!black] {$X_3 = -1$};
+  \node[above=4pt of E0,font=\scriptsize,blue!75!black] {$X_0 = +\epsilon^3$};
+  \node[above=4pt of E1,font=\scriptsize,blue!75!black] {$X_1 = -\epsilon^2$};
+  \node[above=4pt of E2,font=\scriptsize,blue!75!black] {$X_2 = +\epsilon$};
+  \node[above=4pt of v3,font=\scriptsize,red!75!black] {$X_3 = -1$};
 
   % Dropping leaves
   \node[leaf] (d1) at (2.1,0.5) {$d_1$};
   \node[leaf] (d2) at (5.3,0.5) {$d_2$};
   \node[leaf] (d3) at (8.5,0.5) {$d_3$};
 
-  \node[below=2pt of d1,font=\scriptsize,gray!60!black] {$X_s = 0\;(s \ge 1)$};
-  \node[below=2pt of d2,font=\scriptsize,gray!60!black] {$X_s = 0\;(s \ge 2)$};
-  \node[below=2pt of d3,font=\scriptsize,gray!60!black] {$X_3 = 0$};
+  \node[below=4pt of d1,font=\scriptsize,gray!60!black] {$X_s = 0\;(s \ge 1)$};
+  \node[below=4pt of d2,font=\scriptsize,gray!60!black] {$X_s = 0\;(s \ge 2)$};
+  \node[below=4pt of d3,font=\scriptsize,gray!60!black] {$X_3 = 0$};
 
   % Spine edges
-  \draw[->,blue!75!black,thick] (E0) -- node[above,font=\scriptsize] {$\epsilon$} (E1);
-  \draw[->,blue!75!black,thick] (E1) -- node[above,font=\scriptsize] {$\epsilon$} (E2);
-  \draw[->,blue!75!black,thick] (E2) -- node[above,font=\scriptsize] {$\epsilon$} (v3);
+  \draw[->,blue!75!black,thick] (E0) -- node[above=2pt,font=\scriptsize] {$\epsilon$} (E1);
+  \draw[->,blue!75!black,thick] (E1) -- node[above=2pt,font=\scriptsize] {$\epsilon$} (E2);
+  \draw[->,blue!75!black,thick] (E2) -- node[above=2pt,font=\scriptsize] {$\epsilon$} (v3);
 
   % Leaf edges
-  \draw[->,gray!70!black,thick] (E0) -- node[below left,xshift=3pt,font=\scriptsize] {$1-\epsilon$} (d1);
-  \draw[->,gray!70!black,thick] (E1) -- node[below left,xshift=3pt,font=\scriptsize] {$1-\epsilon$} (d2);
-  \draw[->,gray!70!black,thick] (E2) -- node[below left,xshift=3pt,font=\scriptsize] {$1-\epsilon$} (d3);
+  \draw[->,gray!70!black,thick] (E0) -- node[below left=1pt,xshift=2pt,font=\scriptsize] {$1-\epsilon$} (d1);
+  \draw[->,gray!70!black,thick] (E1) -- node[below left=1pt,xshift=2pt,font=\scriptsize] {$1-\epsilon$} (d2);
+  \draw[->,gray!70!black,thick] (E2) -- node[below left=1pt,xshift=2pt,font=\scriptsize] {$1-\epsilon$} (d3);
 
-  % Bottom annotation
-  \node[font=\scriptsize,align=center] at (4.8,-0.65)
-    {Oscillation stays tiny ($\Osc(X) = 2\epsilon^n$), while alternating dual weights\\
+  % Bottom annotation (well clear of leaf labels)
+  \node[font=\scriptsize,align=center,draw=gray!30,fill=gray!5,rounded corners=3pt,inner sep=5pt] at (4.8,-1.35)
+    {Oscillation stays tiny ($\Osc(X) = 2\epsilon^n$), while alternating dual weights\\[2pt]
      $\tilde{w}_t = \frac{(-1)^t}{3} - \frac{1}{3\cdot 2^t}$ extract $(1-\epsilon)\alpha_n\Osc(X)$.};
 \end{tikzpicture}
 \caption{The $(n+1)$-leaf alternating geometric caterpillar ($n=3$) attaining the exact pathwise ratio $\Phi_{\mathrm{Osc}}(n) = \alpha_n \sim \frac{n}{3}$ in Theorem~\ref{thm:short-phi}.}
@@ -541,47 +534,56 @@ Let $n = 2$ and $\mathbf{X} = (\mathbf{0}, \sigma \mathbf{V}, \mathbf{0})$ in Eu
 \begin{tikzpicture}[scale=0.90,>=Stealth]
   % Left Panel: Deterministic Jung equilateral triangle in R^2
   \begin{scope}[shift={(0,0)}]
-    \node[font=\footnotesize\bfseries] at (0,2.35) {Deterministic: Jung Triangle ($\frac{1}{\sqrt{3}} \approx 0.577$)};
-    % Circumcircle of radius 1.5
-    \draw[blue!35,dashed,thick] (0,0) circle (1.5);
+    \node[font=\footnotesize\bfseries,align=center] at (0,2.55)
+      {Deterministic: Jung Triangle\\[-1pt]{\normalfont\scriptsize ($\frac{1}{\sqrt{3}} \approx 0.577$)}};
+    % Circumcircle of radius 1.55
+    \draw[blue!35,dashed,thick] (0,0) circle (1.55);
     % Triangle vertices
-    \coordinate (A) at (90:1.5);
-    \coordinate (B) at (210:1.5);
-    \coordinate (C) at (330:1.5);
+    \coordinate (A) at (90:1.55);
+    \coordinate (B) at (210:1.55);
+    \coordinate (C) at (330:1.55);
     \fill[blue!7] (A) -- (B) -- (C) -- cycle;
     \draw[blue!75!black,very thick] (A) -- (B) -- (C) -- cycle;
-    \foreach \p/\lbl/\pos in {A/{$\mathbf{x}_1$}/above, B/{$\mathbf{x}_2$}/below left, C/{$\mathbf{x}_3$}/below right} {
-      \fill[blue!80!black] (\p) circle (2.3pt);
-      \node[\pos,font=\scriptsize] at (\p) {\lbl};
-    }
-    % Circumcenter
+    \fill[blue!80!black] (A) circle (2.3pt);
+    \node[above=2pt,font=\scriptsize] at (A) {$\mathbf{x}_1$};
+    \fill[blue!80!black] (B) circle (2.3pt);
+    \node[below left=2pt,font=\scriptsize] at (B) {$\mathbf{x}_2$};
+    \fill[blue!80!black] (C) circle (2.3pt);
+    \node[below right=2pt,font=\scriptsize] at (C) {$\mathbf{x}_3$};
+    % Circumcenter & radius (single-symbol label R completely clear of triangle edges)
+    \draw[->,red!75!black,thick] (0,0) -- (A)
+      node[pos=0.24,right=2pt,font=\scriptsize,red!75!black] {$R$};
     \fill[red!80!black] (0,0) circle (2.3pt);
-    \node[below right,font=\scriptsize,red!80!black] at (0,0) {$\mathbf{m}^*$};
-    \draw[->,red!75!black,thick] (0,0) -- (A) node[midway,right,font=\scriptsize] {$R = \frac{1}{\sqrt{3}}$};
-    \node[font=\scriptsize,align=center,gray!55!black] at (0,-2.05) {Max 1D width $= 1$,\\min circumradius $= \frac{1}{\sqrt{3}} > \frac{1}{2}$.};
+    \node[below=3pt,font=\scriptsize,red!80!black] at (0,0) {$\mathbf{m}^*$};
+    \node[font=\scriptsize,align=center,gray!55!black] at (0,-2.15)
+      {Max 1D width $= 1$,\\[1pt]min circumradius $R = \frac{1}{\sqrt{3}} > \frac{1}{2}$.};
   \end{scope}
 
   % Divider
-  \draw[gray!35,thick] (3.4,-2.3) -- (3.4,2.5);
+  \draw[gray!35,thick] (3.7,-2.5) -- (3.7,2.95);
 
   % Right Panel: Stochastic S^1 spherical net in R^2
-  \begin{scope}[shift={(6.8,0)}]
-    \node[font=\footnotesize\bfseries] at (0,2.35) {Stochastic ($n=2$): $S^1$ Impulse ($\frac{\pi}{4} \approx 0.785$)};
+  \begin{scope}[shift={(7.4,0)}]
+    \node[font=\footnotesize\bfseries,align=center] at (0,2.55)
+      {Stochastic ($n=2$): $S^1$ Impulse\\[-1pt]{\normalfont\scriptsize ($\frac{\pi}{4} \approx 0.785$)}};
     % Unit circle S^1
-    \draw[teal!75!black,very thick] (0,0) circle (1.5);
-    % Sample impulse vectors V_i on S^1
+    \draw[teal!75!black,very thick] (0,0) circle (1.55);
+    % Light sample impulse vectors V_i on S^1
     \foreach \ang in {20,65,110,155,200,245,290,335} {
-      \draw[->,teal!60!black,thin] (0,0) -- (\ang:1.45);
+      \draw[->,teal!35,thin] (0,0) -- (\ang:1.50);
     }
     % Projection direction u
-    \draw[->,red!80!black,very thick] (-1.9,0) -- (2.05,0) node[right,font=\scriptsize] {$u$};
+    \draw[->,red!80!black,thick] (-1.95,0) -- (2.10,0) node[right=2pt,font=\scriptsize] {$u$};
     % Highlight one V and its projection
-    \coordinate (V) at (50:1.5);
-    \draw[->,blue!80!black,very thick] (0,0) -- (V) node[above right,font=\scriptsize] {$\mathbf{V}$};
-    \draw[dashed,blue!60!black] (V) -- ({1.5*cos(50)},0);
-    \draw[red!80!black,ultra thick] (0,0) -- ({1.5*cos(50)},0);
-    \node[below,font=\scriptsize,red!80!black] at ({0.75*cos(50)},-0.06) {$|\langle u,\mathbf{V}\rangle|$};
-    \node[font=\scriptsize,align=center,gray!55!black] at (0,-2.05) {$\E[\|\mathbf{V}\|_2] = 1$, $\E[|\langle u,\mathbf{V}\rangle|] = \frac{2}{\pi}$,\\ratio $= \frac{1}{2}\pi_1(\mathrm{id}_{\ell_2^2}) = \frac{\pi}{4}$.};
+    \coordinate (V) at (50:1.55);
+    \draw[->,blue!80!black,very thick] (0,0) -- (V) node[above right=2pt,font=\scriptsize] {$\mathbf{V}$};
+    \draw[dashed,blue!60!black,thick] (V) -- ({1.55*cos(50)},0);
+    \draw[red!80!black,ultra thick] (0,0) -- ({1.55*cos(50)},0);
+    \draw[decorate,decoration={brace,amplitude=3.5pt,mirror},red!80!black,thick]
+      (0,-0.12) -- ({1.55*cos(50)},-0.12)
+      node[midway,below=4pt,font=\scriptsize,red!80!black,fill=white,inner sep=1.5pt,rounded corners=1pt] {$|\langle u,\mathbf{V}\rangle|$};
+    \node[font=\scriptsize,align=center,gray!55!black] at (0,-2.15)
+      {$\E[\|\mathbf{V}\|_2] = 1$, $\E[|\langle u,\mathbf{V}\rangle|] = \frac{2}{\pi}$,\\[1pt]ratio $= \frac{1}{2}\pi_1(\mathrm{id}_{\ell_2^2}) = \frac{\pi}{4}$.};
   \end{scope}
 \end{tikzpicture}
 \caption{Multi-asset geometry in $\ell_2^2$: deterministic paths shatter $\frac{1}{2}$ to Jung's $\frac{1}{\sqrt{3}}$ (left), while stochastic impulses shatter further to $\frac{1}{2}\pi_1(\mathrm{id}_{\ell_2^2}) = \frac{\pi}{4}$ (right).}
@@ -732,10 +734,6 @@ At $n=3$, symmetry $X_t \stackrel{d}{=} -X_t$ ensures $\E[X_t] = 0$ for every~$t
 Symmetrically $X_{\tau_I} = -1 = X_1$ on Path~$-$, so $\E[X_{\tau_I}] = \E[X_1] = 0$ for every interval~$I$. Finally, $\tau_{\{-\delta\}}$ stops at $t=3$ on Path~$+$ ($+1$) and $t=2$ on Path~$-$ ($-\delta$), yielding $\frac{1}{2}(1 - \delta)$.
 \end{proof}
 
-\begin{warmup}[Hiding a parity bias from any small checklist]
-Let a process perform $n-1$ fair $\pm 1$ coin flips and then add a terminal drift $d(\omega)$ determined by the parity of a secret subset $S^*$ of coin flips. Any single stopping rule $T$ correlates strongly with only a bounded number of parities (by Parseval's identity), so fewer than $O(\varepsilon^2 2^n)$ fixed tests must leave some parity $S^*$ nearly invisible to every test in the checklist---yet a trader knowing $S^*$ exploits it in $O(n)$ time and $O(1)$ space!
-\end{warmup}
-
 \begin{theorem}[No-Universal-Checklist Impossibility --- Polytope \& Walsh--Fourier]\label{thm:short-fourier}
 Fix $n \ge 2$, $\delta \in (0,1)$, and any fixed checklist $\calK \subseteq \calT_n^{\mathrm{rand}}$ of size $|\calK| = k < 2^{n-1}$ on the uniform binary walk $M_t(\omega) := \frac{\delta}{n}\sum_{i=1}^t \omega_i$ ($\omega \sim \Unif(\{\pm 1\}^{n-1})$), where $X_t = M_t$ ($t < n$) and $X_n = M_{n-1} + d(\omega) \in [-1,1]$ for a terminal drift $d : \{\pm 1\}^{n-1} \to [-(1-\delta), 1-\delta]$.
 \begin{enumerate}[label=(\arabic*),leftmargin=2em,itemsep=4pt]
@@ -785,10 +783,6 @@ Let $\calH$ be a nonempty class of predictable strategies with uniformly bounded
 \]
 \end{definition}
 
-\begin{warmup}[Exponential tilting on a biased coin]
-On a one-step binary market with increment $\Delta_0 \in \{+1,-1\}$ and $\Prob(+1) = 0.7$, an auditor spots the drift $+0.4$. Exponentially reweighting states by $e^{-\eta \Delta_0}$ shifts mass away from $+1$ toward $-1$ while strictly decreasing $\ln\E_{\Prob}[e^{-W_H}]$. Repeating this update either converges to an explicit low-complexity pricing measure $\Q$ neutralizing all strategies in $\calH$, or accumulates a sparse portfolio with negative exponential utility!
-\end{warmup}
-
 \begin{theorem}[Constructive Entropic Practical FTAP]\label{thm:short-entropic-ftap}
 In the setting of Definition~\ref{def:short-pemm}, let $\Delta > 0$ and $\varepsilon \in (0, B]$, and set $\eta := \frac{\varepsilon}{2B^2}$, $K := \lceil \frac{4\Delta B^2}{3\varepsilon^2}\rceil$, $\Lambda(H) := \ln\E_{\Prob}[e^{-W_H}]$, and $d\Q_H/d\Prob := e^{-W_H - \Lambda(H)}$. Starting from $H^{(0)} := 0$, repeat up to $K$ rounds: if $\Lambda(H^{(k)}) < -\Delta/3$ halt with $H^* := H^{(k)}$; else query $\calO_{\mathrm{aud}}(\calH,\varepsilon)$ on $\Q^{(k)} := \Q_{H^{(k)}}$, halting with $\Q^* := \Q^{(k)}$ on $\PASS$ or else updating $H^{(k+1)} := H^{(k)} + \eta h_k$. Then within $K$ oracle calls (zero Hahn--Banach), \emph{exactly one} holds:
 \begin{enumerate}[label=(\arabic*),leftmargin=2em,itemsep=3pt]
@@ -818,10 +812,6 @@ proving~(1). Finally, Jensen's inequality on $\ln$ yields the Gibbs variational 
 \]
 which establishes~(3).
 \end{proof}
-
-\begin{warmup}[Clamping state-price weights into a gain-loss box]
-Suppose a risk manager requires pricing-kernel density ratios to lie within a factor $\kappa = 2$. Starting from uniform weights $\widetilde{Z} \equiv 1$, whenever an auditor spots a profitable trade $h_k$, we nudge $\widetilde{Z}$ down along $W_{h_k}$ and clip back to $[1,2]$. If $K$ projected steps fail to neutralize $\calH$, the average trade $H^*$ automatically achieves a Bernardo--Ledoit gain-to-loss ratio exceeding $\kappa$!
-\end{warmup}
 
 \begin{theorem}[Constructive $\kappa$-Good-Deal Practical FTAP \& Classical DMW Limit]\label{thm:short-gooddeal-ftap}
 In the setting of Definition~\ref{def:short-pemm}, let $\kappa > 1$, $\varepsilon > 0$, $\eta := \frac{\varepsilon}{2B^2}$, and $K := \lceil\frac{4(\kappa-1)^2 B^2}{\varepsilon^2}\rceil$. Initialize $\widetilde{Z}^{(0)} \equiv 1$; at round $k < K$, set $d\Q^{(k)}/d\Prob := \widetilde{Z}^{(k)}/\E_{\Prob}[\widetilde{Z}^{(k)}] \in \calK_{\mathrm{BL}}(\kappa)$, query $\calO_{\mathrm{aud}}(\calH,\varepsilon)$, halt on $\PASS$, or update $\widetilde{Z}^{(k+1)} := \Pi_{[1,\kappa]}(\widetilde{Z}^{(k)} - \eta W_{h_k})$. Within $K$ calls:
