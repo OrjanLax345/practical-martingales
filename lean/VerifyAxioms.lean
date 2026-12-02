@@ -120,3 +120,26 @@ open PracticalMartingales
 #print axioms multidim_l2_triangle_jung
 #print axioms multidim_linf_coord_upper
 #print axioms multidim_linf_exact_d_over_2
+
+-- Phase 5 Peak A: Computational FTAP & Practical Martingale Market Making (9)
+#print axioms gibbs_variational_inequality
+#print axioms entropic_practical_ftap_dichotomy
+#print axioms entropic_practical_ftap_soundness
+#print axioms good_deal_practical_ftap_dichotomy
+#print axioms good_deal_practical_ftap_soundness
+#print axioms good_deal_weak_duality
+#print axioms parity_noise_unique_emm_separation
+#print axioms amm_equilibrium_liquidity_mpp
+#print axioms amm_bounded_loss_self_calibration
+
+-- Phase 5 Peak B: Universal Banach-Space Geometry of Multi-Asset Practical Martingales (10)
+#print axioms multiAsset_pathwise_tv_weak_duality
+#print axioms banach_n2_adapted_lift_domination
+#print axioms banach_deterministic_all_n_domination
+#print axioms banach_all_n_pietsch_lift
+#print axioms banach_n3_pietsch_lift
+#print axioms l1_pietsch_domination_exact
+#print axioms l1_khintchine_binomial_exact
+#print axioms phase_transition_n3_H5_subspace
+#print axioms phase_transition_n3_no_linear_half
+#print axioms banach_pathwise_n1_and_tensor_lower

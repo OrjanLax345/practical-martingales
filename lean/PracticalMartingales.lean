@@ -11,3 +11,5 @@ import PracticalMartingales.Phase2OP3
 import PracticalMartingales.Phase3Duality
 import PracticalMartingales.Phase3OP1Prime
 import PracticalMartingales.Phase4Frontiers
+import PracticalMartingales.Phase5CFTAP
+import PracticalMartingales.Phase5Banach

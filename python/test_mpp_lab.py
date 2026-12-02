@@ -480,5 +480,58 @@ class TestPhase4Verifications(unittest.TestCase):
         )
 
 
+class TestPhase5Verifications(unittest.TestCase):
+    def test_phase5_peak_a_cftap_and_lmsr(self):
+        from verify_phase5 import run_all_phase5_cftap
+
+        res = run_all_phase5_cftap()
+        for key, val in res.items():
+            self.assertTrue(val["verified"], f"Phase 5 Peak A verification failed for {key}")
+        self.assertGreater(res["peak_a_thm_p5_1_entropic_ftap"]["pass_branch"]["rounds_used"], 0)
+        self.assertEqual(
+            res["peak_a_thm_p5_1_entropic_ftap"]["arbitrage_branch"]["outcome"], "ARBITRAGE"
+        )
+        self.assertGreater(
+            res["peak_a_thm_p5_2_kappa_good_deal_ftap"]["pass_branch"]["rounds_used"], 0
+        )
+        self.assertEqual(
+            res["peak_a_thm_p5_2_kappa_good_deal_ftap"]["minimax_lp_and_dmw_limit"][
+                "kappa_17_dmw_exact_emm_val"
+            ],
+            0.0,
+        )
+        self.assertEqual(
+            [
+                r["exact_kappa_EMM"]
+                for r in res["peak_a_thm_p5_3_pricing_kernel_separations"][
+                    "part1_parity_noise_exact"
+                ]
+            ],
+            ["7", "15", "31"],
+        )
+
+    def test_phase5_peak_b_banach_and_h5(self):
+        from verify_phase5 import run_all_phase5_banach
+
+        res = run_all_phase5_banach()
+        for key, val in res.items():
+            self.assertTrue(val["verified"], f"Phase 5 Peak B verification failed for {key}")
+        self.assertEqual(
+            res["peak_b_thm_p5_b5_h5_n3_phase_transition"]["exact_sign_certificate_value"],
+            "16/5",
+        )
+        self.assertGreaterEqual(
+            res["peak_b_thm_p5_b5_h5_n3_phase_transition"]["LP_kappa3_ratio"],
+            16.0 / 15.0 - 1e-5,
+        )
+        self.assertEqual(
+            [
+                r["exact_half_pi1_l1"]
+                for r in res["peak_b_thm_p5_b4_classical_pi1_and_odd"]["classical_table_d1_to_8"]
+            ],
+            ["1/2", "1", "1", "4/3", "4/3", "8/5", "8/5", "64/35"],
+        )
+
+
 if __name__ == "__main__":
     unittest.main()

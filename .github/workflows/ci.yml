@@ -20,21 +20,22 @@ jobs:
       - name: Install scientific dependencies
         run: python -m pip install --upgrade pip numpy scipy sympy
 
-      - name: Run unit tests (18 tests)
+      - name: Run unit tests (20 tests)
         run: python -m unittest discover -s python -v
 
-      - name: Run Phase 1–4 exact-rational and benchmark suites (50 modules)
+      - name: Run exact-rational and benchmark suites (59 modules)
         run: |
           python python/run_experiments.py
           python python/run_phase2_experiments.py
           python python/run_phase3_experiments.py
           python python/run_phase4_experiments.py
+          python python/run_phase5_experiments.py
 
-      - name: Run static LaTeX & BibTeX validator
+      - name: Run static LaTeX & BibTeX validator (main.tex + short_paper.tex)
         run: python paper/check_latex.py
 
   lean4-verification:
-    name: Lean 4 Build & Axiom Audit (105 Theorems)
+    name: Lean 4 Build & Axiom Audit (124 Theorems)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -52,7 +53,7 @@ jobs:
         working-directory: lean
         run: lake build
 
-      - name: Audit axioms for all 105 headline theorems
+      - name: Audit axioms for all 124 headline theorems
         working-directory: lean
         run: |
           lake env lean VerifyAxioms.lean > axioms.out
@@ -68,8 +69,8 @@ jobs:
               out,
               re.DOTALL,
           ))
-          if len(matches) < 105:
-              sys.exit(f"Expected at least 105 verified theorems, got {len(matches)}")
+          if len(matches) < 124:
+              sys.exit(f"Expected at least 124 verified theorems, got {len(matches)}")
           for m in matches:
               thm, ax_str = m.group(1), m.group(2)
               if ax_str is not None:
@@ -81,7 +82,7 @@ jobs:
           EOF
 
   latex-pdf-build:
-    name: Compile LaTeX PDF
+    name: Compile LaTeX PDFs (Short Paper + Full Monograph)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -92,12 +93,16 @@ jobs:
           sudo mv tectonic /usr/local/bin/tectonic
           tectonic --version
 
-      - name: Compile manuscript PDF
+      - name: Compile Short Paper and Full Monograph PDFs
         working-directory: paper
-        run: tectonic -X compile main.tex
+        run: |
+          tectonic -X compile short_paper.tex
+          tectonic -X compile main.tex
 
-      - name: Upload compiled PDF artifact
+      - name: Upload compiled PDF artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: practical-martingales-pdf
-          path: paper/main.pdf
+          name: practical-martingales-pdfs
+          path: |
+            paper/short_paper.pdf
+            paper/main.pdf

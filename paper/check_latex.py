@@ -365,6 +365,51 @@ def main() -> int:
         if not data4["metadata"]["all_verified"]:
             errors.append("results_phase4.json has all_verified != true")
 
+    res5_path = paper_dir.parent / "python" / "results_phase5.json"
+    if res5_path.exists():
+        data5 = json.loads(res5_path.read_text(encoding="utf-8"))
+        must_appear_p5 = [
+            "0.039308",    # Entropic FTAP PASS final_H_err
+            "0.918598",    # Entropic FTAP ARBITRAGE E_P_exp_neg_W
+            "0.22375",     # Good-deal FTAP ARBITRAGE gap
+            "0.16470588",  # Good-deal minimax LP equality
+            "0.346574",    # LMSR (ln 2)/2 self-calibration bound
+            r"\frac{16}{5}",  # H5 subset l1^6 subspace d_opt
+            r"\frac{16}{15}", # H5 kappa_3 ratio
+            r"\frac{8}{15}",  # H5 linear operator floor
+        ]
+        for s in must_appear_p5:
+            if s not in tex_raw:
+                errors.append(f"Expected Phase 5 value '{s}' from results_phase5.json not found in main.tex")
+        if not data5["metadata"]["all_verified"]:
+            errors.append("results_phase5.json has all_verified != true")
+
+    short_path = paper_dir / "short_paper.tex"
+    if short_path.exists():
+        s_raw = short_path.read_text(encoding="utf-8")
+        s_nc = strip_comments(s_raw)
+        s_errors: list[str] = []
+        s_errors.extend(check_braces(s_nc))
+        s_errors.extend(check_environments(s_nc))
+        s_errors.extend(check_math_delimiters(s_nc))
+        s_errors.extend(check_left_right(s_nc))
+        sl_err, sl_warn, s_labels, s_refs = check_labels_and_refs(s_nc)
+        s_errors.extend(sl_err)
+        warnings.extend([f"short_paper.tex: {w}" for w in sl_warn])
+        # Verify every citation in short_paper.tex exists in references.bib (subset allowed)
+        cite_re = re.compile(r"\\cite(?:\[[^\]]*\])*\{([^}]+)\}")
+        s_cited: set[str] = set()
+        for m in cite_re.finditer(s_nc):
+            for k in m.group(1).split(","):
+                k = k.strip()
+                if k:
+                    s_cited.add(k)
+                    if k not in bib_entries:
+                        s_errors.append(f"Undefined citation key: '{k}'")
+        s_errors.extend(check_pitfalls(s_raw, s_nc))
+        errors.extend([f"short_paper.tex: {e}" for e in s_errors])
+        print(f"Checked: {short_path.name} ({len(s_raw.splitlines())} lines), {len(s_labels)} labels, {len(s_cited)} citations")
+
     print(f"Checked: {tex_path.name} ({len(tex_raw.splitlines())} lines), {bib_path.name} ({len(bib_entries)} entries)")
     print(f"Labels: {len(labels)} defined, {len(refs)} referenced")
     print(f"Citations: {len(cited)} / {len(bib_entries)} BibTeX keys cited (100% coverage: {len(cited) == len(bib_entries)})")
