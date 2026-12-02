@@ -8,8 +8,8 @@ A complete mathematical, algorithmic, geometric, continuous-time, asset-pricing,
 > *Give a mathematically useful definition of a discrete-time process $X_0, \dots, X_n$ being a "martingale for practical purposes", so that failure means it is practical (efficiently computable) to find a stopping time $T$ with $\mathbb{E}[X_T] \neq \mathbb{E}[X_0]$. Can a natural polynomial-size collection of stopping-time constraints define a tractable such class?*
 
 > ### Two Ways to Read
-> - **Short Paper ([`paper/short_paper.pdf`](paper/short_paper.pdf), 10 pages):** A tight, self-contained paper distilled to our **five sharpest headline theorems and complete proofs**—Partition Checklists, Exact Snell-Midpoint & Closed-Form $\Phi_{\mathrm{Osc}}(n)$, the Universal Multi-Asset Banach $1$-Summing Law, Minimal $n=3$ / Walsh–Fourier Impossibility, and Hahn–Banach-free Practical FTAPs—designed to be read cover-to-cover in one sitting.
-> - **Full Monograph ([`paper/main.pdf`](paper/main.pdf), 68 pages):** The complete 12-section treatise with table of contents, Crown-Jewel overview, Master Notation Table, full algorithmic, continuous-time, online, friction/TV, LMSR market-making, complexity-hardness, Python benchmark, and Lean 4 formalization chapters.
+> - **Short Paper ([`paper/short_paper.pdf`](paper/short_paper.pdf), 20 pages):** A tight, self-contained paper distilled to our **five sharpest headline theorems and complete proofs**—Partition Checklists, Exact Snell-Midpoint & Closed-Form $\Phi_{\mathrm{Osc}}(n)$, the Universal Multi-Asset Banach $1$-Summing Law, Minimal $n=3$ / Walsh–Fourier Impossibility, and Hahn–Banach-free Practical FTAPs—with concrete warm-up examples, geometric TikZ diagrams, Delta-Over-Prior-Art and 1-to-1 Paper-vs-Lean Honesty tables, designed to be read cover-to-cover in one sitting.
+> - **Full Monograph ([`paper/main.pdf`](paper/main.pdf), 92 pages):** The complete 12-section treatise with table of contents, Crown-Jewel overview, Master Notation Table, concrete examples, full algorithmic, continuous-time, online, friction/TV, LMSR market-making, complexity-hardness, Python benchmark, and Lean 4 formalization chapters.
 
 > **Author's Note & Acknowledgments:** `OrjanLax345` is **not a professional mathematician**. This project was produced by directing an AI-assisted mathematical research, exact-rational Python verification (**59 modules, 20 unit tests**), and Lean 4 formalization (**15,404 total lines across 17 files**, **124 axiom-verified headline theorems**, `0 sorry`, depending strictly on `[propext, Classical.choice, Quot.sound]`) workflow to explore David Aldous's open problem. Readers are encouraged to evaluate the work strictly on the machine-checked Lean 4 proofs and reproducible code below rather than academic credentials. We gratefully acknowledge Professor David Aldous for formulating this inspiring problem and the Lean 4 and Mathlib communities for the formal verification ecosystem that makes independent mechanical checking possible.
 
@@ -38,9 +38,9 @@ A complete mathematical, algorithmic, geometric, continuous-time, asset-pricing,
 ```text
 practical-martingales/
 ├── paper/
-│   ├── short_paper.tex              # Standalone 10-page AMS short paper (5 headline theorems)
+│   ├── short_paper.tex              # Standalone 20-page AMS short paper (5 headline theorems)
 │   ├── short_paper.pdf              # Compiled Short Paper PDF (Tectonic 0.17.0, 0 errors)
-│   ├── main.tex                     # Full 68-page AMS-style monograph (12 sections)
+│   ├── main.tex                     # Full 92-page AMS-style monograph (12 sections)
 │   ├── main.pdf                     # Compiled Full Monograph PDF (Tectonic 0.17.0, 0 errors)
 │   ├── references.bib               # 54 web-verified BibTeX citations (100% cited in main.tex)
 │   └── check_latex.py               # Static LaTeX/BibTeX/numerical validator (both papers, Phases 1–5)
@@ -120,7 +120,7 @@ Requires [Tectonic](https://tectonic-typesetting.github.io/) (or any modern TeX 
 ```bash
 python paper/check_latex.py && cd paper && tectonic -X compile short_paper.tex && tectonic -X compile main.tex
 ```
-This validates both manuscripts and `paper/references.bib` (54/54 cited in `main.tex`, 0 errors) and compiles both the 10-page Short Paper (`paper/short_paper.pdf`) and the 68-page Full Monograph (`paper/main.pdf`).
+This validates both manuscripts and `paper/references.bib` (54/54 cited in `main.tex`, 0 errors) and compiles both the 20-page Short Paper (`paper/short_paper.pdf`) and the 92-page Full Monograph (`paper/main.pdf`).
 
 ## Licensing
 

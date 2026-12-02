@@ -1,24 +1,72 @@
 \documentclass[11pt,reqno]{amsart}
 
-\usepackage[margin=1.0in]{geometry}
+\usepackage[margin=1.3in]{geometry}
+\linespread{1.1}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{booktabs,array}
 \usepackage{enumitem}
 \usepackage{microtype}
 \usepackage{xcolor}
+\usepackage{xurl}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing}
 \usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!65!black]{hyperref}
 
-\theoremstyle{plain}
+\raggedbottom
+\newcommand{\ub}{\_\allowbreak}
+
+\newtheoremstyle{airyplain}
+  {11pt plus 3pt minus 2pt}
+  {11pt plus 3pt minus 2pt}
+  {\itshape}
+  {}
+  {\bfseries}
+  {.}
+  {0.5em}
+  {}
+
+\newtheoremstyle{airydef}
+  {11pt plus 3pt minus 2pt}
+  {11pt plus 3pt minus 2pt}
+  {\normalfont}
+  {}
+  {\bfseries}
+  {.}
+  {0.5em}
+  {}
+
+\newtheoremstyle{airyrem}
+  {9pt plus 2pt minus 2pt}
+  {9pt plus 2pt minus 2pt}
+  {\normalfont}
+  {}
+  {\itshape}
+  {.}
+  {0.5em}
+  {}
+
+\theoremstyle{airyplain}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
 
-\theoremstyle{definition}
+\theoremstyle{airydef}
 \newtheorem{definition}[theorem]{Definition}
+\newtheorem*{warmup}{Concrete Example}
 
-\theoremstyle{remark}
+\theoremstyle{airyrem}
 \newtheorem{remark}[theorem]{Remark}
+
+\setlength{\parskip}{3pt plus 1pt minus 0.5pt}
+\allowdisplaybreaks[2]
+
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{10pt plus 3pt minus 2pt}%
+  \setlength{\belowdisplayskip}{10pt plus 3pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{6pt plus 2pt minus 1pt}%
+  \setlength{\belowdisplayshortskip}{7pt plus 2pt minus 1pt}%
+}
 
 \newcommand{\E}{\mathbb{E}}
 \newcommand{\Prob}{\mathbb{P}}
@@ -50,6 +98,11 @@
 
 \numberwithin{equation}{section}
 
+\renewcommand{\topfraction}{0.90}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.80}
+
 \title[Martingales for Practical Purposes (Short Paper)]{Martingales for Practical Purposes:\\
 Sharp Checklists, Exact Distance Laws,\\
 and Constructive Asset Pricing}
@@ -61,7 +114,7 @@ and Constructive Asset Pricing}
 \begin{document}
 
 \begin{abstract}
-David Aldous's open problem ``Martingale, for practical purposes'' (MPP) asks for a mathematically useful definition of a finite-horizon adapted process $X = (X_0,\dots,X_n)$ being a martingale up to practical stopping rules, so that failure is equivalent to efficiently constructing a stopping time $T$ with $\E[X_T] \neq \E[X_0]$, and asks whether a polynomial-size checklist of stopping-time constraints can define a tractable such class. This short paper presents our five sharpest self-contained results resolving both questions: (1)~a \emph{Sharp Partition Checklist Theorem} certifying exponentially many stopping times from $n + \sum_t M_t$ one-step probes with tight constants $\Gamma \le \frac{1+\sum_t M_t}{2}\varepsilon_0$ and $\Osc \le (\sum_t M_t)\varepsilon_0$; (2)~the \emph{Exact Snell-Midpoint Martingale Distance Identity} $\dopt(X,\calM_n) = \frac{1}{2}\Osc(X)$ together with the \emph{exact closed-form horizon-$n$ pathwise law} $\Phi_{\mathrm{Osc}}(n) = \sup_X \dinf(X,\calM_n)/\Osc(X) = \frac{n}{3} + \frac{1}{9} + \frac{(-1)^{n-1}}{9\cdot 2^n}$ for every $n \ge 1$; (3)~a \emph{Universal Multi-Asset Banach $1$-Summing Law} proving exact equality $\Psi_E(2) = \frac{1}{2}\pi_1(\mathrm{id}_E)$ for every finite-dimensional normed space $E$, universal horizon-independent pinning $\frac{1}{2}\pi_1(\mathrm{id}_E) \le \Psi_E(n) \le \pi_1(\mathrm{id}_E)$ for all $n \ge 2$, an exact odd-dimension $\ell_2^{2m+1} = \ell_1^{2m+1}$ coincidence, and an exact $n=3$ subspace-projection phase transition ($\kappa_3 \ge \frac{16}{15} > 1 = \kappa_2$); (4)~minimal $n=3$ hierarchy separation and unconditional polytope and Walsh--Fourier \emph{No-Universal-Checklist} impossibility theorems; and (5)~Hahn--Banach-free \emph{Constructive Entropic and $\kappa$-Good-Deal Practical Fundamental Theorems of Asset Pricing} recovering Dalang--Morton--Willinger in the limit. All core theorems are verified in exact rational arithmetic across 59 Python modules (20 unit tests) and machine-checked in Lean~4 (124 axiom-verified headline theorems, 15,404 lines, zero \texttt{sorry}).
+David Aldous asked when a finite-horizon process $X_0,\dots,X_n$ is a ``martingale for practical purposes''---where failure yields a practically computable stopping rule with nonzero expected gain---and whether a polynomial-size checklist can certify such processes. We present five self-contained results resolving both questions. Unconditionally, no sub-exponential checklist certifies general bounded processes, and horizon three already separates interval exits from Markov rules. Under partition or Markov structure, however, a linear-size one-step probe checklist certifies exponentially many stopping rules with tight constants. Geometrically, stopping-time distance to martingales equals half the stopping oscillation, pathwise distance obeys an exact rational horizon law, and multi-asset distance in dimension~$d$ is governed by the Banach $1$-summing norm. Finally, elementary boosting yields Hahn--Banach-free constructive Fundamental Theorems of Asset Pricing. All core theorems are machine-checked in Lean~4.
 \end{abstract}
 
 \maketitle
@@ -70,21 +123,26 @@ David Aldous's open problem ``Martingale, for practical purposes'' (MPP) asks fo
 \section{Introduction: Aldous's Problem and Five Headline Phenomena}\label{sec:short-intro}
 % ==============================================================================
 
-By the Optional Stopping Theorem~\cite{doob1953stochastic,snell1952applications,neveu1975discrete}, a finite-horizon adapted integrable process $X = (X_0,\dots,X_n)$ on $(\Omega, \calF, (\calF_t)_{t=0}^n, \Prob)$ fails to be a martingale if and only if \emph{there exists} a stopping time $T \in \calT_n$ with $\E[X_T] \neq \E[X_0]$. Motivated by weak-form market efficiency and the gap between mere existence and efficient constructibility, David Aldous~\cite{aldous_op} posed the conceptual open problem \emph{``Martingale, for practical purposes''} (MPP):
-\begin{enumerate}[label=(\roman*),leftmargin=1.8em]
+By the Optional Stopping Theorem~\cite{doob1953stochastic,snell1952applications,neveu1975discrete}, a finite-horizon adapted integrable process $X = (X_0,\dots,X_n)$ on $(\Omega, \calF, (\calF_t)_{t=0}^n, \Prob)$ fails to be a martingale if and only if \emph{there exists} a stopping time $T \in \calT_n$ with $\E[X_T] \neq \E[X_0]$.
+
+Motivated by weak-form market efficiency and the gap between mere existence and efficient constructibility, David Aldous~\cite{aldous_op} posed the conceptual open problem \emph{``Martingale, for practical purposes''} (MPP):
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=4pt]
     \item Give a mathematically useful definition of $X_0,\dots,X_n$ being a ``martingale for practical purposes'' so that failure is equivalent to it being practical (computationally feasible) to find a stopping time $T$ with $\E[X_T] \neq \E[X_0]$.
     \item Exact martingality imposes exponentially many (in $n$) conditional-expectation constraints. What can a \emph{polynomial-size checklist} of stopping-time constraints $\E[X_{T_i}] = \E[X_0]$ certify, and can a natural such checklist define a tractable class?
 \end{enumerate}
 
-This paper distills the five sharpest, most self-contained discoveries of our full monograph (\texttt{paper/main.pdf}) so a busy probabilist can read the complete conceptual arc and proofs in one sitting. Table~\ref{tab:short-summary} summarizes the five headline theorems; Section~\ref{sec:short-companion} maps all extended results (minimax black-box Snell DP, continuous-time non-Markov checklists, online adversarial calibration, friction/TV trading, and cryptographic/complexity hardness) together with our Python and Lean~4 verification artifacts.
+This short paper distills the five sharpest, most self-contained discoveries of our companion full monograph (\texttt{paper/main.pdf}) so a busy probabilist can read the complete conceptual arc and proofs in one sitting.
+
+Table~\ref{tab:short-summary} lists the five headline theorems proved here, and Table~\ref{tab:short-delta} highlights the exact quantitative improvement over prior art on each axis. Section~\ref{sec:short-companion} maps all extended results from the monograph together with a 1-to-1 Paper-vs-Lean scope table (Table~\ref{tab:short-lean}).
 
 \begin{table}[htbp]
 \centering
 \caption{Five headline results proved self-contained in this short paper.}
 \label{tab:short-summary}
 \footnotesize
-\renewcommand{\arraystretch}{1.15}
-\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{8.6cm}c@{}}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{8.4cm}c@{}}
 \toprule
 \textbf{Theorem} & \textbf{Sharp Quantitative Statement} & \textbf{Lean~4} \\
 \midrule
@@ -97,31 +155,83 @@ Thms.~\ref{thm:short-entropic-ftap}--\ref{thm:short-gooddeal-ftap} & Hahn--Banac
 \end{tabular}
 \end{table}
 
+\begin{table}[htbp]
+\centering
+\caption{Delta over prior art across the five axes of this paper.}
+\label{tab:short-delta}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{6.6cm}@{}}
+\toprule
+\textbf{Axis} & \textbf{Prior Art / Baseline} & \textbf{Our Sharp Delta} \\
+\midrule
+Structured Checklists & Full $\calT_n$ takes exponential tests; naive cell triangle bound gives $2(\sum M_t)\varepsilon_0$. & Linear-size $n + \sum_t M_t$ probe list achieves sharp $\Gamma \le \frac{1+\sum \widetilde{M}_t}{2}\varepsilon_0$ (nearly $4\times$ tighter, exact!). \\
+1D Martingale Distance & One-sided Rogers--Haugh--Kogan duality~\cite{rogers2002monte,haugh2004pricing}; unpinned pathwise growth. & Exact horizon-free $\dopt = \frac{1}{2}\Osc$ via Snell midpoint $M^*$; exact rational $\Phi_{\mathrm{Osc}}(n) = \alpha_n$ for every $n \ge 1$. \\
+Multi-Asset $\R^d$ Geometry & Deterministic Jung bound $\sqrt{\frac{d}{2(d+1)}}$~\cite{jung1901kleinste}; static operator $\pi_1(\mathrm{id}_E)$~\cite{pietsch1967absolut}. & Exact stochastic $\Psi_E(2) = \frac{1}{2}\pi_1(\mathrm{id}_E)$, all-$n$ pinning $[\frac{1}{2},1]\pi_1(\mathrm{id}_E)$, odd-dim $\ell_2 = \ell_1$, and $n=3$ $H_5$ break ($\kappa_3 \ge \frac{16}{15}$). \\
+Stopping Hierarchy \& Limits & Folklore exponentiality of general filtrations. & Exact $n=3$ interval vs.\ Markov gap ($\frac{1-\delta}{2}$); $\Omega(1)$ polytope and $O(n)$-time Walsh--Fourier parity bounds. \\
+Asset Pricing (FTAP) & Non-constructive Hahn--Banach DMW~\cite{dalang1990equivalent}, Frittelli~\cite{frittelli2000minimal}, Bernardo--Ledoit~\cite{bernardo2000gain}. & Hahn--Banach-free boosting dichotomies with explicit $K$-sparse pricing kernels recovering DMW in the limit. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 % ==============================================================================
 \section{Setup, Telescoping, and Sharp Structured Checklists}\label{sec:short-checklists}
 % ==============================================================================
 
-Let $(\Omega, \calF, (\calF_t)_{t=0}^n, \Prob)$ be a finite-horizon filtered probability space ($n \ge 1$) and $X = (X_t)_{t=0}^n$ an $(\calF_t)$-adapted integrable process with increments $\Delta_t := X_{t+1}-X_t$ and predictable drifts $\mu_t := \E[\Delta_t \mid \calF_t]$. Let $\calM_n$ be all $(\calF_t)$-martingales, $\calT_n$ all $\{0,\dots,n\}$-valued stopping times, and $\const_t \equiv t$.
+Let $(\Omega, \calF, (\calF_t)_{t=0}^n, \Prob)$ be a finite-horizon filtered probability space ($n \ge 1$) and $X = (X_t)_{t=0}^n$ an $(\calF_t)$-adapted integrable process with increments and predictable drifts
+\[
+    \Delta_t := X_{t+1}-X_t, \qquad \mu_t := \E[\Delta_t \mid \calF_t] \qquad (0 \le t < n).
+\]
+Let $\calM_n$ be all $(\calF_t)$-martingales, $\calT_n$ all $\{0,\dots,n\}$-valued stopping times, and $\const_t \equiv t$.
 
 \begin{definition}[$(\calS,\varepsilon)$-Practical Martingale]\label{def:short-mpp}
-For any nonempty class $\calS \subseteq \calT_n$ and $\varepsilon \ge 0$, define the one-sided gaps $\Gamma_{\calS}^\pm(X) := \sup_{T \in \calS} \E[\pm(X_T - X_0)]$, the two-sided stopping gap $\Gamma_{\calS}(X) := \max(\Gamma_{\calS}^+(X), \Gamma_{\calS}^-(X))$, and the stopping oscillation $\Osc_{\calS}(X) := \Gamma_{\calS}^+(X) + \Gamma_{\calS}^-(X)$. We call $X$ an \emph{$(\calS,\varepsilon)$-practical martingale} ($(\calS,\varepsilon)$-MPP) if $\Gamma_{\calS}(X) \le \varepsilon$. When $\calS = \calT_n$, we drop the subscript and write $\Gamma(X), \Osc(X)$.
+For any nonempty class $\calS \subseteq \calT_n$ and $\varepsilon \ge 0$, define the one-sided stopping gaps, two-sided stopping gap, and stopping oscillation by
+\[
+    \Gamma_{\calS}^\pm(X) := \sup_{T \in \calS} \E\big[\pm(X_T - X_0)\big], \qquad
+    \Gamma_{\calS}(X) := \max\big(\Gamma_{\calS}^+(X), \Gamma_{\calS}^-(X)\big),
+\]
+\[
+    \Osc_{\calS}(X) := \Gamma_{\calS}^+(X) + \Gamma_{\calS}^-(X).
+\]
+We call $X$ an \emph{$(\calS,\varepsilon)$-practical martingale} ($(\calS,\varepsilon)$-MPP) if $\Gamma_{\calS}(X) \le \varepsilon$. When $\calS = \calT_n$, we drop the subscript and write $\Gamma(X)$ and $\Osc(X)$.
 \end{definition}
 
-The elementary foundation of optional stopping is exact telescoping: for every $T \in \calT_n$,
+The elementary engine of optional stopping is exact telescoping: for every $T \in \calT_n$,
 \begin{equation}\label{eq:short-telescoping}
     X_T - X_0 = \sum_{t=0}^{n-1} \ind_{\{T > t\}} \Delta_t,
     \qquad
     \E[X_T - X_0] = \sum_{t=0}^{n-1} \E\big[\ind_{\{T > t\}} \mu_t\big].
 \end{equation}
-Because $\{T > t\} \in \calF_t$, stopping rules form a \emph{monotone continuation cone} $1 \ge \ind_{\{T>0\}} \ge \dots \ge \ind_{\{T>n-1\}} \ge 0$. To test a single step $t \in \{0,\dots,n-1\}$ and event $A \in \calF_t$ using only valid stopping times, define the \emph{one-step probe}
+Because $\{T > t\} \in \calF_t$, stopping rules form a \emph{monotone continuation cone} $1 \ge \ind_{\{T>0\}} \ge \dots \ge \ind_{\{T>n-1\}} \ge 0$.
+
+To isolate a single step $t \in \{0,\dots,n-1\}$ and event $A \in \calF_t$ using only valid stopping times, we introduce one-step probes and partition checklists.
+
+\begin{definition}[One-Step Probe and Partition Checklist]\label{def:short-probe}
+For any step $t \in \{0,\dots,n-1\}$ and event $A \in \calF_t$, the \emph{one-step probe} is the stopping time
 \[
     \tau_{t,A} := t + \ind_A = \begin{cases} t+1 & \text{on } A, \\ t & \text{on } A^c. \end{cases}
 \]
-Clearly $\tau_{t,A} \in \calT_n$, and~\eqref{eq:short-telescoping} yields the exact \emph{One-Step Probe Identity}:
+Given a sequence of finite $\calF_t$-measurable partitions $\calP = (\calP_t)_{t=0}^{n-1}$ of $\Omega$ with $|\calP_t| = M_t \ge 1$, its \emph{partition probe checklist} and \emph{continuation-measurable stopping class} are
+\[
+    \calK(\calP) := \{\const_t : 1 \le t \le n\} \cup \{\tau_{t,A} : 0 \le t \le n-1,\; A \in \calP_t\},
+\]
+\[
+    \calT_{\mathrm{cont}}(\sigma(\calP)) := \big\{T \in \calT_n : \{T > t\} \in \sigma(\calP_t)\;\forall\, 0 \le t < n\big\}.
+\]
+\end{definition}
+
+Clearly $\tau_{t,A} \in \calT_n$ (Definition~\ref{def:short-probe}), and~\eqref{eq:short-telescoping} yields the exact \emph{One-Step Probe Identity}:
 \begin{equation}\label{eq:short-probe}
     \E[X_{\tau_{t,A}} - X_0] - \E[X_t - X_0] = \E[\ind_A \Delta_t] = \E[\ind_A \mu_t].
 \end{equation}
-Thus checking $\tau_{t,A}$ and $\const_t$ controls $\E[\ind_A \mu_t]$ directly. Remarkably, across a partition of $\Omega$ at step~$t$, the naive triangle bound $|\E[\ind_A \Delta_t]| \le 2\varepsilon_0$ wastes nearly a factor of~$4$: coupling the cells through their fixed sum $\sum_{A\in\calP_t} \E[\ind_A \Delta_t] = \E[X_{t+1}-X_0] - \E[X_t - X_0]$ yields an exact sharp bound.
+Checking $\tau_{t,A}$ and $\const_t$ therefore measures $\E[\ind_A \mu_t]$ directly.
+
+\begin{warmup}[Why coupling partition cells saves nearly a factor of~$4$]
+Take $n = 1$ and split $\Omega$ into $M = 2$ events $A$ and $A^c$ with cell drifts $d_A = +\varepsilon_0$ and $d_{A^c} = -\varepsilon_0$, while $\E[X_1 - X_0] = 0$. Each one-step probe satisfies $|\E[X_{\tau_{0,A}} - X_0]| \le \varepsilon_0$, yet the naive bound $|d_A| \le |\E[X_{\tau_{0,A}}-X_0]| + |\E[X_0-X_0]| \le 2\varepsilon_0$ per cell predicts $\Osc \le 4\varepsilon_0$ and $\Gamma \le 4\varepsilon_0$. In reality $\Osc = 2\varepsilon_0$, and even allowing $\E[X_1 - X_0] = \varepsilon_0$ caps the maximum one-sided gain at $\Gamma \le \frac{3}{2}\varepsilon_0$.
+\end{warmup}
+
+The following elementary lemma captures this exact cell-coupling cancellation for any partition size $M \ge 1$.
 
 \begin{lemma}[Sharp Partition-Sum Lemma]\label{lem:short-partsum}
 Let $M \ge 1$, $\varepsilon_0 \ge 0$, and $d_1,\dots,d_M \in \R$ satisfy $\sum_{j=1}^M d_j = c' - c$ with $c, c' \in [-\varepsilon_0,\varepsilon_0]$ and $c + d_j \in [-\varepsilon_0,\varepsilon_0]$ for all $j \in [M]$. Set $\widetilde{M} := 2$ if $M=1$ and $\widetilde{M} := M$ if $M \ge 2$. Then
@@ -133,75 +243,225 @@ Let $M \ge 1$, $\varepsilon_0 \ge 0$, and $d_1,\dots,d_M \in \R$ satisfy $\sum_{
 \end{lemma}
 
 \begin{proof}
-For $M=1$, $|d_1| = |c' - c| \le 2\varepsilon_0$. For $M \ge 2$, let $I_+ := \{j : d_j \ge 0\}$ (size $k$) and $I_- := \{j : d_j < 0\}$ (size $m = M - k$), and set $S_+ := \sum_{j \in I_+} d_j$, $S_- := \sum_{j \in I_-} (-d_j)$. Since $c + d_j \in [-\varepsilon_0, \varepsilon_0]$, we have $S_+ \le k(\varepsilon_0 - c)$ and $S_- \le m(\varepsilon_0 + c)$, while $S_+ - S_- = c' - c$. Hence
+For $M=1$, $|d_1| = |c' - c| \le 2\varepsilon_0 = \widetilde{M}\varepsilon_0$. For $M \ge 2$, split the indices into $I_+ := \{j : d_j \ge 0\}$ (size~$k$) and $I_- := \{j : d_j < 0\}$ (size $m = M - k$), and define
+\[
+    S_+ := \sum_{j \in I_+} d_j, \qquad S_- := \sum_{j \in I_-} (-d_j).
+\]
+Since $c + d_j \in [-\varepsilon_0, \varepsilon_0]$ for every~$j$, we have $S_+ \le k(\varepsilon_0 - c)$ and $S_- \le m(\varepsilon_0 + c)$, while $S_+ - S_- = c' - c$. Hence
 \[
     \sum_{j=1}^M |d_j| = S_+ + S_- = \min\big(2S_+ - (c' - c),\; 2S_- + (c' - c)\big).
 \]
-If $k = 0$, $S_+ = 0$ gives $S_+ + S_- = c - c' \le 2\varepsilon_0 \le M\varepsilon_0$; if $m = 0$, $S_- = 0$ gives $c' - c \le M\varepsilon_0$. Otherwise $k, m \ge 1$, so $2k(\varepsilon_0-c) - (c'-c) = 2k\varepsilon_0 - c' - (2k-1)c$ and $2m(\varepsilon_0+c) + (c'-c) = 2m\varepsilon_0 + c' + (2m-1)c$. Eliminating $c$ with the positive convex weights $\frac{2m-1}{2M-2}$ and $\frac{2k-1}{2M-2}$ yields
+
+If $k = 0$ then $S_+ = 0$ gives $S_+ + S_- = c - c' \le 2\varepsilon_0 \le M\varepsilon_0$, and symmetrically if $m = 0$. Otherwise $k, m \ge 1$, and our two upper bounds rewrite as
 \[
-    S_+ + S_- \le \frac{(2m-1)(2k\varepsilon_0 - c') + (2k-1)(2m\varepsilon_0 + c')}{2M - 2}
-    = \frac{(4km - M)\varepsilon_0 + (k - m)c'}{M - 1} \le M\varepsilon_0,
+    S_+ + S_- \le 2k\varepsilon_0 - c' - (2k-1)c, \qquad
+    S_+ + S_- \le 2m\varepsilon_0 + c' + (2m-1)c.
 \]
-because $|c'| \le \varepsilon_0$ and $4km - M + |k - m| = M(M-1) - |k-m|(|k-m|-1) \le M(M-1)$ for all integers $k, m \ge 1$. Finally, $S_\pm = \frac{1}{2}((S_+ + S_-) \pm (c' - c))$ gives both one-sided bounds.
+The key cancellation is to eliminate $c$ using the positive convex weights $\frac{2m-1}{2M-2}$ and $\frac{2k-1}{2M-2}$:
+\[
+    S_+ + S_-
+    \le \frac{(2m-1)(2k\varepsilon_0 - c') + (2k-1)(2m\varepsilon_0 + c')}{2M - 2}
+    = \frac{(4km - M)\varepsilon_0 + (k - m)c'}{M - 1}.
+\]
+Because $|c'| \le \varepsilon_0$ and the integer identity $4km - M + |k - m| = M(M-1) - |k-m|(|k-m|-1) \le M(M-1)$ holds for all $k, m \ge 1$, the right-hand side is at most $M\varepsilon_0$. Finally, $S_\pm = \frac{1}{2}((S_+ + S_-) \pm (c' - c))$ yields both one-sided bounds.
 \end{proof}
 
+Summing Lemma~\ref{lem:short-partsum} across time steps $t = 0,\dots,n-1$ causes all interior drift offsets $c_t$ to telescope cleanly, giving our first headline theorem.
+
 \begin{theorem}[Sharp Partition Checklist Certification]\label{thm:short-checklist}
-Let $\calP = (\calP_t)_{t=0}^{n-1}$ be a sequence of finite $\calF_t$-measurable partitions of $\Omega$ with $|\calP_t| = M_t \ge 1$, and define the polynomial-size one-step probe checklist
-\[
-    \calK(\calP) := \{\const_t : 1 \le t \le n\} \cup \{\tau_{t,A} : 0 \le t \le n-1,\; A \in \calP_t\}, \qquad
-    |\calK(\calP)| \le n + \sum_{t=0}^{n-1} M_t.
-\]
-Let $\calT_{\mathrm{cont}}(\sigma(\calP)) := \{T \in \calT_n : \{T > t\} \in \sigma(\calP_t)\;\forall 0 \le t < n\}$ be all continuation-measurable stopping times (cardinality up to $2^{\sum_t M_t}$), and set $\widetilde{M}_t := 2$ if $M_t=1$ and $M_t$ if $M_t \ge 2$. If $X$ is $(\calK(\calP), \varepsilon_0)$-MPP, then:
-\begin{enumerate}[label=(\arabic*),leftmargin=1.8em]
+Let $\calP = (\calP_t)_{t=0}^{n-1}$ be finite $\calF_t$-measurable partitions with $|\calP_t| = M_t \ge 1$, and let $\calK(\calP)$ (of size at most $n + \sum_{t=0}^{n-1} M_t$) and $\calT_{\mathrm{cont}}(\sigma(\calP))$ (of size up to $2^{\sum_t M_t}$) be as in Definition~\ref{def:short-probe}. Set $\widetilde{M}_t := 2$ if $M_t=1$ and $\widetilde{M}_t := M_t$ if $M_t \ge 2$. If $X$ is $(\calK(\calP), \varepsilon_0)$-MPP (Definition~\ref{def:short-mpp}), then:
+\begin{enumerate}[label=(\arabic*),leftmargin=2em,itemsep=3pt]
     \item \emph{(Oscillation)} $\Osc_{\calT_{\mathrm{cont}}(\sigma(\calP))}(X) \le \big(\sum_{t=0}^{n-1} \widetilde{M}_t\big)\varepsilon_0$;
     \item \emph{(Two-sided stopping gap)} $\Gamma_{\calT_{\mathrm{cont}}(\sigma(\calP))}(X) \le \frac{1 + \sum_{t=0}^{n-1} \widetilde{M}_t}{2}\,\varepsilon_0$;
-    \item \emph{(Full $\calT_n$ under Markov structure)} If $\E[\Delta_t \mid \calF_t]$ is $\sigma(\calP_t)$-measurable for all $t$ (e.g., $X$ is Markov with $M_t$ states at step~$t$), then both bounds hold across \emph{all} stopping times $T \in \calT_n$ (even arbitrarily path-dependent), and $D_1(X) \le (\sum_t \widetilde{M}_t)\varepsilon_0$.
+    \item \emph{(Full $\calT_n$ under Markov structure)} If $\E[\Delta_t \mid \calF_t]$ is $\sigma(\calP_t)$-measurable for all~$t$ (e.g., $X$ is Markov with $M_t$ states at step~$t$), then both bounds hold across \emph{all} stopping times $T \in \calT_n$ (even arbitrarily path-dependent), and $D_1(X) := \sum_{t=0}^{n-1}\E[|\mu_t|] \le (\sum_t \widetilde{M}_t)\varepsilon_0$.
 \end{enumerate}
 Every constant is exact: for uniform $M_t \equiv M \ge 2$, $\Gamma \le \frac{nM+1}{2}\varepsilon_0$ and $\Osc \le nM\varepsilon_0$ are attained with equality.
 \end{theorem}
 
 \begin{proof}
-Set $c_t := \E[X_t - X_0] \in [-\varepsilon_0, \varepsilon_0]$ ($c_0 = 0$) and $d_{t,A} := \E[\ind_A \Delta_t] = \E[X_{\tau_{t,A}} - X_0] - c_t$ by~\eqref{eq:short-probe}. For each $t < n$, $\sum_{A \in \calP_t} d_{t,A} = c_{t+1} - c_t$ and $c_t + d_{t,A} \in [-\varepsilon_0,\varepsilon_0]$, so Lemma~\ref{lem:short-partsum} gives $\sum_{A\in\calP_t} d_{t,A}^\pm \le \frac{\widetilde{M}_t\varepsilon_0 \pm (c_{t+1}-c_t)}{2}$. For any $T \in \calT_{\mathrm{cont}}(\sigma(\calP))$, $\{T > t\}$ is a union of cells in $\calP_t$, so~\eqref{eq:short-telescoping} yields
+Set $c_t := \E[X_t - X_0] \in [-\varepsilon_0, \varepsilon_0]$ (with $c_0 = 0$) and extract each cell drift via the probe identity~\eqref{eq:short-probe}:
 \[
-    \pm\E[X_T - X_0] \le \sum_{t=0}^{n-1}\sum_{A\in\calP_t} d_{t,A}^\pm
-    \le \frac{1}{2}\sum_{t=0}^{n-1}\widetilde{M}_t\varepsilon_0 \pm \frac{c_n - c_0}{2}
-    \le \frac{1 + \sum_{t=0}^{n-1}\widetilde{M}_t}{2}\,\varepsilon_0,
+    d_{t,A} := \E[\ind_A \Delta_t] = \E[X_{\tau_{t,A}} - X_0] - c_t \qquad (A \in \calP_t).
 \]
-because the interior $c_t$'s telescope to $c_n \in [-\varepsilon_0,\varepsilon_0]$! Adding the $+$ and $-$ bounds cancels $c_n$ identically, yielding $\Osc \le (\sum_t \widetilde{M}_t)\varepsilon_0$. Under~(3), $\mu_t$ is constant on each cell $A \in \calP_t$, so $\E[\ind_{\{T>t\}}\mu_t] = \sum_{A\in\calP_t} \Prob(T>t \mid A)\,d_{t,A} \in [-\sum_A d_{t,A}^-, \sum_A d_{t,A}^+]$ for \emph{every} $T \in \calT_n$, and $D_1(X) = \sum_{t,A} |d_{t,A}| \le (\sum_t \widetilde{M}_t)\varepsilon_0$.
+At every step $t < n$, we have $\sum_{A \in \calP_t} d_{t,A} = c_{t+1} - c_t$ and $c_t + d_{t,A} \in [-\varepsilon_0,\varepsilon_0]$, so Lemma~\ref{lem:short-partsum} gives
+\[
+    \sum_{A\in\calP_t} d_{t,A}^\pm \le \frac{\widetilde{M}_t\varepsilon_0 \pm (c_{t+1}-c_t)}{2}.
+\]
+
+Now take any $T \in \calT_{\mathrm{cont}}(\sigma(\calP))$. Because $\{T > t\}$ is a union of cells in $\calP_t$, telescoping~\eqref{eq:short-telescoping} yields
+\[
+    \pm\E[X_T - X_0]
+    \le \sum_{t=0}^{n-1}\sum_{A\in\calP_t} d_{t,A}^\pm
+    \le \frac{1}{2}\sum_{t=0}^{n-1}\widetilde{M}_t\varepsilon_0 \pm \frac{c_n - c_0}{2}
+    \le \frac{1 + \sum_{t=0}^{n-1}\widetilde{M}_t}{2}\,\varepsilon_0.
+\]
+The key cancellation is that all interior $c_t$'s telescope into the single boundary term $c_n \in [-\varepsilon_0,\varepsilon_0]$. Adding the $+$ and $-$ bounds cancels $c_n$ identically, giving~(1) and~(2).
+
+Under~(3), $\mu_t$ is constant on each cell $A \in \calP_t$, so for \emph{every} $T \in \calT_n$,
+\[
+    \E\big[\ind_{\{T>t\}}\mu_t\big] = \sum_{A\in\calP_t} \Prob(T>t \mid A)\,d_{t,A} \in \Big[-\sum_{A\in\calP_t} d_{t,A}^-,\; \sum_{A\in\calP_t} d_{t,A}^+\Big].
+\]
+Summing over $t$ yields both stopping bounds across all of $\calT_n$, while $D_1(X) = \sum_{t,A} |d_{t,A}| \le (\sum_t \widetilde{M}_t)\varepsilon_0$ follows directly from Lemma~\ref{lem:short-partsum}.
 \end{proof}
 
 % ==============================================================================
 \section{Exact One-Dimensional Martingale Distance Geometry}\label{sec:short-geometry}
 % ==============================================================================
 
-How close is an $(\calT_n, \varepsilon)$-practical martingale to a true martingale $M \in \calM_n$? We measure proximity by the \emph{stopping-time $L^1$ distance} and the \emph{pathwise-uniform $L^1$ distance}:
+How close is a $(\calT_n, \varepsilon)$-practical martingale (Definition~\ref{def:short-mpp}) to a true martingale $M \in \calM_n$?
+
+\begin{warmup}[A biased one-step coin flip]
+Let $X_0 = 0$ and $X_1 \in \{+1,-1\}$ with $\Prob(X_1 = +1) = \frac{3}{4}$, so $\E[X_1] = +\frac{1}{2}$. The best upper stopping rule waits ($U_0 = \frac{1}{2}$) while the lowest stops immediately ($L_0 = 0$), giving $\Osc(X) = \frac{1}{2}$. Shifting the endpoint down by $\frac{1}{4}$ produces the martingale $M^* = (\frac{1}{4}, X_1 - \frac{1}{4})$, which stays within distance $\frac{1}{4} = \frac{1}{2}\Osc(X)$ of $X$ at both $t=0$ and $t=1$.
+\end{warmup}
+
+To generalize this midpoint construction to arbitrary horizons, we define two natural martingale distances together with the Snell-midpoint martingale.
+
+\begin{definition}[Martingale Distances and Snell-Midpoint Martingale]\label{def:short-distances}
+For an adapted integrable process $X = (X_0,\dots,X_n)$, define the \emph{stopping-time $L^1$ distance} and \emph{pathwise-uniform $L^1$ distance} to $\calM_n$ by
 \[
     \dopt(X, \calM_n) := \inf_{M \in \calM_n} \sup_{T \in \calT_n} \E\big[|X_T - M_T|\big], \qquad
     \dinf(X, \calM_n) := \inf_{M \in \calM_n} \E\Big[\max_{0 \le t \le n}|X_t - M_t|\Big].
 \]
-Let $U_t := \esssup_{T \in \calT_{t,n}} \E[X_T \mid \calF_t]$ and $L_t := \essinf_{T \in \calT_{t,n}} \E[X_T \mid \calF_t]$ be the upper and lower Snell envelopes of $X$~\cite{snell1952applications}, with Doob decompositions $U_t = M_t^U - A_t^U$ and $L_t = M_t^L + A_t^L$ ($A_0^U = A_0^L = 0$, $A^U, A^L$ predictable nondecreasing). Notice $\E[M_0^U - M_0^L] = \E[U_0 - L_0] = \Osc(X)$.
+Let $U_t := \esssup_{T \in \calT_{t,n}} \E[X_T \mid \calF_t]$ and $L_t := \essinf_{T \in \calT_{t,n}} \E[X_T \mid \calF_t]$ be the upper and lower Snell envelopes~\cite{snell1952applications}, with Doob decompositions $U_t = M_t^U - A_t^U$ and $L_t = M_t^L + A_t^L$ ($A_0^U = A_0^L = 0$, $A^U, A^L$ predictable nondecreasing). Define the \emph{Snell-midpoint martingale} and \emph{Snell-spread martingale} by
+\[
+    M_t^* := \frac{1}{2}\big(M_t^U + M_t^L\big) \in \calM_n, \qquad
+    N_t := M_t^U - M_t^L \ge 0.
+\]
+\end{definition}
+
+Notice that $\E[N_0] = \E[U_0 - L_0] = \Osc(X)$. Figure~\ref{fig:short-snell} illustrates the geometric sandwich produced by Definition~\ref{def:short-distances}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+  % Axes
+  \draw[->,gray!70,thick] (0,0) -- (9.6,0) node[right,black,font=\footnotesize] {time $t$};
+  \foreach \x/\lbl in {0.6/0, 3.2/1, 5.8/2, 8.4/3} {
+    \draw[gray!60] (\x,0.08) -- (\x,-0.08) node[below,black,font=\footnotesize] {$\lbl$};
+  }
+
+  % Shaded band between M^L and M^U
+  \fill[blue!7] (0.6,4.0) -- (3.2,4.3) -- (5.8,3.9) -- (8.4,4.4)
+             -- (8.4,1.2) -- (5.8,1.5) -- (3.2,1.1) -- (0.6,1.4) -- cycle;
+
+  % Dominating martingales M^U and M^L
+  \draw[blue!75!black,dashed,thick] (0.6,4.0) -- (3.2,4.3) -- (5.8,3.9) -- (8.4,4.4)
+    node[right,font=\footnotesize] {$M_t^U$ (martingale)};
+  \draw[red!75!black,dashed,thick] (0.6,1.4) -- (3.2,1.1) -- (5.8,1.5) -- (8.4,1.2)
+    node[right,font=\footnotesize] {$M_t^L$ (martingale)};
+
+  % Snell envelopes U_t and L_t
+  \draw[blue!65!black,thick] (0.6,4.0) -- (3.2,3.6) -- (5.8,3.0) -- (8.4,2.85)
+    node[right,yshift=3pt,font=\footnotesize] {$U_t = M_t^U - A_t^U$};
+  \draw[red!65!black,thick] (0.6,1.4) -- (3.2,1.8) -- (5.8,2.2) -- (8.4,2.85)
+    node[right,yshift=-6pt,font=\footnotesize] {$L_t = M_t^L + A_t^L$};
+
+  % Snell midpoint M^* = (M^U + M^L)/2
+  \draw[teal!80!black,very thick] (0.6,2.7) -- (3.2,2.7) -- (5.8,2.7) -- (8.4,2.8)
+    node[right,yshift=10pt,font=\footnotesize] {$M_t^* = \frac{1}{2}(M_t^U + M_t^L)$};
+
+  % Process X_t
+  \draw[black,very thick] (0.6,2.3) -- (3.2,3.35) -- (5.8,2.35) -- (8.4,2.85);
+  \foreach \p in {(0.6,2.3),(3.2,3.35),(5.8,2.35),(8.4,2.85)} {
+    \fill[black] \p circle (2.2pt);
+  }
+  \node[font=\footnotesize,black,above left] at (3.2,3.35) {$X_t$};
+
+  % Brace showing half-spread N_t / 2 at t=1
+  \draw[decorate,decoration={brace,amplitude=4pt},teal!75!black,thick]
+    (3.38,4.3) -- (3.38,2.7) node[midway,right,xshift=4pt,font=\scriptsize] {$\frac{1}{2}N_t$};
+  \draw[decorate,decoration={brace,amplitude=4pt,mirror},black!70,thick]
+    (0.45,4.0) -- (0.45,1.4) node[midway,left,xshift=-4pt,font=\scriptsize,align=right] {$\Osc(X)$\\$= \E[N_0]$};
+\end{tikzpicture}
+\caption{Geometric sandwich of Theorem~\ref{thm:short-snell}: $M_t^L \le L_t \le X_t \le U_t \le M_t^U$ traps $X_t$ within half the martingale spread $\frac{1}{2}N_t = \frac{1}{2}(M_t^U - M_t^L)$ of the Snell-midpoint martingale $M_t^*$.}
+\label{fig:short-snell}
+\end{figure}
 
 \begin{theorem}[Exact Snell-Midpoint Martingale Distance Identity]\label{thm:short-snell}
-For every adapted integrable process $X = (X_0,\dots,X_n)$, the \emph{Snell-midpoint martingale} $M^* := \frac{1}{2}(M^U + M^L) \in \calM_n$ achieves the exact, horizon-independent identity
+For every adapted integrable process $X = (X_0,\dots,X_n)$, the Snell-midpoint martingale $M^*$ (Definition~\ref{def:short-distances}) achieves the exact, horizon-independent identity
 \[
     \dopt(X, \calM_n) = \sup_{T \in \calT_n} \E\big[|X_T - M_T^*|\big] = \frac{1}{2}\,\Osc(X).
 \]
 \end{theorem}
 
 \begin{proof}
-Since $A_t^U, A_t^L \ge 0$ and $L_t \le X_t \le U_t$, we have $M_t^L \le L_t \le X_t \le U_t \le M_t^U$ a.s.\ for all $t$, whence $|X_t - M_t^*| \le \frac{1}{2}(M_t^U - M_t^L)$ a.s. Evaluating at any $T \in \calT_n$ and applying Optional Stopping to the nonnegative martingale $N_t := M_t^U - M_t^L$ yields $\E[|X_T - M_T^*|] \le \frac{1}{2}\E[N_T] = \frac{1}{2}\E[N_0] = \frac{1}{2}\Osc(X)$. Conversely, for any $M \in \calM_n$ and any $T_1, T_2 \in \calT_n$, $\E[M_{T_1}] = \E[M_{T_2}]$ gives
+Because $A_t^U, A_t^L \ge 0$ and $L_t \le X_t \le U_t$, the process is bracketed pointwise by the two martingales:
 \[
-    \E[X_{T_1} - X_{T_2}] = \E[X_{T_1} - M_{T_1}] + \E[M_{T_2} - X_{T_2}] \le 2\sup_{T \in \calT_n} \E\big[|X_T - M_T|\big];
+    M_t^L \le L_t \le X_t \le U_t \le M_t^U \quad \text{a.s. for all } t \in \{0,\dots,n\}.
 \]
-taking the supremum over $T_1, T_2$ and infimum over $M$ yields $\frac{1}{2}\Osc(X) \le \dopt(X,\calM_n)$.
+Geometrically, this says $X_t$ never leaves the interval $[M_t^L, M_t^U]$, so its distance to the midpoint $M_t^* = \frac{1}{2}(M_t^U + M_t^L)$ is at most the half-width $\frac{1}{2}N_t$, where $N_t := M_t^U - M_t^L \ge 0$ is a nonnegative martingale.
+
+Evaluating at any $T \in \calT_n$ and applying Optional Stopping to $N_t$ yields
+\[
+    \E\big[|X_T - M_T^*|\big] \le \frac{1}{2}\E[N_T] = \frac{1}{2}\E[N_0] = \frac{1}{2}\Osc(X).
+\]
+Conversely, for any $M \in \calM_n$ and any $T_1, T_2 \in \calT_n$, optional stopping $\E[M_{T_1}] = \E[M_{T_2}]$ gives
+\[
+    \E[X_{T_1} - X_{T_2}]
+    = \E[X_{T_1} - M_{T_1}] + \E[M_{T_2} - X_{T_2}]
+    \le 2\sup_{T \in \calT_n} \E\big[|X_T - M_T|\big].
+\]
+Taking the supremum over $T_1, T_2$ and the infimum over $M$ yields $\frac{1}{2}\Osc(X) \le \dopt(X,\calM_n)$.
 \end{proof}
 
-Moving from stopping-time distance $\dopt$ to pathwise uniform distance $\dinf$ changes the constant $\frac{1}{2}$ into a linear function of the horizon~$n$. Remarkably, we can pin down the \emph{exact rational value} of all five worst-case ratios at \emph{every single horizon $n \ge 1$}. Define
+\begin{warmup}[Why pathwise distance beats $\frac{1}{2}$ already at $n = 2$]
+While a single stopping time $T$ evaluates $|X_T - M_T|$ at only one time per sample path, the pathwise uniform distance $\dinf$ penalizes $\max_{0 \le t \le n}|X_t - M_t|$ at \emph{every} time simultaneously. Already at $n = 2$, on a $3$-leaf alternating geometric tree (Figure~\ref{fig:short-caterpillar}) with $\Osc(X) = 2\epsilon^2$, every martingale suffers pathwise error at least $\frac{3}{4}\Osc(X)$ as $\epsilon \downarrow 0$---strictly larger than $\frac{1}{2}$---and each extra time step adds $\frac{1}{3}$ to the worst-case ratio!
+\end{warmup}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  scale=0.92,
+  >=Stealth,
+  spine/.style={circle,draw=blue!75!black,fill=blue!10,thick,minimum size=20pt,inner sep=1pt,font=\scriptsize},
+  leaf/.style={rectangle,rounded corners=2pt,draw=gray!75!black,fill=gray!10,thick,minimum width=26pt,minimum height=15pt,font=\scriptsize}
+]
+  % Spine nodes
+  \node[spine] (E0) at (0,2.4) {$E_0$};
+  \node[spine] (E1) at (3.2,2.4) {$E_1$};
+  \node[spine] (E2) at (6.4,2.4) {$E_2$};
+  \node[spine,draw=red!75!black,fill=red!10] (v3) at (9.6,2.4) {$v_3$};
+
+  % Values above spine
+  \node[above=3pt of E0,font=\scriptsize,blue!75!black] {$X_0 = +\epsilon^3$};
+  \node[above=3pt of E1,font=\scriptsize,blue!75!black] {$X_1 = -\epsilon^2$};
+  \node[above=3pt of E2,font=\scriptsize,blue!75!black] {$X_2 = +\epsilon$};
+  \node[above=3pt of v3,font=\scriptsize,red!75!black] {$X_3 = -1$};
+
+  % Dropping leaves
+  \node[leaf] (d1) at (2.1,0.5) {$d_1$};
+  \node[leaf] (d2) at (5.3,0.5) {$d_2$};
+  \node[leaf] (d3) at (8.5,0.5) {$d_3$};
+
+  \node[below=2pt of d1,font=\scriptsize,gray!60!black] {$X_s = 0\;(s \ge 1)$};
+  \node[below=2pt of d2,font=\scriptsize,gray!60!black] {$X_s = 0\;(s \ge 2)$};
+  \node[below=2pt of d3,font=\scriptsize,gray!60!black] {$X_3 = 0$};
+
+  % Spine edges
+  \draw[->,blue!75!black,thick] (E0) -- node[above,font=\scriptsize] {$\epsilon$} (E1);
+  \draw[->,blue!75!black,thick] (E1) -- node[above,font=\scriptsize] {$\epsilon$} (E2);
+  \draw[->,blue!75!black,thick] (E2) -- node[above,font=\scriptsize] {$\epsilon$} (v3);
+
+  % Leaf edges
+  \draw[->,gray!70!black,thick] (E0) -- node[below left,xshift=3pt,font=\scriptsize] {$1-\epsilon$} (d1);
+  \draw[->,gray!70!black,thick] (E1) -- node[below left,xshift=3pt,font=\scriptsize] {$1-\epsilon$} (d2);
+  \draw[->,gray!70!black,thick] (E2) -- node[below left,xshift=3pt,font=\scriptsize] {$1-\epsilon$} (d3);
+
+  % Bottom annotation
+  \node[font=\scriptsize,align=center] at (4.8,-0.65)
+    {Oscillation stays tiny ($\Osc(X) = 2\epsilon^n$), while alternating dual weights\\
+     $\tilde{w}_t = \frac{(-1)^t}{3} - \frac{1}{3\cdot 2^t}$ extract $(1-\epsilon)\alpha_n\Osc(X)$.};
+\end{tikzpicture}
+\caption{The $(n+1)$-leaf alternating geometric caterpillar ($n=3$) attaining the exact pathwise ratio $\Phi_{\mathrm{Osc}}(n) = \alpha_n \sim \frac{n}{3}$ in Theorem~\ref{thm:short-phi}.}
+\label{fig:short-caterpillar}
+\end{figure}
+
+Remarkably, we can pin down the \emph{exact rational value} of all five worst-case pathwise ratios at \emph{every single horizon $n \ge 1$}. Define the rational sequences
 \begin{equation}\label{eq:short-ab}
     \alpha_k := \frac{k}{3} + \frac{1}{9} + \frac{(-1)^{k-1}}{9\cdot 2^k}, \qquad
     \beta_k := \frac{1}{6} + \frac{(-1)^k}{3\cdot 2^k} \qquad (k \ge 1),
 \end{equation}
-generated by $\alpha_1 = \frac{1}{2}$, $\beta_1 = 0$, $\beta_{k+1} = \frac{1-2\beta_k}{4}$, $\alpha_{k+1} = \alpha_k + \frac{1+2\beta_k}{4}$ (with $\beta_k \in [0,\frac{1}{4}]$).
+which obey the one-step recurrence $\alpha_1 = \frac{1}{2}$, $\beta_1 = 0$, $\beta_{k+1} = \frac{1-2\beta_k}{4}$, and $\alpha_{k+1} = \alpha_k + \frac{1+2\beta_k}{4}$ (with $\beta_k \in [0,\frac{1}{4}]$).
 
 \begin{lemma}[Exact 1D Dual Bellman Contraction]\label{lem:short-bellman}
 If $u, v \in \R$ satisfy $|u - v| + |v| \le 1$, then $(u-v)_+ + v_+ \le \frac{1}{2} + \frac{1}{2}u$, and for every $\beta \in [0,\frac{1}{2}]$,
@@ -211,7 +471,16 @@ If $u, v \in \R$ satisfy $|u - v| + |v| \le 1$, then $(u-v)_+ + v_+ \le \frac{1}
 \end{lemma}
 
 \begin{proof}
-Using $x_+ = \frac{|x|+x}{2}$, $(u-v)_+ + v_+ = \frac{|u-v|+|v|+u}{2} \le \frac{1+u}{2}$. Adding $|u-v|-|v| \le |u|$ to $|u-v|+|v| \le 1$ gives $|u-v| \le \frac{1+|u|}{2}$, so $(u-v)_+ + \frac{1}{2}v + \beta|v| = \frac{1}{2}u + \beta(|u-v|+|v|) + (\frac{1}{2}-\beta)|u-v| \le \frac{1+2\beta}{4} + \frac{1}{2}u + \frac{1-2\beta}{4}|u|$.
+Using $x_+ = \frac{|x|+x}{2}$, the first inequality is immediate:
+\[
+    (u-v)_+ + v_+ = \frac{|u-v|+|v|+u}{2} \le \frac{1+u}{2}.
+\]
+For the second, adding $|u-v| - |v| \le |u|$ to $|u-v| + |v| \le 1$ gives $|u-v| \le \frac{1+|u|}{2}$. Rewriting the left-hand side cleanly isolates the constraint $|u-v| + |v| \le 1$:
+\[
+    (u - v)_+ + \frac{1}{2}v + \beta|v|
+    = \frac{1}{2}u + \beta\big(|u-v| + |v|\big) + \Big(\frac{1}{2}-\beta\Big)|u-v|
+    \le \frac{1+2\beta}{4} + \frac{1}{2}u + \frac{1-2\beta}{4}|u|. \qedhere
+\]
 \end{proof}
 
 \begin{theorem}[Exact Closed-Form Horizon-$n$ Pathwise Distance Law]\label{thm:short-phi}
@@ -221,50 +490,139 @@ For \emph{every} integer $n \ge 1$, over all bounded processes $X$ on finite fil
     \Phi_{\mathrm{gen}}(n) &:= \sup_{\Gamma(X)>0}\frac{\dinf(X,\calM_n)}{\Gamma(X)} = 2\alpha_n = \frac{2n}{3} + \frac{2}{9} + \frac{(-1)^{n-1}}{9\cdot 2^{n-1}}, \\
     \Phi_{\mathrm{triv}}(n) &:= \sup_{\calF_0\text{ triv.},\,\Gamma(X)>0}\frac{\dinf(X,\calM_n)}{\Gamma(X)} = 2\alpha_{n-1} + \beta_{n-1} = \frac{2n}{3} - \frac{5}{18} + \frac{(-1)^{n-1}}{9\cdot 2^{n-1}} \quad (n \ge 2),
 \end{align*}
-with $\Phi_{\mathrm{triv}}(1) = \frac{1}{2}$ (and pinned analogues $\Phi_{\mathrm{pin,triv}}(n) = 2(\alpha_{n-1}+\beta_{n-1})$, $\Phi_{\mathrm{pin,gen}}(n) = 2(\alpha_{n-1}+\beta_{n-1})+1$ for $n \ge 2$). Consequently, $c_{\mathrm{Osc}} = \frac{1}{3}$ and $c_{\mathrm{gen}} = c_{\mathrm{triv}} = \frac{2}{3}$.
+with $\Phi_{\mathrm{triv}}(1) = \frac{1}{2}$ (and pinned analogues $\Phi_{\mathrm{pin,triv}}(n) = 2(\alpha_{n-1}+\beta_{n-1})$ and $\Phi_{\mathrm{pin,gen}}(n) = 2(\alpha_{n-1}+\beta_{n-1})+1$ for $n \ge 2$). Consequently, $c_{\mathrm{Osc}} = \frac{1}{3}$ and $c_{\mathrm{gen}} = c_{\mathrm{triv}} = \frac{2}{3}$.
 \end{theorem}
 
 \begin{proof}
-\emph{Step 1 (Dual backward induction for upper bounds).} By finite-dimensional LP duality in $L^1(\Omega;\ell_\infty)$, $\dinf(X,\calM_n) = \max\{\E[\sum_{t=0}^n W_t X_t] : \sum_t |W_t| \le 1 \text{ a.s.},\; \E[\sum_t W_t M_t] = 0\;\forall M \in \calM_n\}$. For any feasible $W$, set $C_t := \sum_{s=t}^n W_s$ and $w_t := \E[C_t \mid \calF_t]$ ($w_{n+1} := 0$). Testing orthogonality against $M_t \equiv Z \in L^2(\calF_0)$ and $M_s = Z\ind_{\{s \ge t\}}$ ($\E[Z\mid\calF_{t-1}]=0$) enforces $w_0 = 0$ and $w_t \in \calF_{t-1}$ ($t \ge 1$), so $\E[W_t\mid\calF_t] = w_t - w_{t+1}$, and conditional Jensen gives $|w_t - w_{t+1}| + |w_{t+1}| \le 1$ a.s. Because $U_n = X_n = L_n$, the terminal Snell-spread martingale $N_t := M_t^U - M_t^L \ge 0$ satisfies $N_n = A_n^U + A_n^L \in \calF_{n-1}$, forcing $N_n = N_{n-1}$ a.s.! Setting $g_k(u) := \alpha_k + \frac{1}{2}u + \beta_k|u|$, backward induction on $k = 1,\dots,n$ using Lemma~\ref{lem:short-bellman} and the martingale identity $\E[g_k(w_{m+1})N_{m+1}] = \E[g_k(w_{m+1})N_m]$ (valid since $w_{m+1} \in \calF_m$!) proves
+\emph{Step 1 (Dual representation and predictability).} By finite-dimensional LP duality in $L^1(\Omega;\ell_\infty)$,
+\[
+    \dinf(X,\calM_n) = \max\left\{\E\Big[\sum_{t=0}^n W_t X_t\Big] : \sum_{t=0}^n |W_t| \le 1 \text{ a.s.},\; \E\Big[\sum_{t=0}^n W_t M_t\Big] = 0\;\forall M \in \calM_n\right\}.
+\]
+For any feasible $W$, define the tail sums $C_t := \sum_{s=t}^n W_s$ and projections $w_t := \E[C_t \mid \calF_t]$ (with $w_{n+1} := 0$). Testing orthogonality against $M_t \equiv Z \in L^2(\calF_0)$ and $M_s = Z\ind_{\{s \ge t\}}$ ($\E[Z\mid\calF_{t-1}]=0$) forces $w_0 = 0$ and $w_t \in \calF_{t-1}$ for all $t \ge 1$. Hence $\E[W_t \mid \calF_t] = w_t - w_{t+1}$, and conditional Jensen gives the contraction hypothesis
+\[
+    |w_t - w_{t+1}| + |w_{t+1}| \le \E\big[|W_t| + |C_{t+1}| \mid \calF_t\big] \le 1 \quad \text{a.s.}
+\]
+
+\emph{Step 2 (Backward induction on the Snell spread).} Because $U_n = X_n = L_n$, the terminal Snell-spread martingale $N_t := M_t^U - M_t^L \ge 0$ satisfies $N_n = A_n^U + A_n^L \in \calF_{n-1}$, forcing $N_n = N_{n-1}$ a.s.! Setting $g_k(u) := \alpha_k + \frac{1}{2}u + \beta_k|u|$ via~\eqref{eq:short-ab}, the heart of the proof is backward induction on $k = 1,\dots,n$:
 \[
     \sum_{t=n-k}^n \E\big[(w_t - w_{t+1})_+ N_t\big] \le \E\big[g_k(w_{n-k})N_{n-k}\big].
 \]
-Since $M_t^L \le X_t \le M_t^U$ and $\E[\sum_t W_t M_t^L] = 0$, applying this at $k = n$ with $w_0 = 0$ gives $\E[\sum_t W_t X_t] \le \E[g_n(0)N_0] = \alpha_n\Osc(X) \le 2\alpha_n\Gamma(X)$. For trivial $\calF_0$ ($n \ge 2$), keeping $t=0$ exact yields $-w_1(X_0-L_0) + g_{n-1}(w_1)N_0$, whose maximum over $|w_1| \le \frac{1}{2}$ and $U_0-X_0, X_0-L_0 \in [0,\Gamma]$ is $(2\alpha_{n-1}+\beta_{n-1})\Gamma$.
+The base step $k=1$ uses $N_n = N_{n-1}$ and the first bound of Lemma~\ref{lem:short-bellman}. For the inductive step from $k$ to $k+1$ at $m := n-k-1$, because $w_{m+1} \in \calF_m$ is predictable, the martingale property replaces $N_{m+1}$ by $N_m$ inside $\E[g_k(w_{m+1})N_{m+1}] = \E[g_k(w_{m+1})N_m]$, and Lemma~\ref{lem:short-bellman} contracts $(w_m - w_{m+1})_+ + g_k(w_{m+1}) \le g_{k+1}(w_m)$!
 
-\emph{Step 2 (Exact matching lower bounds via caterpillar dual witnesses).} Fix $\epsilon \in (0,1)$ and the $(n+1)$-leaf caterpillar on $\Omega = \{d_1,\dots,d_n,v_n\}$ with $\Prob(d_{t+1}) = \epsilon^t(1-\epsilon)$, $\Prob(v_n) = \epsilon^n$, active spine $E_t := \{d_{t+1},\dots,d_n,v_n\}$, and process $X_t(E_t) := (-1)^t \epsilon^{n-t}$ ($X_s(d_{t+1}) := 0$ for $s > t$), which has $\Osc(X) = 2\epsilon^n$. Take the feasible alternating sequence $\tilde{w}_0 := 0$, $\tilde{w}_t := \frac{(-1)^t}{3} - \frac{1}{3\cdot 2^t}$ ($1 \le t \le n$, satisfying $|\tilde{w}_t - \tilde{w}_{t+1}| + |\tilde{w}_{t+1}| = 1$), and define $W_t(d_{t+1}) := \tilde{w}_t - \tilde{w}_{t+1}$, $W_{t+1}(d_{t+1}) := (1-\epsilon)\tilde{w}_{t+1}$, $W_n(v_n) := (1-\epsilon)\tilde{w}_n$, and $0$ elsewhere. Direct backward induction confirms $\sum_r |W_r| \le 1$ everywhere, $\E[C_s \mid E_s] = C_s(d_s) = (1-\epsilon)\tilde{w}_s$ (exact martingale orthogonality!), and $\E[\sum_r W_r X_r] = (1-\epsilon)\epsilon^n(\sum_{t=0}^{n-1}(-1)^t(\tilde{w}_t-\tilde{w}_{t+1}) + (-1)^n \tilde{w}_n) = (1-\epsilon)\epsilon^n \cdot 2\alpha_n = (1-\epsilon)\alpha_n\Osc(X)$. Multiplying by an independent $\calF_0$-measurable Rademacher sign gives $(1-\epsilon)2\alpha_n\Gamma$; setting $X_0 := 0$ drops the $t=0$ term $\frac{1}{2}$ to give $(1-\epsilon)(2\alpha_n - \frac{1}{2})\Gamma = (1-\epsilon)(2\alpha_{n-1}+\beta_{n-1})\Gamma$. Letting $\epsilon \downarrow 0$ matches all upper bounds identically.
+Since $M_t^L \le X_t \le M_t^U$ and $\E[\sum_t W_t M_t^L] = 0$, evaluating at $k = n$ with $w_0 = 0$ gives
+\[
+    \E\Big[\sum_{t=0}^n W_t X_t\Big] \le \E\big[g_n(0)N_0\big] = \alpha_n \Osc(X) \le 2\alpha_n \Gamma(X).
+\]
+For trivial $\calF_0$ ($n \ge 2$), keeping the $t=0$ term exact yields $-w_1(X_0 - L_0) + g_{n-1}(w_1)N_0$, whose maximum over $|w_1| \le \frac{1}{2}$ and $U_0 - X_0, X_0 - L_0 \in [0,\Gamma]$ equals $(2\alpha_{n-1} + \beta_{n-1})\Gamma$.
+
+\emph{Step 3 (Matching caterpillar lower bounds).} Fix $\epsilon \in (0,1)$ and the $(n+1)$-leaf caterpillar of Figure~\ref{fig:short-caterpillar} on $\Omega = \{d_1,\dots,d_n,v_n\}$ with $\Prob(d_{t+1}) = \epsilon^t(1-\epsilon)$ and $\Prob(v_n) = \epsilon^n$. Along the active spine $E_t := \{d_{t+1},\dots,d_n,v_n\}$ set $X_t(E_t) := (-1)^t \epsilon^{n-t}$, and set $X_s(d_{t+1}) := 0$ for $s > t$; then $\Osc(X) = 2\epsilon^n$.
+
+Choose the alternating dual weights $\tilde{w}_0 := 0$ and $\tilde{w}_t := \frac{(-1)^t}{3} - \frac{1}{3\cdot 2^t}$ ($1 \le t \le n$), which satisfy $|\tilde{w}_t - \tilde{w}_{t+1}| + |\tilde{w}_{t+1}| = 1$ with equality. Define $W_t(d_{t+1}) := \tilde{w}_t - \tilde{w}_{t+1}$, $W_{t+1}(d_{t+1}) := (1-\epsilon)\tilde{w}_{t+1}$, $W_n(v_n) := (1-\epsilon)\tilde{w}_n$, and $0$ elsewhere. Direct checking confirms $\sum_r |W_r| \le 1$ pointwise and $\E[C_s \mid E_s] = C_s(d_s) = (1-\epsilon)\tilde{w}_s$ (exact martingale orthogonality!), yielding
+\[
+    \E\Big[\sum_{r=0}^n W_r X_r\Big]
+    = (1-\epsilon)\epsilon^n \left(\sum_{t=0}^{n-1}(-1)^t(\tilde{w}_t - \tilde{w}_{t+1}) + (-1)^n \tilde{w}_n\right)
+    = (1-\epsilon)\alpha_n \Osc(X).
+\]
+Multiplying by an independent $\calF_0$-measurable Rademacher sign gives $(1-\epsilon)2\alpha_n\Gamma$; setting $X_0 := 0$ drops the $t=0$ contribution $\frac{1}{2}$ to give $(1-\epsilon)(2\alpha_n - \frac{1}{2})\Gamma = (1-\epsilon)(2\alpha_{n-1}+\beta_{n-1})\Gamma$. Letting $\epsilon \downarrow 0$ matches every upper bound identically.
 \end{proof}
 
 % ==============================================================================
 \section{Multi-Asset Geometry: The Universal Banach \texorpdfstring{$1$}{1}-Summing Law}\label{sec:short-banach}
 % ==============================================================================
 
-Does the exact 1D constant $\frac{1}{2}$ of Theorem~\ref{thm:short-snell} survive for multi-asset processes $\mathbf{X} = (\mathbf{X}_0,\dots,\mathbf{X}_n)$ taking values in a $d$-dimensional real normed space $E = (\R^d, \|\cdot\|_E)$ with dual unit ball $B_{E^*}$? Define
+Does the exact 1D constant $\frac{1}{2}$ of Theorem~\ref{thm:short-snell} survive for multi-asset processes $\mathbf{X} = (\mathbf{X}_0,\dots,\mathbf{X}_n)$ taking values in a $d$-dimensional real normed space $E = (\R^d, \|\cdot\|_E)$ with dual unit ball $B_{E^*}$?
+
+\begin{warmup}[A two-dimensional impulse on the circle $S^1$]
+Let $n = 2$ and $\mathbf{X} = (\mathbf{0}, \sigma \mathbf{V}, \mathbf{0})$ in Euclidean $\R^2$, where $\mathbf{V}$ is uniform on the unit circle $S^1$ and $\sigma \in \{\pm 1\}$ is independent ($\calF_1 = \calF_2$). Because $\mathbf{X}$ returns to $\mathbf{0}$ at $t=2$, any martingale sits at stopping distance at least $\frac{1}{2}\E[\|\mathbf{V}\|_2] = \frac{1}{2}$. Yet along any single unit direction $u \in S^1$, the 1D projection has oscillation only $\E[|\langle u, \mathbf{V}\rangle|] = \frac{2}{\pi} \approx 0.637$. Their ratio is $\frac{1/2}{2/\pi} = \frac{\pi}{4} \approx 0.785 > \frac{1}{2}$---strictly above both the 1D constant $\frac{1}{2}$ and Jung's deterministic constant $\frac{1}{\sqrt{3}} \approx 0.577$ (Figure~\ref{fig:short-multiasset})!
+\end{warmup}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.90,>=Stealth]
+  % Left Panel: Deterministic Jung equilateral triangle in R^2
+  \begin{scope}[shift={(0,0)}]
+    \node[font=\footnotesize\bfseries] at (0,2.35) {Deterministic: Jung Triangle ($\frac{1}{\sqrt{3}} \approx 0.577$)};
+    % Circumcircle of radius 1.5
+    \draw[blue!35,dashed,thick] (0,0) circle (1.5);
+    % Triangle vertices
+    \coordinate (A) at (90:1.5);
+    \coordinate (B) at (210:1.5);
+    \coordinate (C) at (330:1.5);
+    \fill[blue!7] (A) -- (B) -- (C) -- cycle;
+    \draw[blue!75!black,very thick] (A) -- (B) -- (C) -- cycle;
+    \foreach \p/\lbl/\pos in {A/{$\mathbf{x}_1$}/above, B/{$\mathbf{x}_2$}/below left, C/{$\mathbf{x}_3$}/below right} {
+      \fill[blue!80!black] (\p) circle (2.3pt);
+      \node[\pos,font=\scriptsize] at (\p) {\lbl};
+    }
+    % Circumcenter
+    \fill[red!80!black] (0,0) circle (2.3pt);
+    \node[below right,font=\scriptsize,red!80!black] at (0,0) {$\mathbf{m}^*$};
+    \draw[->,red!75!black,thick] (0,0) -- (A) node[midway,right,font=\scriptsize] {$R = \frac{1}{\sqrt{3}}$};
+    \node[font=\scriptsize,align=center,gray!55!black] at (0,-2.05) {Max 1D width $= 1$,\\min circumradius $= \frac{1}{\sqrt{3}} > \frac{1}{2}$.};
+  \end{scope}
+
+  % Divider
+  \draw[gray!35,thick] (3.4,-2.3) -- (3.4,2.5);
+
+  % Right Panel: Stochastic S^1 spherical net in R^2
+  \begin{scope}[shift={(6.8,0)}]
+    \node[font=\footnotesize\bfseries] at (0,2.35) {Stochastic ($n=2$): $S^1$ Impulse ($\frac{\pi}{4} \approx 0.785$)};
+    % Unit circle S^1
+    \draw[teal!75!black,very thick] (0,0) circle (1.5);
+    % Sample impulse vectors V_i on S^1
+    \foreach \ang in {20,65,110,155,200,245,290,335} {
+      \draw[->,teal!60!black,thin] (0,0) -- (\ang:1.45);
+    }
+    % Projection direction u
+    \draw[->,red!80!black,very thick] (-1.9,0) -- (2.05,0) node[right,font=\scriptsize] {$u$};
+    % Highlight one V and its projection
+    \coordinate (V) at (50:1.5);
+    \draw[->,blue!80!black,very thick] (0,0) -- (V) node[above right,font=\scriptsize] {$\mathbf{V}$};
+    \draw[dashed,blue!60!black] (V) -- ({1.5*cos(50)},0);
+    \draw[red!80!black,ultra thick] (0,0) -- ({1.5*cos(50)},0);
+    \node[below,font=\scriptsize,red!80!black] at ({0.75*cos(50)},-0.06) {$|\langle u,\mathbf{V}\rangle|$};
+    \node[font=\scriptsize,align=center,gray!55!black] at (0,-2.05) {$\E[\|\mathbf{V}\|_2] = 1$, $\E[|\langle u,\mathbf{V}\rangle|] = \frac{2}{\pi}$,\\ratio $= \frac{1}{2}\pi_1(\mathrm{id}_{\ell_2^2}) = \frac{\pi}{4}$.};
+  \end{scope}
+\end{tikzpicture}
+\caption{Multi-asset geometry in $\ell_2^2$: deterministic paths shatter $\frac{1}{2}$ to Jung's $\frac{1}{\sqrt{3}}$ (left), while stochastic impulses shatter further to $\frac{1}{2}\pi_1(\mathrm{id}_{\ell_2^2}) = \frac{\pi}{4}$ (right).}
+\label{fig:short-multiasset}
+\end{figure}
+
+\begin{definition}[Multi-Asset Martingale Distance and Banach $1$-Summing Norm]\label{def:short-multiasset}
+For a finite-dimensional real normed space $E = (\R^d, \|\cdot\|_E)$ with dual unit ball $B_{E^*}$ and an $E$-valued adapted process $\mathbf{X} = (\mathbf{X}_0,\dots,\mathbf{X}_n)$, define the \emph{multi-asset stopping-time distance} and \emph{weak oscillation} by
+\begin{align*}
+    d_{\mathrm{opt},E}(\mathbf{X}, \calM_n(E)) &:= \inf_{\mathbf{M} \in \calM_n(E)}\sup_{T \in \calT_n}\E\big[\|\mathbf{X}_T - \mathbf{M}_T\|_E\big], \\
+    \Osc_E^{\mathrm{weak}}(\mathbf{X}) &:= \sup_{u \in B_{E^*}} \Osc(\langle u, \mathbf{X}\rangle).
+\end{align*}
+Let $\Psi_E^{\mathrm{triv}}(n)$ (trivial $\calF_0$) and $\Psi_E^{\mathrm{gen}}(n)$ (general $\calF_0$) be the worst-case ratios of $d_{\mathrm{opt},E}$ to $\Osc_E^{\mathrm{weak}}$. Recall the \emph{Banach $1$-summing norm}~\cite{pietsch1967absolut,diestel1995absolutely}:
 \[
-    d_{\mathrm{opt},E}(\mathbf{X}, \calM_n(E)) := \inf_{\mathbf{M} \in \calM_n(E)}\sup_{T \in \calT_n}\E\big[\|\mathbf{X}_T - \mathbf{M}_T\|_E\big], \qquad
-    \Osc_E^{\mathrm{weak}}(\mathbf{X}) := \sup_{u \in B_{E^*}} \Osc(\langle u, \mathbf{X}\rangle),
+    \pi_1(\mathrm{id}_E) := \sup_{\mathbf{V} \neq 0} \frac{\E[\|\mathbf{V}\|_E]}{\sup_{u \in B_{E^*}}\E[|\langle u, \mathbf{V}\rangle|]} \in [1, d].
 \]
-and the extremal ratios $\Psi_E^{\mathrm{triv}}(n)$ (trivial $\calF_0$) and $\Psi_E^{\mathrm{gen}}(n)$ (general $\calF_0$) of $d_{\mathrm{opt},E}(\mathbf{X},\calM_n(E))$ to $\Osc_E^{\mathrm{weak}}(\mathbf{X})$. On deterministic processes, the 1D constant $\frac{1}{2}$ breaks in Euclidean $\ell_2^d$ to Jung's constant $\sqrt{\frac{d}{2(d+1)}}$~\cite{jung1901kleinste} ($\frac{1}{\sqrt{3}}$ at $d=2$, $\uparrow \frac{1}{\sqrt{2}}$) while remaining $\frac{1}{2}$ in $\ell_\infty^d$. On stochastic processes, however, the dimensional explosion is governed universally by the \emph{Banach $1$-summing norm}~\cite{pietsch1967absolut,diestel1995absolutely}
+\end{definition}
+
+By Pietsch's domination theorem, there exists a Borel probability measure $\mu$ on $B_{E^*}$ satisfying
 \[
-    \pi_1(\mathrm{id}_E) := \sup_{\mathbf{V} \neq 0} \frac{\E[\|\mathbf{V}\|_E]}{\sup_{u \in B_{E^*}}\E[|\langle u, \mathbf{V}\rangle|]} \in [1, d],
+    \|x\|_E \le \pi_1(\mathrm{id}_E)\int_{B_{E^*}} |\langle u, x\rangle|\,d\mu(u) \qquad \forall x \in E.
 \]
-which by Pietsch's domination theorem admits a Borel probability measure $\mu$ on $B_{E^*}$ satisfying $\|x\|_E \le \pi_1(\mathrm{id}_E)\int_{B_{E^*}} |\langle u, x\rangle|\,d\mu(u)$ for every $x \in E$.
 
 \begin{theorem}[Universal Multi-Asset Banach $1$-Summing Law]\label{thm:short-banach}
-Let $E = (\R^d, \|\cdot\|_E)$ be \emph{any} finite-dimensional real normed space with Pietsch measure $\mu$ on $B_{E^*}$ ($C := \pi_1(\mathrm{id}_E)$).
-\begin{enumerate}[label=(\arabic*),leftmargin=1.8em]
-    \item \textbf{(Universal Exact $n = 2$ Identity)} For every horizon-$2$ bounded adapted process $\mathbf{X}$ in $E$,
+Let $E = (\R^d, \|\cdot\|_E)$ be \emph{any} finite-dimensional real normed space with Pietsch measure $\mu$ on $B_{E^*}$, and set $C := \pi_1(\mathrm{id}_E)$ (Definition~\ref{def:short-multiasset}).
+\begin{enumerate}[label=(\arabic*),leftmargin=2em,itemsep=4pt]
+    \item \textbf{(Universal Exact $n = 2$ Identity)} For every horizon-$2$ bounded adapted process $\mathbf{X}$ in~$E$,
     \[
-        d_{\mathrm{opt},E}(\mathbf{X}, \calM_2(E)) \le \frac{C}{2}\int_{B_{E^*}} \Osc(\langle u, \mathbf{X}\rangle)\,d\mu(u) \le \frac{C}{2}\,\Osc_E^{\mathrm{weak}}(\mathbf{X}),
+        d_{\mathrm{opt},E}(\mathbf{X}, \calM_2(E))
+        \le \frac{C}{2}\int_{B_{E^*}} \Osc(\langle u, \mathbf{X}\rangle)\,d\mu(u)
+        \le \frac{C}{2}\,\Osc_E^{\mathrm{weak}}(\mathbf{X}),
     \]
-    yielding \emph{exact equality} $\Psi_E^{\mathrm{triv}}(2) = \Psi_E^{\mathrm{gen}}(2) = \frac{1}{2}\pi_1(\mathrm{id}_E)$ (with $\Psi_E^{\mathrm{triv}}(1) = \frac{1}{2}$ and $\Psi_E^{\mathrm{gen}}(1) = \frac{1}{2}\pi_1(\mathrm{id}_E)$). The identical integral bound holds for all deterministic processes at all horizons $n \ge 1$.
-    \item \textbf{(Universal All-Horizon $n \ge 2$ Pinning)} For every $n \ge 2$ (independent of $n$),
+    yielding \emph{exact equality} $\Psi_E^{\mathrm{triv}}(2) = \Psi_E^{\mathrm{gen}}(2) = \frac{1}{2}\pi_1(\mathrm{id}_E)$, alongside $\Psi_E^{\mathrm{triv}}(1) = \frac{1}{2}$ and $\Psi_E^{\mathrm{gen}}(1) = \frac{1}{2}\pi_1(\mathrm{id}_E)$. The identical integral bound holds for all deterministic processes at all horizons $n \ge 1$.
+    \item \textbf{(Universal All-Horizon $n \ge 2$ Pinning)} For every $n \ge 2$ (independent of~$n$),
     \[
         \frac{1}{2}\,\pi_1(\mathrm{id}_E) \le \Psi_E^{\mathrm{triv}}(n) \le \Psi_E^{\mathrm{gen}}(n) \le \pi_1(\mathrm{id}_E),
         \qquad\text{and}\qquad
         \Psi_E^{\mathrm{gen}}(3) \le \frac{3}{4}\,\pi_1(\mathrm{id}_E).
     \]
     \item \textbf{(Exact Classical Values \& Odd-Dimension $\ell_2 = \ell_1$ Coincidence)} For every $d \ge 1$:
-    \begin{itemize}[leftmargin=1.4em]
+    \begin{itemize}[leftmargin=1.5em,itemsep=3pt]
         \item $\pi_1(\mathrm{id}_{\ell_\infty^d}) = d$, and $\Psi_{\ell_\infty^d}(n) = \frac{d}{2}$ \emph{exactly} for all $n \ge 2$;
         \item $\pi_1(\mathrm{id}_{\ell_2^d}) = c_d := \frac{\sqrt{\pi}\Gamma((d+1)/2)}{\Gamma(d/2)} = \Theta(\sqrt{d})$, so $\Psi_{\ell_2^d}(2) = \frac{c_d}{2}$ ($\frac{1}{2}, \frac{\pi}{4}, 1, \frac{3\pi}{8}, \frac{4}{3}$ for $d=1,\dots,5$) and $\Psi_{\ell_2^d}(n) = \Theta(\sqrt{d})$ uniformly in $n \ge 2$;
         \item $\pi_1(\mathrm{id}_{\ell_1^d}) = \frac{d}{\E[|\sum_{i=1}^d \varepsilon_i|]} = \frac{2^{2\lfloor d/2\rfloor}}{\binom{2\lfloor d/2\rfloor}{\lfloor d/2\rfloor}}$ (exact $\Psi_{\ell_1^d}(2) = \frac{1}{2}, 1, 1, \frac{4}{3}, \frac{4}{3}, \frac{8}{5}$ for $d=1,\dots,6$).
@@ -279,27 +637,46 @@ By randomized-stopping and Sion minimax duality on finite spaces,
     d_{\mathrm{opt},E}(\mathbf{X}, \calM_n(E))
     = \sup\left\{\E\!\left[\sum_{t=0}^n \langle \mathbf{W}_t, \mathbf{X}_t\rangle\right] : \mathbf{W}_t \in \calF_t,\; \sum_{t=0}^n \|\mathbf{W}_t\|_{E^*} \le 1,\; \sum_{t=0}^n \mathbf{W}_t = \mathbf{0}\right\}.
 \]
-Furthermore, by Hahn--Banach on $L^1(B_{E^*}, w\,d\mu)$, a vector $\mathbf{v} \in E^*$ admits a Borel lift $r$ with $\int r(u)u\,d\mu(u) = \mathbf{v}$ and $|r(u)| \le w(u)$ iff $\langle \mathbf{v}, x\rangle \le \int w(u)|\langle u, x\rangle|\,d\mu(u)$ for all $x \in E$.
+Moreover, by Hahn--Banach on $L^1(B_{E^*}, w\,d\mu)$, a dual vector $\mathbf{v} \in E^*$ lifts to a Borel function $r$ with $\int r(u)u\,d\mu(u) = \mathbf{v}$ and $|r(u)| \le w(u)$ if and only if $\langle \mathbf{v}, x\rangle \le \int w(u)|\langle u, x\rangle|\,d\mu(u)$ for all $x \in E$.
 
-\emph{Proof of~(1) (5-line adapted $n=2$ Pietsch lift):} Given any feasible $\mathbf{W} = (\mathbf{W}_0,\mathbf{W}_1,\mathbf{W}_2)$, set $\mathbf{H}_1 := -\mathbf{W}_0 \in \calF_0$ and $\mathbf{H}_2 := \mathbf{W}_2 = -(\mathbf{W}_0+\mathbf{W}_1) \in \calF_1$, so $\|\mathbf{H}_1\|_{E^*} + \|\mathbf{H}_2 - \mathbf{H}_1\|_{E^*} + \|\mathbf{H}_2\|_{E^*} \le 1$ (whence $\|\mathbf{H}_1\|_{E^*} \le \frac{1}{2}$). At $t=0$, lift $\mathbf{H}_1$ to $h_1 \in \calF_0$ with $|h_1(u)| \le C\|\mathbf{H}_1\|_{E^*} \le \frac{C}{2}$. At $t=1$, since $\langle \mathbf{H}_2 - \frac{1}{2}\mathbf{H}_1, x\rangle = \frac{1}{2}\langle \mathbf{H}_2 + (\mathbf{H}_2 - \mathbf{H}_1), x\rangle \le \frac{C}{2}(1-\|\mathbf{H}_1\|_{E^*})\int |\langle u,x\rangle|\,d\mu \le \int \frac{C-|h_1(u)|}{2}|\langle u,x\rangle|\,d\mu$, lift $\mathbf{H}_2 - \frac{1}{2}\mathbf{H}_1$ to $r \in \calF_1$ with $|r(u)| \le \frac{C-|h_1(u)|}{2}$. Setting $h_2 := \frac{1}{2}h_1 + r \in \calF_1$ and $(g_0, g_1, g_2) := (-h_1, h_1-h_2, h_2)$ yields $\int g_t(u)u\,d\mu = \mathbf{W}_t$, $\sum_t g_t = 0$, and by the real identity $|a|+|b| = \max(|a+b|, |a-b|)$:
+\emph{Proof of~(1) (Adapted $n=2$ Pietsch lift).} Given any feasible $\mathbf{W} = (\mathbf{W}_0,\mathbf{W}_1,\mathbf{W}_2)$, reparametrize via $\mathbf{H}_1 := -\mathbf{W}_0 \in \calF_0$ and $\mathbf{H}_2 := \mathbf{W}_2 = -(\mathbf{W}_0+\mathbf{W}_1) \in \calF_1$. Then
 \[
-    |g_0(u)| + |g_1(u)| + |g_2(u)| = |h_1(u)| + \max\big(2|r(u)|,\, |h_1(u)|\big) \le C.
+    \|\mathbf{H}_1\|_{E^*} + \|\mathbf{H}_2 - \mathbf{H}_1\|_{E^*} + \|\mathbf{H}_2\|_{E^*} \le 1,
 \]
-Integrating the 1D Snell-midpoint bound (Theorem~\ref{thm:short-snell}) over $u \in B_{E^*}$ gives $d_{\mathrm{opt},E} \le \frac{C}{2}\int \Osc(\langle u,\mathbf{X}\rangle)\,d\mu(u)$. The matching lower bound $\frac{1}{2}\pi_1(\mathrm{id}_E)$ is attained by the symmetric impulse $\mathbf{X} = (\mathbf{0}, \sigma \mathbf{V}, \mathbf{0})$ ($\calF_1 = \calF_2$), which has $d_{\mathrm{opt},E} = \frac{1}{2}\E[\|\mathbf{V}\|_E]$ and weak oscillation $\sup_{u \in B_{E^*}}\E[|\langle u,\mathbf{V}\rangle|]$. On deterministic sequences, Sion's minimax theorem with barycenter $\mathbf{m} = \sum_s p_s \mathbf{x}_s$ and Tonelli's identity $\E[|Y-Y'|] = \int 2F(y)(1-F(y))\,dy \le \frac{1}{2}(b-a)$ yield the same integral bound at every $n \ge 1$.
+which implies $\|\mathbf{H}_1\|_{E^*} \le \frac{1}{2}$ by the triangle inequality.
 
-\emph{Proof of~(2):} Lifting $\mathbf{W}_t$ independently for $t = 0,\dots,n-1$ with $|g_t(u)| \le C\|\mathbf{W}_t\|_{E^*}$ and setting $g_n := -\sum_{t<n} g_t \in \calF_{n-1}$ satisfies $\sum_{t=0}^n |g_t(u)| \le 2\sum_{t<n}|g_t(u)| \le 2C$, giving $d_{\mathrm{opt},E} \le C\int \Osc(\langle u,\mathbf{X}\rangle)\,d\mu$. At $n=3$, combining the exact $n=2$ lift on $(\mathbf{W}_0,\mathbf{W}_1)$ with lifting the smaller of $(\mathbf{W}_2, \mathbf{W}_3)$ yields $\sum_{t=0}^3 |g_t(u)| \le \frac{3}{2}C$.
+At $t = 0$, lift $\mathbf{H}_1$ to $h_1 \in \calF_0$ satisfying $|h_1(u)| \le C\|\mathbf{H}_1\|_{E^*} \le \frac{C}{2}$. At $t = 1$, rewrite $\mathbf{H}_2 - \frac{1}{2}\mathbf{H}_1 = \frac{1}{2}(\mathbf{H}_2 + (\mathbf{H}_2 - \mathbf{H}_1))$ and apply Pietsch domination:
+\[
+    \Big\langle \mathbf{H}_2 - \frac{1}{2}\mathbf{H}_1,\, x\Big\rangle
+    \le \frac{C}{2}\big(1 - \|\mathbf{H}_1\|_{E^*}\big)\int_{B_{E^*}} |\langle u, x\rangle|\,d\mu(u)
+    \le \int_{B_{E^*}} \frac{C - |h_1(u)|}{2}\,|\langle u, x\rangle|\,d\mu(u).
+\]
+Hence $\mathbf{H}_2 - \frac{1}{2}\mathbf{H}_1$ lifts to $r \in \calF_1$ with $|r(u)| \le \frac{C - |h_1(u)|}{2}$. Setting $h_2 := \frac{1}{2}h_1 + r \in \calF_1$ and $(g_0, g_1, g_2) := (-h_1, h_1 - h_2, h_2)$ yields $\int g_t(u)u\,d\mu = \mathbf{W}_t$ and $\sum_t g_t = 0$. The key algebraic identity $|a|+|b| = \max(|a+b|, |a-b|)$ then gives
+\[
+    |g_0(u)| + |g_1(u)| + |g_2(u)| = |h_1(u)| + \max\big(2|r(u)|,\; |h_1(u)|\big) \le C.
+\]
+Integrating the 1D Snell-midpoint bound (Theorem~\ref{thm:short-snell}) over $u \in B_{E^*}$ yields $d_{\mathrm{opt},E} \le \frac{C}{2}\int \Osc(\langle u,\mathbf{X}\rangle)\,d\mu(u)$.
 
-\emph{Proof of~(3):} For $\ell_2^d$, rotational invariance on $S^{d-1}$ gives $\pi_1(\mathrm{id}_{\ell_2^d}) = c_d$. For $\ell_1^d$, averaging over sign flips and permutations $\pi \in S_d$ with $\boldsymbol{\varepsilon} \sim \Unif\{\pm 1\}^d$ gives by convexity $\E[|\sum_i \varepsilon_i x_i|] \ge \frac{\|x\|_1}{d}\E[|\sum_i \varepsilon_i|]$, matching the Rademacher lower bound $\mathbf{V} = \boldsymbol{\varepsilon}$; the telescoping identity $(2k-d)\binom{d}{k} = d(\binom{d-1}{k-1}-\binom{d-1}{k})$ evaluates $\E[|\sum_i \varepsilon_i|]$ to $d\binom{2\lfloor d/2\rfloor}{\lfloor d/2\rfloor}/2^{2\lfloor d/2\rfloor}$. Comparing with $c_d$ gives odd-dimension equality, while $a_m := 2m(\binom{2m}{m}/2^{2m})^2$ increases strictly to $\frac{2}{\pi}$ (since $a_{m+1}/a_m = \frac{4m^2+4m+1}{4m^2+4m} > 1$), proving strict even-dimension separation.
+To match this upper bound, consider the symmetric impulse $\mathbf{X} = (\mathbf{0}, \sigma \mathbf{V}, \mathbf{0})$ ($\calF_1 = \calF_2$), which has $d_{\mathrm{opt},E} = \frac{1}{2}\E[\|\mathbf{V}\|_E]$ and weak oscillation $\sup_{u \in B_{E^*}}\E[|\langle u,\mathbf{V}\rangle|]$, achieving $\frac{1}{2}\pi_1(\mathrm{id}_E)$. On deterministic sequences, Sion's minimax theorem with barycenter $\mathbf{m} = \sum_s p_s \mathbf{x}_s$ and Tonelli's identity $\E[|Y-Y'|] = \int 2F(y)(1-F(y))\,dy \le \frac{1}{2}(b-a)$ yield the identical integral bound for all $n \ge 1$.
+
+\emph{Proof of~(2).} Lifting $\mathbf{W}_t$ independently for $t = 0,\dots,n-1$ with $|g_t(u)| \le C\|\mathbf{W}_t\|_{E^*}$ and setting $g_n := -\sum_{t<n} g_t \in \calF_{n-1}$ gives $\sum_{t=0}^n |g_t(u)| \le 2\sum_{t<n}|g_t(u)| \le 2C$, proving $\Psi_E^{\mathrm{gen}}(n) \le C$. At $n=3$, pairing the exact $n=2$ lift on $(\mathbf{W}_0,\mathbf{W}_1)$ with lifting the smaller of $(\mathbf{W}_2, \mathbf{W}_3)$ sharpens the total weight to $\frac{3}{2}C$, giving $\Psi_E^{\mathrm{gen}}(3) \le \frac{3}{4}C$.
+
+\emph{Proof of~(3).} For $\ell_2^d$, rotational invariance on $S^{d-1}$ yields $\pi_1(\mathrm{id}_{\ell_2^d}) = c_d$. For $\ell_1^d$, averaging over sign flips and permutations $\pi \in S_d$ with $\boldsymbol{\varepsilon} \sim \Unif\{\pm 1\}^d$ gives by convexity $\E[|\sum_i \varepsilon_i x_i|] \ge \frac{\|x\|_1}{d}\E[|\sum_i \varepsilon_i|]$, matching $\mathbf{V} = \boldsymbol{\varepsilon}$. The telescoping identity $(2k-d)\binom{d}{k} = d(\binom{d-1}{k-1}-\binom{d-1}{k})$ evaluates $\E[|\sum_i \varepsilon_i|]$ to $d\binom{2\lfloor d/2\rfloor}{\lfloor d/2\rfloor}/2^{2\lfloor d/2\rfloor}$. Comparing with $c_d$ gives odd-dimension equality, while $a_m := 2m(\binom{2m}{m}/2^{2m})^2$ increases strictly to $\frac{2}{\pi}$ (since $a_{m+1}/a_m = \frac{4m^2+4m+1}{4m^2+4m} > 1$), proving strict even-dimension separation.
 \end{proof}
 
-Why does the exact factor $\frac{1}{2}\pi_1(\mathrm{id}_E)$ via integral domination hold universally at $n = 2$, yet tighten only to $\frac{3}{4}\pi_1(\mathrm{id}_E)$ at $n = 3$? Remarkably, the integral-domination mechanism itself undergoes a genuine phase transition at $n = 3$.
+\begin{warmup}[Why coordinate-by-coordinate Snell midpoints fail on a constrained portfolio]
+Suppose six asset spreads sum identically to zero ($\sum_{k=1}^6 Z_t^{(k)} = 0$). If each coordinate has $\Osc(Z^{(k)}) = 1$, applying Theorem~\ref{thm:short-snell} coordinate-by-coordinate gives six 1D Snell-midpoint martingales with total $\ell_1$ error $\frac{1}{2}\cdot 6 = 3$. At $n = 2$ one can always enforce the zero-sum constraint without losing anything, yet at $n = 3$ the constraint genuinely bites: every zero-sum martingale incurs error at least $\frac{16}{5} = 3.2 > 3$!
+\end{warmup}
+
+This reveals that the integral-domination mechanism undergoes a sharp phase transition at $n = 3$.
 
 \begin{proposition}[Exact $n = 3$ Phase Transition on $H_5 \subset \ell_1^6$]\label{prop:short-h5}
 On the zero-sum hyperplane $H_5 := \{y \in \R^6 : \sum_{k=1}^6 y_k = 0\}$ with the inherited $\ell_1^6$ norm, let $\Omega = \{0,1\}$ ($\Prob(0)=\Prob(1)=\frac{1}{2}$, $\calF_0$ trivial, $\calF_1=\calF_2=\calF_3=2^\Omega$) and define $\mathbf{Z}_0 = \mathbf{0}$ and
-\[
-    \mathbf{Z}_1(0) = (-1,1,-1,1,0,0), \quad \mathbf{Z}_2(0) = (-1,1,1,1,-2,0), \quad \mathbf{Z}_3(0) = (1,1,-1,1,-2,0),
-\]
-with $\mathbf{Z}_1(1) = (-1,1,-1,1,0,0)$, $\mathbf{Z}_2(1) = (-1,1,-1,-1,0,2)$, $\mathbf{Z}_3(1) = (-1,-1,-1,1,0,2)$. Then $\mathbf{Z}$ stays in $H_5$ with $\Osc(Z^{(k)}) = 1$ for all $k \in [6]$, so $d_{\mathrm{opt},\ell_1^6}(\mathbf{Z}, \calM_3(\ell_1^6)) \le \frac{1}{2}\sum_k \Osc(Z^{(k)}) = 3$, yet with time weights $p = (\frac{2}{5},\frac{1}{5},\frac{1}{5},\frac{1}{5})$,
+\begin{align*}
+    \mathbf{Z}_1(0) &= (-1,1,-1,1,0,0), & \mathbf{Z}_2(0) &= (-1,1,1,1,-2,0), & \mathbf{Z}_3(0) &= (1,1,-1,1,-2,0), \\
+    \mathbf{Z}_1(1) &= (-1,1,-1,1,0,0), & \mathbf{Z}_2(1) &= (-1,1,-1,-1,0,2), & \mathbf{Z}_3(1) &= (-1,-1,-1,1,0,2).
+\end{align*}
+Then $\mathbf{Z}$ stays in $H_5$ with $\Osc(Z^{(k)}) = 1$ for every $k \in [6]$, so the ambient distance satisfies $d_{\mathrm{opt},\ell_1^6}(\mathbf{Z}, \calM_3(\ell_1^6)) \le \frac{1}{2}\sum_k \Osc(Z^{(k)}) = 3$, yet with time weights $p = (\frac{2}{5},\frac{1}{5},\frac{1}{5},\frac{1}{5})$,
 \[
     d_{\mathrm{opt},H_5}(\mathbf{Z}, \calM_3(H_5)) \ge \frac{16}{5} > 3
     \qquad\text{so}\qquad
@@ -309,17 +686,30 @@ Equivalently, \emph{no} linear martingale operator $\mathcal{L} : \mathcal{A}_3(
 \end{proposition}
 
 \begin{proof}
-Testing against the explicit $\pm 1$ signs $U_{k,t}(\omega) := \sgn(Z_t^{(k)}(\omega))$ for $t \ge 1$ (with $U_{5,1}(0) = U_{6,1}(0) = +1$, $U_{5,1}(1) = U_{6,1}(1) = -1$, $U_{5,2}(1) = U_{5,3}(1) = -1$, $U_{6,2}(0) = U_{6,3}(0) = +1$) and $U_{k,0} := (-1)^{k-1}$ satisfies $\sum_{t=0}^3 p_t U_{k,t}(0) = +\frac{1}{5}$ and $\sum_{t=0}^3 p_t U_{k,t}(1) = -\frac{1}{5}$ for every $k \in [6]$. Because every $\mathbf{M} \in \calM_3(H_5)$ has $\mathbf{M}_t(a) = \mathbf{m}_a \in H_5$ ($t \ge 1$) and $\mathbf{M}_0 = \frac{1}{2}(\mathbf{m}_0 + \mathbf{m}_1)$, $\sum_{k,t} p_t\E[U_{k,t} M_t^{(k)}] = \frac{1}{10}\sum_k (m_{0,k} - m_{1,k}) = 0$, whereas $\sum_{k,t} p_t\E[U_{k,t} Z_t^{(k)}] = 4\cdot\frac{3}{5} + 2\cdot\frac{2}{5} = \frac{16}{5}$. Finally, for any linear $\mathcal{L}$, $\mathbf{M} = (\mathcal{L}Z^{(1)},\dots,\mathcal{L}Z^{(6)}) \in \calM_3(H_5)$, so averaging over $k=1,\dots,6$ forces $\max_k \ge \frac{16}{30} = \frac{8}{15}$.
+Define explicit $\pm 1$ test signs $U_{k,t}(\omega) := \sgn(Z_t^{(k)}(\omega))$ for $t \ge 1$ (resolving zeros by $U_{5,1}(0) = U_{6,1}(0) = +1$, $U_{5,1}(1) = U_{6,1}(1) = -1$, $U_{5,2}(1) = U_{5,3}(1) = -1$, and $U_{6,2}(0) = U_{6,3}(0) = +1$) and $U_{k,0} := (-1)^{k-1}$.
+
+Direct summation checks that $\sum_{t=0}^3 p_t U_{k,t}(0) = +\frac{1}{5}$ and $\sum_{t=0}^3 p_t U_{k,t}(1) = -\frac{1}{5}$ for every $k \in [6]$. Every $\mathbf{M} \in \calM_3(H_5)$ satisfies $\mathbf{M}_t(a) = \mathbf{m}_a \in H_5$ for $t \ge 1$ and $\mathbf{M}_0 = \frac{1}{2}(\mathbf{m}_0 + \mathbf{m}_1)$. The key cancellation is that the zero-sum constraint kills the martingale pairing identically:
+\[
+    \sum_{k=1}^6 \sum_{t=0}^3 p_t \E\big[U_{k,t} M_t^{(k)}\big]
+    = \frac{1}{10}\sum_{k=1}^6 (m_{0,k} - m_{1,k}) = 0.
+\]
+By contrast, pairing against $\mathbf{Z}$ extracts $\sum_{k,t} p_t\E[U_{k,t} Z_t^{(k)}] = 4\cdot\frac{3}{5} + 2\cdot\frac{2}{5} = \frac{16}{5}$, proving $d_{\mathrm{opt},H_5} \ge \frac{16}{5}$. Finally, for any linear operator $\mathcal{L}$, $\mathbf{M} = (\mathcal{L}Z^{(1)},\dots,\mathcal{L}Z^{(6)}) \in \calM_3(H_5)$, so averaging over $k=1,\dots,6$ forces $\max_k \ge \frac{16}{30} = \frac{8}{15}$.
 \end{proof}
 
 % ==============================================================================
 \section{Stopping-Time Separation and Unconditional Checklist Impossibility}\label{sec:short-impossibility}
 % ==============================================================================
 
-We now turn to the negative side of Aldous's problem: natural stopping classes separate strictly even at tiny horizons, and \emph{no} fixed sub-exponential checklist can universally certify martingality.
+We now turn to the negative side of Aldous's problem: natural stopping classes separate strictly at tiny horizons, and \emph{no} fixed sub-exponential checklist can universally certify martingality.
+
+\begin{warmup}[The two-path $V$-shaped decoy at $n = 3$]
+Suppose an asset starts at $0$, jumps with equal chance to $+1$ or $-1$ at $t=1$, steps partway back to $+\frac{1}{2}$ or $-\frac{1}{2}$ at $t=2$, and returns to $+1$ or $-1$ at $t=3$. Because $\pm\frac{1}{2}$ lies inside the interval between $0$ and $\pm 1$, any interval exit rule that survives $t=1$ must also survive $t=2$ and stop symmetrically with expected gain~$0$. Yet the simple time-homogeneous rule ``stop as soon as you see $-\frac{1}{2}$'' avoids the drop back to $-1$ and collects $+\frac{1}{4}$!
+\end{warmup}
 
 \begin{theorem}[Minimal $n=3$ Separation: Interval Exits vs.\ Markov Stoppers]\label{thm:short-n3}
-Let $\calS_{\mathrm{det}} := \{\const_t\}$, $\calS_{\mathrm{int}}$ be all first exit times $\tau_I := \inf\{t : X_t \notin I\} \wedge n$ from convex sets (intervals) $I \subseteq \R$, and $\calS_{\mathrm{hom}}$ be all time-homogeneous hitting times $\tau_B := \inf\{t : X_t \in B\} \wedge n$. At $n = 2$, any bounded natural-filtration process with deterministic $X_0$ and $\Gamma_{\calS_{\mathrm{int}} \cup \{\const_1\}}(X) = 0$ is an exact martingale. By contrast, at $n = 3$, for every $\delta \in (0,1)$ the equiprobable $2$-path $[-1,1]$-valued time-homogeneous Markov chain
+Let $\calS_{\mathrm{det}} := \{\const_t\}$, $\calS_{\mathrm{int}}$ be all first exit times $\tau_I := \inf\{t : X_t \notin I\} \wedge n$ from convex sets (intervals) $I \subseteq \R$, and $\calS_{\mathrm{hom}}$ be all time-homogeneous hitting times $\tau_B := \inf\{t : X_t \in B\} \wedge n$.
+
+At $n = 2$, any bounded natural-filtration process with deterministic $X_0$ satisfying $\Gamma_{\calS_{\mathrm{int}} \cup \{\const_1\}}(X) = 0$ is an exact martingale. By contrast, at $n = 3$, for every $\delta \in (0,1)$, the equiprobable $2$-path $[-1,1]$-valued time-homogeneous Markov chain
 \[
     (X_0, X_1, X_2, X_3) =
     \begin{cases}
@@ -331,60 +721,136 @@ satisfies $\Gamma_{\calS_{\mathrm{det}} \cup \calS_{\mathrm{int}}}(X) = 0$ ident
 \end{theorem}
 
 \begin{proof}
-At $n=2$, $\E[X_1] = X_0$ and $\E[\ind_{\{X_1 < a\}}(X_2 - X_1)] = 0$ for all $a > X_0$ (plus symmetric $b < X_0$ and dominated convergence as $a \downarrow X_0$) force $\E[X_2 - X_1 \mid X_1] = 0$ a.s. At $n=3$, symmetry $X_t \stackrel{d}{=} -X_t$ gives $\E[X_t] = 0$ for all $t$. For any convex $I \subseteq \R$: if $0 \notin I$ then $\tau_I \equiv 0$; if $0 \in I$ and $+1 \notin I$ then $\tau_I = 1$ on Path~$+$ ($X_{\tau_I} = +1 = X_1$); if $0, +1 \in I$ then convexity forces $+\delta \in [0,1] \subseteq I$, so $\tau_I = 3$ on Path~$+$ ($X_{\tau_I} = +1 = X_1$). Symmetrically $X_{\tau_I} = -1 = X_1$ on Path~$-$, giving $\E[X_{\tau_I}] = \E[X_1] = 0$. Finally, $\tau_{\{-\delta\}}$ stops at $t=3$ on Path~$+$ ($+1$) and $t=2$ on Path~$-$ ($-\delta$), yielding $\frac{1-\delta}{2}$.
+At $n=2$, $\const_1$ gives $\E[X_1] = X_0$, while exit times from $[X_0, a)$ ($a > X_0$) give $\E[\ind_{\{X_1 < a\}}(X_2 - X_1)] = 0$. Combining with symmetric intervals $(b, X_0]$ and dominated convergence as $a \downarrow X_0$ forces $\E[X_2 - X_1 \mid X_1] = 0$ a.s.
+
+At $n=3$, symmetry $X_t \stackrel{d}{=} -X_t$ ensures $\E[X_t] = 0$ for every~$t$. Take any convex interval $I \subseteq \R$:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+    \item If $0 \notin I$, then $\tau_I \equiv 0$ and $\E[X_{\tau_I}] = 0$.
+    \item If $0 \in I$ and $+1 \notin I$, then $\tau_I = 1$ on Path~$+$, giving $X_{\tau_I} = +1 = X_1$.
+    \item If $0, +1 \in I$, then convexity forces $+\delta \in [0,1] \subseteq I$, so $\tau_I = 3$ on Path~$+$, again giving $X_{\tau_I} = +1 = X_1$.
+\end{itemize}
+Symmetrically $X_{\tau_I} = -1 = X_1$ on Path~$-$, so $\E[X_{\tau_I}] = \E[X_1] = 0$ for every interval~$I$. Finally, $\tau_{\{-\delta\}}$ stops at $t=3$ on Path~$+$ ($+1$) and $t=2$ on Path~$-$ ($-\delta$), yielding $\frac{1}{2}(1 - \delta)$.
 \end{proof}
+
+\begin{warmup}[Hiding a parity bias from any small checklist]
+Let a process perform $n-1$ fair $\pm 1$ coin flips and then add a terminal drift $d(\omega)$ determined by the parity of a secret subset $S^*$ of coin flips. Any single stopping rule $T$ correlates strongly with only a bounded number of parities (by Parseval's identity), so fewer than $O(\varepsilon^2 2^n)$ fixed tests must leave some parity $S^*$ nearly invisible to every test in the checklist---yet a trader knowing $S^*$ exploits it in $O(n)$ time and $O(1)$ space!
+\end{warmup}
 
 \begin{theorem}[No-Universal-Checklist Impossibility --- Polytope \& Walsh--Fourier]\label{thm:short-fourier}
 Fix $n \ge 2$, $\delta \in (0,1)$, and any fixed checklist $\calK \subseteq \calT_n^{\mathrm{rand}}$ of size $|\calK| = k < 2^{n-1}$ on the uniform binary walk $M_t(\omega) := \frac{\delta}{n}\sum_{i=1}^t \omega_i$ ($\omega \sim \Unif(\{\pm 1\}^{n-1})$), where $X_t = M_t$ ($t < n$) and $X_n = M_{n-1} + d(\omega) \in [-1,1]$ for a terminal drift $d : \{\pm 1\}^{n-1} \to [-(1-\delta), 1-\delta]$.
-\begin{enumerate}[label=(\arabic*),leftmargin=1.8em]
-    \item \textbf{(Exact Zero-Violation Polytope Bound)} There exists a process $X$ with $\Gamma_{\calK}(X) = 0$ identically, yet $D_1(X) \ge (1-\delta)(1 - \frac{k}{2^{n-1}})$ and $\Gamma(X) \ge \frac{1-\delta}{2}(1 - \frac{k}{2^{n-1}})$.
-    \item \textbf{(Approximate Walsh--Fourier Bound with Linear-Time Parity Exploiter)} For every $\varepsilon \in (0, 1-\delta)$, if $k < \frac{4\varepsilon^2}{(1-\delta)^2}(2^{n-1}-1)$, there exists a nonempty subset $S^* \subseteq [n-1]$ such that the parity drift $d(\omega) = (1-\delta)\prod_{i \in S^*} \omega_i$ satisfies $\Gamma_{\calK}(X) \le \varepsilon$, yet the stopping time $T^* := (n-1) + \ind_{\{\prod_{i\in S^*}\omega_i = +1\}}$ runs in $O(n)$ time and $O(1)$ space and extracts $\E[X_{T^*} - X_0] = \frac{1-\delta}{2}$.
+\begin{enumerate}[label=(\arabic*),leftmargin=2em,itemsep=4pt]
+    \item \textbf{(Exact Zero-Violation Polytope Bound)} There exists a process $X$ with $\Gamma_{\calK}(X) = 0$ identically, yet
+    \[
+        D_1(X) \ge (1-\delta)\Big(1 - \frac{k}{2^{n-1}}\Big), \qquad
+        \Gamma(X) \ge \frac{1-\delta}{2}\Big(1 - \frac{k}{2^{n-1}}\Big).
+    \]
+    \item \textbf{(Approximate Walsh--Fourier Bound with Linear-Time Parity Exploiter)} For every $\varepsilon \in (0, 1-\delta)$, if $k < \frac{4\varepsilon^2}{(1-\delta)^2}(2^{n-1}-1)$, there exists a nonempty subset $S^* \subseteq [n-1]$ such that the parity drift $d(\omega) = (1-\delta)\prod_{i \in S^*} \omega_i$ satisfies $\Gamma_{\calK}(X) \le \varepsilon$, yet the stopping time
+    \[
+        T^* := (n-1) + \ind_{\{\prod_{i\in S^*}\omega_i = +1\}}
+    \]
+    runs in $O(n)$ time and $O(1)$ space and extracts $\E[X_{T^*} - X_0] = \frac{1-\delta}{2}$.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-For any $T \in \calT_n^{\mathrm{rand}}$, since $M$ is a martingale, $\E[X_T - X_0] = \E[\Prob(T = n \mid \omega)\,d(\omega)] = \langle c_T, d \rangle$ where $c_T(\omega) := \Prob(T = n \mid \omega) \in [0,1]$.
-(1) The polytope $P := \{d \in [-(1-\delta), 1-\delta]^{2^{n-1}} : \langle c_T, d \rangle = 0\;\forall T \in \calK\}$ is a symmetric section of the hypercube by $k$ hyperplanes; maximizing $\|d\|_1$ over $P$ attains an extreme point $d^*$ lying on at least $2^{n-1} - k$ facets ($|d^*(\omega)| = 1-\delta$), giving $D_1(X) = 2^{-(n-1)}\|d^*\|_1 \ge (1-\delta)(1 - k/2^{n-1})$ and $\Gamma(X) \ge \frac{1}{2}D_1(X)$.
-(2) For each $T \in \calK$, Parseval's identity on the Walsh characters $\chi_S(\omega) = \prod_{i\in S}\omega_i$ gives $\sum_{S \neq \emptyset} \widehat{c_T}(S)^2 \le \Var(c_T) \le \frac{1}{4}$, so at most $\frac{(1-\delta)^2}{4\varepsilon^2}$ nonempty sets $S$ have $|\langle c_T, (1-\delta)\chi_S\rangle| > \varepsilon$. By a union bound over $k$ tests, some $S^* \neq \emptyset$ avoids all bad sets, giving $\Gamma_{\calK}(X) \le \varepsilon$ while $T^*$ gains $\frac{1-\delta}{2}$.
+Because $M$ is a martingale, telescoping~\eqref{eq:short-telescoping} reduces every test $T \in \calT_n^{\mathrm{rand}}$ to a single inner product on $\{\pm 1\}^{n-1}$:
+\[
+    \E[X_T - X_0] = \E\big[c_T(\omega)\,d(\omega)\big] = \langle c_T, d \rangle,
+    \qquad\text{where } c_T(\omega) := \Prob(T = n \mid \omega) \in [0,1].
+\]
+
+\emph{Proof of~(1).} Consider the symmetric polytope
+\[
+    P := \big\{d \in [-(1-\delta), 1-\delta]^{2^{n-1}} : \langle c_T, d \rangle = 0\;\forall T \in \calK\big\},
+\]
+obtained by slicing the hypercube with $k$ linear hyperplanes. Maximizing the convex function $\|d\|_1$ over $P$ attains an extreme point $d^*$, where at least $2^{n-1} - k$ box constraints must be tight ($|d^*(\omega)| = 1-\delta$). Hence $D_1(X) = 2^{-(n-1)}\|d^*\|_1 \ge (1-\delta)(1 - k/2^{n-1})$ and $\Gamma(X) \ge \frac{1}{2}D_1(X)$.
+
+\emph{Proof of~(2).} Expand $c_T$ in the orthonormal Walsh basis $\chi_S(\omega) := \prod_{i\in S}\omega_i$. By Parseval's identity,
+\[
+    \sum_{S \neq \emptyset} \widehat{c_T}(S)^2 = \Var(c_T) \le \frac{1}{4},
+\]
+because $c_T \in [0,1]$. Thus at most $\frac{(1-\delta)^2}{4\varepsilon^2}$ nonempty sets $S$ can satisfy $|\langle c_T, (1-\delta)\chi_S\rangle| > \varepsilon$. By a union bound over all $k$ tests in $\calK$, some $S^* \neq \emptyset$ avoids every bad set, guaranteeing $\Gamma_{\calK}(X) \le \varepsilon$ while $T^*$ gains $\frac{1-\delta}{2}$.
 \end{proof}
 
 % ==============================================================================
 \section{Constructive Fundamental Theorem of Asset Pricing}\label{sec:short-ftap}
 % ==============================================================================
 
-The Dalang--Morton--Willinger (DMW) Fundamental Theorem of Asset Pricing~\cite{dalang1990equivalent} equates no-arbitrage to the existence of an equivalent martingale measure (EMM) $\Q \sim \Prob$, but relies on non-constructive separation and allows exponentially complex or unbounded pricing kernels $d\Q/d\Prob$. Replacing Hahn--Banach by elementary boosting yields constructive \emph{Practical FTAPs} directly matching our computational MPP framework.
+The Dalang--Morton--Willinger (DMW) Fundamental Theorem of Asset Pricing~\cite{dalang1990equivalent} equates no-arbitrage to the existence of an equivalent martingale measure (EMM) $\Q \sim \Prob$, but relies on non-constructive Hahn--Banach separation and allows exponentially complex or unbounded pricing kernels $d\Q/d\Prob$. Replacing separation by elementary boosting yields constructive \emph{Practical FTAPs} directly aligned with Aldous's computational viewpoint.
 
-Let $\calH$ be a nonempty class of predictable strategies with uniformly bounded cumulative wealth $W_H := \sum_{t=0}^{n-1} H_t \Delta_t \in [-B, B]$ a.s.\ ($B > 0$), and assume an $\calH$-auditing oracle $\calO_{\mathrm{aud}}(\calH, \varepsilon)$ that on input $\Q \ll \Prob$ either returns $\PASS$ ($\sup_{H\in\calH}|\E_{\Q}[W_H]| \le \varepsilon$) or outputs $h \in \pm\calH$ with $\E_{\Q}[W_h] > \varepsilon$. Call $\Q \sim \Prob$ an \emph{$(\calH,\varepsilon)$-Practical EMM (PEMM)} if $\sup_{H\in\calH}|\E_{\Q}[W_H]| \le \varepsilon$.
+\begin{definition}[Practical EMM, Auditing Oracle, and $\kappa$-Good-Deal Ball]\label{def:short-pemm}
+Let $\calH$ be a nonempty class of predictable strategies with uniformly bounded cumulative wealth $W_H := \sum_{t=0}^{n-1} H_t \Delta_t \in [-B, B]$ a.s.\ ($B > 0$). An \emph{$\calH$-auditing oracle} $\calO_{\mathrm{aud}}(\calH, \varepsilon)$ takes $\Q \ll \Prob$ and either returns $\PASS$ (certifying $\sup_{H\in\calH}|\E_{\Q}[W_H]| \le \varepsilon$) or outputs $h \in \pm\calH$ with $\E_{\Q}[W_h] > \varepsilon$. We call $\Q \sim \Prob$ an \emph{$(\calH,\varepsilon)$-Practical EMM (PEMM)} if $\sup_{H\in\calH}|\E_{\Q}[W_H]| \le \varepsilon$. For $\kappa > 1$, the \emph{Bernardo--Ledoit $\kappa$-good-deal measure ball}~\cite{bernardo2000gain} is
+\[
+    \calK_{\mathrm{BL}}(\kappa) := \big\{\Q \ll \Prob : \exists\lambda>0,\; \lambda \le d\Q/d\Prob \le \kappa\lambda \text{ a.s.}\big\}.
+\]
+\end{definition}
+
+\begin{warmup}[Exponential tilting on a biased coin]
+On a one-step binary market with increment $\Delta_0 \in \{+1,-1\}$ and $\Prob(+1) = 0.7$, an auditor spots the drift $+0.4$. Exponentially reweighting states by $e^{-\eta \Delta_0}$ shifts mass away from $+1$ toward $-1$ while strictly decreasing $\ln\E_{\Prob}[e^{-W_H}]$. Repeating this update either converges to an explicit low-complexity pricing measure $\Q$ neutralizing all strategies in $\calH$, or accumulates a sparse portfolio with negative exponential utility!
+\end{warmup}
 
 \begin{theorem}[Constructive Entropic Practical FTAP]\label{thm:short-entropic-ftap}
-Let $\Delta > 0$ and $\varepsilon \in (0, B]$, and set $\eta := \frac{\varepsilon}{2B^2}$, $K := \lceil \frac{4\Delta B^2}{3\varepsilon^2}\rceil$, $\Lambda(H) := \ln\E_{\Prob}[e^{-W_H}]$, and $d\Q_H/d\Prob := e^{-W_H - \Lambda(H)}$. Starting from $H^{(0)} := 0$, repeat up to $K$ rounds: if $\Lambda(H^{(k)}) < -\Delta/3$ halt with $H^* := H^{(k)}$; else query $\calO_{\mathrm{aud}}(\calH,\varepsilon)$ on $\Q^{(k)} := \Q_{H^{(k)}}$, halting with $\Q^* := \Q^{(k)}$ on $\PASS$ or else updating $H^{(k+1)} := H^{(k)} + \eta h_k$. Then within $K$ oracle calls (zero Hahn--Banach), \emph{exactly one} holds:
-\begin{enumerate}[label=(\arabic*),leftmargin=1.8em]
+In the setting of Definition~\ref{def:short-pemm}, let $\Delta > 0$ and $\varepsilon \in (0, B]$, and set $\eta := \frac{\varepsilon}{2B^2}$, $K := \lceil \frac{4\Delta B^2}{3\varepsilon^2}\rceil$, $\Lambda(H) := \ln\E_{\Prob}[e^{-W_H}]$, and $d\Q_H/d\Prob := e^{-W_H - \Lambda(H)}$. Starting from $H^{(0)} := 0$, repeat up to $K$ rounds: if $\Lambda(H^{(k)}) < -\Delta/3$ halt with $H^* := H^{(k)}$; else query $\calO_{\mathrm{aud}}(\calH,\varepsilon)$ on $\Q^{(k)} := \Q_{H^{(k)}}$, halting with $\Q^* := \Q^{(k)}$ on $\PASS$ or else updating $H^{(k+1)} := H^{(k)} + \eta h_k$. Then within $K$ oracle calls (zero Hahn--Banach), \emph{exactly one} holds:
+\begin{enumerate}[label=(\arabic*),leftmargin=2em,itemsep=3pt]
     \item \textbf{(Low-Complexity Entropic PEMM)} Output $\Q^* = \Q_{H^{(k)}}$ ($k < K$, with explicit kernel $Z_k^{-1}\exp(-\eta\sum_{j<k}W_{h_j})$) satisfying $\KL(\Q^*\|\Prob) \le \Delta$ and $\sup_{h\in\calH}|\E_{\Q^*}[W_h]| \le \varepsilon$ (cf.~\cite{frittelli2000minimal});
-    \item \textbf{($K$-Sparse CARA Arbitrage)} Output $H^* = \eta\sum_{j<k^*} h_j$ ($k^* \le K$) with $\E_{\Prob}[e^{-W_{H^*}}] < e^{-\Delta/3}$;
-    \item \textbf{(Gibbs Converse)} Whenever~(2) holds, no measure $\Q \ll \Prob$ satisfies $\KL(\Q\|\Prob) \le \Delta_1$ and $\sup_{h\in\calH}|\E_{\Q}[W_h]| \le \varepsilon_1$ with $\Delta_1 + k^*\eta\varepsilon_1 \le \Delta/3$.
+    \item \textbf{($K$-Sparse CARA Arbitrage)} Output a $k^*$-sparse portfolio $H^* = \eta\sum_{j<k^*} h_j$ ($k^* \le K$) obeying $\E_{\Prob}[e^{-W_{H^*}}] < e^{-\Delta/3}$;
+    \item \textbf{(Gibbs Converse)} Whenever~(2) holds, no measure $\Q \ll \Prob$ satisfies $\KL(\Q\|\Prob) \le \Delta_1$ and $\sup_{h\in\calH}|\E_{\Q}[W_h]| \le \varepsilon_1$ simultaneously with $\Delta_1 + k^*\eta\varepsilon_1 \le \Delta/3$.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-Since $|\eta W_{h_k}| \le \frac{1}{2}$, using $e^{-x} \le 1 - x + x^2$ on $[-\frac{1}{2},\frac{1}{2}]$ and $\ln(1+u) \le u$ gives
+Because $|\eta W_{h_k}| \le \frac{\varepsilon}{2B} \le \frac{1}{2}$, applying the elementary inequalities $e^{-x} \le 1 - x + x^2$ on $[-\frac{1}{2},\frac{1}{2}]$ and $\ln(1+u) \le u$ gives a uniform potential drop at every non-halting round:
 \[
-    \Lambda(H^{(k+1)}) - \Lambda(H^{(k)}) = \ln\E_{\Q^{(k)}}[e^{-\eta W_{h_k}}]
-    \le -\eta\E_{\Q^{(k)}}[W_{h_k}] + \eta^2 B^2 < -\frac{\varepsilon^2}{4B^2}.
+    \Lambda(H^{(k+1)}) - \Lambda(H^{(k)})
+    = \ln\E_{\Q^{(k)}}\big[e^{-\eta W_{h_k}}\big]
+    \le -\eta\E_{\Q^{(k)}}[W_{h_k}] + \eta^2 B^2
+    < -\frac{\varepsilon^2}{4B^2}.
 \]
-Hence $K$ completed steps force $\Lambda(H^{(K)}) < -\Delta/3$, giving~(2). On $\PASS$ at $k < K$, $-\Lambda(H^{(k)}) \le \Delta/3$ and $|\E_{\Q^{(k)}}[W_{H^{(k)}}]| \le k\eta\varepsilon < 2\Delta/3$, so $\KL(\Q^{(k)}\|\Prob) = -\Lambda(H^{(k)}) - \E_{\Q^{(k)}}[W_{H^{(k)}}] \le \Delta$. Finally, Jensen on $\ln$ yields $\E_{\Q}[-W_{H^*}] - \KL(\Q\|\Prob) \le \Lambda(H^*) < -\Delta/3$, proving~(3).
+Consequently, $K$ completed rounds force $\Lambda(H^{(K)}) < -\Delta/3$, producing the sparse CARA arbitrage~(2).
+
+If instead the oracle returns $\PASS$ at round $k < K$, then $-\Lambda(H^{(k)}) \le \Delta/3$, while the cumulative drift satisfies $|\E_{\Q^{(k)}}[W_{H^{(k)}}]| \le k\eta\varepsilon < 2\Delta/3$. Combining both bounds controls the relative entropy directly:
+\[
+    \KL(\Q^{(k)}\|\Prob) = -\Lambda(H^{(k)}) - \E_{\Q^{(k)}}[W_{H^{(k)}}] \le \frac{\Delta}{3} + \frac{2\Delta}{3} = \Delta,
+\]
+proving~(1). Finally, Jensen's inequality on $\ln$ yields the Gibbs variational bound
+\[
+    \E_{\Q}[-W_{H^*}] - \KL(\Q\|\Prob) \le \Lambda(H^*) < -\frac{\Delta}{3},
+\]
+which establishes~(3).
 \end{proof}
 
+\begin{warmup}[Clamping state-price weights into a gain-loss box]
+Suppose a risk manager requires pricing-kernel density ratios to lie within a factor $\kappa = 2$. Starting from uniform weights $\widetilde{Z} \equiv 1$, whenever an auditor spots a profitable trade $h_k$, we nudge $\widetilde{Z}$ down along $W_{h_k}$ and clip back to $[1,2]$. If $K$ projected steps fail to neutralize $\calH$, the average trade $H^*$ automatically achieves a Bernardo--Ledoit gain-to-loss ratio exceeding $\kappa$!
+\end{warmup}
+
 \begin{theorem}[Constructive $\kappa$-Good-Deal Practical FTAP \& Classical DMW Limit]\label{thm:short-gooddeal-ftap}
-Let $\kappa > 1$, $\varepsilon > 0$, $\eta := \frac{\varepsilon}{2B^2}$, $K := \lceil\frac{4(\kappa-1)^2 B^2}{\varepsilon^2}\rceil$, and $\calK_{\mathrm{BL}}(\kappa) := \{\Q \ll \Prob : \exists\lambda>0,\; \lambda \le d\Q/d\Prob \le \kappa\lambda \text{ a.s.}\}$~\cite{bernardo2000gain}. Initialize $\widetilde{Z}^{(0)} \equiv 1$; at round $k < K$, set $d\Q^{(k)}/d\Prob := \widetilde{Z}^{(k)}/\E_{\Prob}[\widetilde{Z}^{(k)}] \in \calK_{\mathrm{BL}}(\kappa)$, query $\calO_{\mathrm{aud}}(\calH,\varepsilon)$, halt on $\PASS$, or update $\widetilde{Z}^{(k+1)} := \Pi_{[1,\kappa]}(\widetilde{Z}^{(k)} - \eta W_{h_k})$. Within $K$ calls:
-\begin{enumerate}[label=(\arabic*),leftmargin=1.8em]
+In the setting of Definition~\ref{def:short-pemm}, let $\kappa > 1$, $\varepsilon > 0$, $\eta := \frac{\varepsilon}{2B^2}$, and $K := \lceil\frac{4(\kappa-1)^2 B^2}{\varepsilon^2}\rceil$. Initialize $\widetilde{Z}^{(0)} \equiv 1$; at round $k < K$, set $d\Q^{(k)}/d\Prob := \widetilde{Z}^{(k)}/\E_{\Prob}[\widetilde{Z}^{(k)}] \in \calK_{\mathrm{BL}}(\kappa)$, query $\calO_{\mathrm{aud}}(\calH,\varepsilon)$, halt on $\PASS$, or update $\widetilde{Z}^{(k+1)} := \Pi_{[1,\kappa]}(\widetilde{Z}^{(k)} - \eta W_{h_k})$. Within $K$ calls:
+\begin{enumerate}[label=(\arabic*),leftmargin=2em,itemsep=3pt]
     \item Either the algorithm outputs an explicit $\Q^* \in \calK_{\mathrm{BL}}(\kappa)$ with $\sup_{h\in\calH}|\E_{\Q^*}[W_h]| \le \varepsilon$;
-    \item Or $H^* := \frac{1}{K}\sum_{k<K} h_k$ achieves Bernardo--Ledoit good-deal arbitrage $\E_{\Prob}[(W_{H^*})_+] - \kappa\E_{\Prob}[(W_{H^*})_-] > \frac{\varepsilon}{2}$ (ruling out any $\Q \in \calK_{\mathrm{BL}}(\kappa)$ with $\sup_{h\in\calH}|\E_{\Q}[W_h]| \le \frac{\varepsilon}{2\kappa}$);
+    \item Or $H^* := \frac{1}{K}\sum_{k<K} h_k$ achieves Bernardo--Ledoit good-deal arbitrage
+    \[
+        \E_{\Prob}\big[(W_{H^*})_+\big] - \kappa\,\E_{\Prob}\big[(W_{H^*})_-\big] > \frac{\varepsilon}{2},
+    \]
+    ruling out any $\Q \in \calK_{\mathrm{BL}}(\kappa)$ with $\sup_{h\in\calH}|\E_{\Q}[W_h]| \le \frac{\varepsilon}{2\kappa}$;
     \item On finite $\Omega$ ($\Prob(\omega)>0$), classical No Arbitrage yields a finite $\kappa$ ruling out~(2) on $\calH_{\mathrm{all}} = \{H : |W_H| \le 1\}$, and letting $\varepsilon \downarrow 0$ in~(1) produces an exact EMM $\Q^* \in \calK_{\mathrm{BL}}(\kappa)$, recovering DMW~\cite{dalang1990equivalent}.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-At each failed step, $\E_{\Prob}[\widetilde{Z}^{(k)} W_{h_k}] = \E_{\Prob}[\widetilde{Z}^{(k)}]\E_{\Q^{(k)}}[W_{h_k}] > \varepsilon$. Non-expansiveness of $\Pi_{[1,\kappa]}$ toward any $\widetilde{Z}^* \in [1,\kappa]$ gives $\frac{1}{K}\sum_{k<K}\E_{\Prob}[(\widetilde{Z}^{(k)}-\widetilde{Z}^*)W_{h_k}] \le \frac{(\kappa-1)^2}{2\eta K} + \frac{\eta B^2}{2} \le \frac{\varepsilon}{2}$, so $\E_{\Prob}[\widetilde{Z}^* W_{H^*}] > \frac{\varepsilon}{2}$. Taking $\widetilde{Z}^* = \ind_{\{W_{H^*}\ge 0\}} + \kappa\ind_{\{W_{H^*}<0\}}$ yields~(2), and $\lambda \ge 1/\kappa$ gives the converse. Compactness on finite $\Omega$ recovers DMW as $\varepsilon \downarrow 0$.
+At every failed round $k < K$, since $\widetilde{Z}^{(k)} \ge 1$, the tilted expectation obeys
+\[
+    \E_{\Prob}\big[\widetilde{Z}^{(k)} W_{h_k}\big]
+    = \E_{\Prob}\big[\widetilde{Z}^{(k)}\big]\,\E_{\Q^{(k)}}[W_{h_k}] > \varepsilon.
+\]
+
+The key geometric step is non-expansiveness of the box projection $\Pi_{[1,\kappa]}$ toward any comparator $\widetilde{Z}^* \in [1,\kappa]$:
+\[
+    \frac{1}{K}\sum_{k=0}^{K-1}\E_{\Prob}\big[(\widetilde{Z}^{(k)} - \widetilde{Z}^*)W_{h_k}\big]
+    \le \frac{\E_{\Prob}[(\widetilde{Z}^{(0)} - \widetilde{Z}^*)^2]}{2\eta K} + \frac{\eta B^2}{2}
+    \le \frac{(\kappa-1)^2}{2\eta K} + \frac{\eta B^2}{2}
+    \le \frac{\varepsilon}{2}.
+\]
+Subtracting this from the lower bound $\frac{1}{K}\sum_{k<K}\E_{\Prob}[\widetilde{Z}^{(k)} W_{h_k}] > \varepsilon$ gives $\E_{\Prob}[\widetilde{Z}^* W_{H^*}] > \frac{\varepsilon}{2}$ for \emph{every} $\widetilde{Z}^* \in [1,\kappa]$. Choosing the worst-case comparator $\widetilde{Z}^* := \ind_{\{W_{H^*} \ge 0\}} + \kappa\ind_{\{W_{H^*} < 0\}}$ yields~(2), and rescaling by $\lambda \ge 1/\kappa$ proves the soundness converse. Compactness of the finite-dimensional set $\calK_{\mathrm{BL}}(\kappa)$ on finite~$\Omega$ recovers DMW as $\varepsilon \downarrow 0$.
 \end{proof}
 
 % ==============================================================================
@@ -392,11 +858,38 @@ At each failed step, $\E_{\Prob}[\widetilde{Z}^{(k)} W_{h_k}] = \E_{\Prob}[\wide
 % ==============================================================================
 
 Our companion full monograph (\texttt{paper/main.pdf}) develops the complete theory beyond these five headline theorems, including:
-\begin{itemize}[leftmargin=1.5em]
-    \item \textbf{Minimax Black-Box Stopping \& Oracle Patching:} Two-Way Quota-Subsampled Empirical-Model Snell DP achieving strictly linear-in-$M$ sample complexity $O((nMR^2/\varepsilon^2 + n^2MR/\varepsilon)\ln(nM/\delta))$, matching Assouad ($\Omega(nMR^2/\varepsilon^2)$) and zero-variance ($\Omega(nMR/\varepsilon)$) lower bounds, separated by $\sqrt{nM}$ from non-constructive testing, plus bidirectional ERM/auditing equivalence and Clipped $L^2$ Martingale Patching.
-    \item \textbf{Continuous-Time Non-Markov Checklists \& Calibrated Peacocks:} A diffusion-free $O(B_0^3/\varepsilon^3+1)$ quantile-rectangle checklist for continuous-time non-Markov two-sided barrier exits, a $d$-dimensional path-dependent feature checklist, continuous-time Snell-midpoint duality, and the $\Theta(\sqrt{n})$ calibrated-peacock drift law (diverging as $\frac{2}{\pi}\omega$ in continuous time).
+\begin{itemize}[leftmargin=1.6em,itemsep=3pt]
+    \item \textbf{Minimax Black-Box Stopping \& Oracle Patching:} Two-Way Quota-Subsampled Empirical-Model Snell DP achieves linear-in-$M$ sample complexity $\widetilde{O}(nMR^2/\varepsilon^2)$ plus a burn-in term $\widetilde{O}(n^2MR/\varepsilon)$ (up to $\ln(nM/\delta)$ factors), matching both the Assouad lower bound $\Omega(nMR^2/\varepsilon^2)$ and the zero-variance bound $\Omega(nMR/\varepsilon)$ while separating by $\sqrt{nM}$ from non-constructive testing, alongside bidirectional ERM/auditing equivalence and Clipped $L^2$ Martingale Patching.
+    \item \textbf{Continuous-Time Checklists \& Peacocks:} A diffusion-free quantile-rectangle checklist of size $O(B_0^3/\varepsilon^3 + 1)$ certifies all continuous-time non-Markov barrier exits, paired with a $d$-dimensional path-feature checklist, continuous-time Snell-midpoint duality, and the $\Theta(\sqrt{n})$ calibrated-peacock drift law (diverging as $\frac{2}{\pi}\omega$ in continuous time).
     \item \textbf{Complexity, Online Calibration, $L^p$ Geometry, Friction, and Market Making:} Exact $\pi$-$\lambda$ collapse vs.\ $\sqrt{2M}$ Hadamard gap, PRG separation and $\mathrm{NP}$/$\#\mathrm{P}$/$\mathrm{SZK}$ hardness, constructive MWU superhedging with universal floor $> -2$, the $L^p/L\log L$ phase transition, a four-tier online adversarial MPP hierarchy hitting Qiao--Valiant~\cite{qiao2021stronger} $\Omega(T^{-0.472})$, exact friction-$\phi$ Snell duality and the Three-Norm Trading Trinity, and equilibrium liquidity laws for LMSR/Bregman prediction markets~\cite{hanson2003combinatorial}.
 \end{itemize}
+
+\subsection*{Paper-vs-Lean Mechanical Verification and Scope Honesty}
+
+To ensure complete logical reliability, all finite-space core theorems of this short paper are machine-checked in Lean~4 (\texttt{leanprover/lean4:v4.36.0} + Mathlib) as part of our 15,404-line formalization across 17 files (\textbf{124 axiom-verified headline theorems}, zero \texttt{sorry}, depending solely on \texttt{[propext, Classical.choice, Quot.sound]}). Table~\ref{tab:short-lean} provides an exact 1-to-1 mapping and transparently distinguishes the finite-space Lean theorems from general analytic extensions.
+
+\begin{table}[htbp]
+\centering
+\caption{1-to-1 Paper-vs-Lean Honesty Table for all results in this short paper (124 axiom-verified theorems total in \texttt{VerifyAxioms.lean}).}
+\label{tab:short-lean}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{6.6cm}@{}}
+\toprule
+\textbf{Paper Result} & \textbf{Lean~4 Module \& Theorems} & \textbf{Formalization Scope vs.\ Analytic Extensions} \\
+\midrule
+Lem.~\ref{lem:short-partsum} \& Thm.~\ref{thm:short-checklist} & \texttt{PositiveTheory.lean}: \texttt{sharp\ub partition\ub sum\ub lemma}, \texttt{sharp\ub partition\ub checklist\ub gamma}, \texttt{sharp\ub partition\ub checklist\ub osc}, \texttt{sharp\ub markov\ub checklist\ub all\ub stopping} & Exact match on arbitrary finite filtered probability spaces (\texttt{FiniteProbSpace}); general $(\Omega,\calF,\Prob)$ extension follows verbatim from~\eqref{eq:short-probe}. \\
+Thm.~\ref{thm:short-snell} & \texttt{PositiveTheory.lean}: \texttt{snellMidpointMartingale\ub isMartingale}, \texttt{snell\ub midpoint\ub martingale\ub upper}, \texttt{snell\ub midpoint\ub martingale\ub lower} & Exact match on arbitrary finite filtered spaces; general $L^1$ Doob-envelope extension is analytic. \\
+Lem.~\ref{lem:short-bellman} \& Thm.~\ref{thm:short-phi} & \texttt{Phase3OP1Prime.lean}: \texttt{dual\ub bellman\ub step}, \texttt{op1prime\ub dual\ub osc\ub upper}, \texttt{op1prime\ub dual\ub triv\ub upper}, \texttt{op1prime\ub caterpillar\ub osc\ub exact\ub lower} & Exact match for every $n \ge 1$ on finite spaces (dual upper bounds + finite-$\epsilon$ caterpillar lower bounds); $\epsilon \downarrow 0$ supremum limit is elementary calculus. \\
+Thm.~\ref{thm:short-banach} & \texttt{Phase5Banach.lean}: \texttt{multiAsset\ub pathwise\ub tv\ub weak\ub duality}, \texttt{banach\ub n2\ub adapted\ub lift\ub domination}, \texttt{banach\ub all\ub n\ub pietsch\ub lift}, \texttt{banach\ub n3\ub pietsch\ub lift}, \texttt{l1\ub khintchine\ub binomial\ub exact} & Lean proves finite-space pathwise-TV weak duality, adapted $n=2$, det.\ all-$n$, $n=3$, and all-$n$ lifts from a finite measure $\mu$, plus exact $\ell_1^d$ and $\ell_\infty^d$ values; abstract Borel Pietsch existence and $S^{d-1}$ Gamma integral $c_d$ are classical analysis. \\
+Prop.~\ref{prop:short-h5} & \texttt{Phase5Banach.lean}: \texttt{phase\ub transition\ub n3\ub H5\ub subspace}, \texttt{phase\ub transition\ub n3\ub no\ub linear\ub half} & Exact 1-to-1 match: $\kappa_3 \ge \frac{16}{15}$ and linear-operator floor $\ge \frac{8}{15}$ verified verbatim in Lean~4. \\
+Thm.~\ref{thm:short-n3} & \texttt{Separations.lean}: \texttt{sep\ub S1c\ub intervals\ub lt\ub markov}, \texttt{sep\ub S1c\ub canonical\ub half} & $n=3$ separation verified over \emph{all} real order-convex predicates \texttt{IsInterval}; $n=2$ continuous-space collapse proved analytically in text. \\
+Thm.~\ref{thm:short-fourier} & \texttt{Impossibility.lean}: \texttt{polytope\ub no\ub small\ub checklist\ub exact}, \texttt{walsh\ub parseval}, \texttt{walsh\ub fourier\ub no\ub small\ub checklist\ub eps} & Exact 1-to-1 match for both the $\Omega(1)$ polytope extreme-point bound and the Walsh--Fourier Parseval parity exploiter. \\
+Thms.~\ref{thm:short-entropic-ftap}--\ref{thm:short-gooddeal-ftap} & \texttt{Phase5CFTAP.lean}: \texttt{entropic\ub practical\ub ftap\ub dichotomy}, \texttt{entropic\ub practical\ub ftap\ub soundness}, \texttt{good\ub deal\ub practical\ub ftap\ub dichotomy}, \texttt{good\ub deal\ub practical\ub ftap\ub soundness} & Dichotomies, Gibbs/weak duality, and soundness verified verbatim on finite spaces; finite-dimensional compactness limit $\varepsilon \downarrow 0$ recovering DMW~\cite{dalang1990equivalent} is classical analysis. \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection*{Acknowledgments and Author's Note}
 The author (\texttt{OrjanLax345}) is not a professional mathematician; this paper, the companion monograph (\texttt{paper/main.pdf}), the exact-rational Python verification suite (\texttt{python/}, 59 modules and 20 unit tests), and the 15,404-line Lean~4 formalization (\texttt{lean/}, 124 axiom-verified headline theorems across 17 files, zero \texttt{sorry}, depending solely on standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}) were produced by directing an AI-assisted mathematical research, computational verification, and formalization workflow to explore David Aldous's open problem. Readers are encouraged to evaluate the work strictly on the machine-checked Lean~4 proofs and reproducible code---all publicly available at \url{https://github.com/OrjanLax345/practical-martingales} and re-verifiable via \texttt{lake build} and \texttt{lake env lean VerifyAxioms.lean}---rather than academic credentials. We gratefully acknowledge Professor David Aldous for formulating the inspiring ``Martingale, for practical purposes'' problem, and the Lean~4 and Mathlib communities for building the formal verification ecosystem that makes independent mechanical checking possible.
